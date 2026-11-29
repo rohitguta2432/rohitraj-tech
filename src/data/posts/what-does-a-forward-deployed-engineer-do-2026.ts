@@ -149,7 +149,7 @@ Use the [downloadable AI delivery brief](/examples/ai-delivery-brief.md) to reco
       heading: 'Three ways to get forward deployed engineering capacity',
       content: `If your AI work is stuck between pilot and production, you have three options.
 
-**1. Hire an FDE in-house.** Right when the AI workload reliably fills a full week, shapes your core roadmap, and you can win a scarce profile against the model vendors hiring for the same title. Expect a long search and a ramp before the first system ships. The [forward deployed engineer hiring process](/notes/forward-deployed-engineer-hiring-process-2026) covers the scorecard and paid work sample.
+**1. Hire an FDE in-house.** Right when the AI workload reliably fills a full week, shapes your core roadmap, and you can win a scarce profile against the model vendors hiring for the same title. Expect a long search and a ramp before the first system ships. [How to hire a forward deployed engineer](/notes/forward-deployed-engineer-hiring-process-2026) covers the skills to screen for, the interview loop, a job description template and the paid work sample.
 
 **2. Use your model vendor's FDE team.** OpenAI, Anthropic, and the large platforms embed engineers with strategic customers. Excellent if you qualify, but the engagement is naturally biased toward the vendor's platform and reserved for accounts above a certain size.
 
