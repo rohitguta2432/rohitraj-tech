@@ -925,6 +925,11 @@ export const services: Service[] = [
  updated: "2026-10-20",
  related: [
  {
+ href: "/notes/tencentdb-agent-memory-team-hub-review-2026",
+ label: "TencentDB Agent Memory Review: Setup & Alternatives",
+ description: "Evaluate shared agent context, permissions and team-memory governance.",
+ },
+ {
  href: "/services/forward-deployed-engineer",
  label: "Hire a Forward Deployed Engineer",
  description: "MCP servers are one half of the job — the agent that uses them is the other. Both shipped by one embedded engineer.",

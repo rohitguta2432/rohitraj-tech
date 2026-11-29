@@ -134,6 +134,10 @@ If your agent already exists and the missing piece is access to an approved know
 
 Or start smaller: run \`./start-all.sh\` on a spare box this weekend, import one codebase, and see what your agents stop re-learning. I break down agent memory vs context windows in [this note](/notes/ai-agent-memory-vs-context-window-2026).`,
     },
+    {
+      heading: 'Connecting team memory to internal tools',
+      content: 'A memory hub becomes useful when agents can retrieve the right context without crossing user or team permissions. For scoped tool access, authentication boundaries and evaluation before rollout, see [MCP integration consulting](/services/mcp-integration-consultant). If you need someone embedded to own the workflow from discovery through deployment, compare the [forward deployed engineer engagement](/services/forward-deployed-engineer).',
+    },
   ],
   cta: {
     text: 'Scope your agent memory integration',

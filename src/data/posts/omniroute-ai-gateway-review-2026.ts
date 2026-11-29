@@ -132,6 +132,10 @@ If the agent already exists and needs access to an approved API or internal tool
 
 For a broader deployment that needs discovery with operators and ongoing delivery inside your team, the [forward deployed engineer engagement](/services/forward-deployed-engineer) covers that scope. The gateway is one component of the system; the acceptance criteria should describe the workflow it supports.`,
         },
+        {
+            heading: 'Need an AI gateway integrated into your product?',
+            content: 'A gateway evaluation should end with a tested routing policy: approved providers, bounded retries, cost limits and observable fallbacks. If you need someone to build that layer in an existing product, see the [freelance AI engineer engagement](/services/fractional-ai-engineer). For agents that also need controlled access to internal APIs, compare [MCP integration consulting](/services/mcp-integration-consultant).',
+        },
     ],
     cta: {
         text: 'Scope your agent-to-API integration',

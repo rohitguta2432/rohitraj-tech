@@ -42,13 +42,20 @@ HEAD_TERMS = [
     "ai consultant",
     "ai consultant india",
     "hire a forward deployed engineer",
+    "fde",
+    "hire fde",
+    "freelance fde",
     "fractional forward deployed engineer",
+    "fractional fde",
     "mcp integration consultant",
     "claude code consultant",
     "founding engineer for hire in india",
     "forward deployed engineer",
-    # Secondary, report-only (added 2026-09-26) → /services/fractional-ai-engineer
+    # Active buyer target (Rohit, 2026-10-05) → /services/fractional-ai-engineer
     "freelance ai engineer",
+    "hire freelance ai engineer",
+    "freelancer ai engineer",
+    "freelance ai engineer india",
     "hire ai engineer",
     "freelance ai architect",
 ]
@@ -172,7 +179,11 @@ def main(argv: list[str]) -> int:
         print(f"  {term:40} " + (_fmt(_metrics(row), prev_queries.get(term)) if row else "—"))
 
     hits = sorted(
-        (r for r in query_rows if any(f in r["keys"][0].lower() for f in FAMILIES)),
+        (
+            r for r in query_rows
+            if r["keys"][0].lower() in HEAD_TERMS
+            or any(f in r["keys"][0].lower() for f in FAMILIES)
+        ),
         key=lambda r: -r["impressions"],
     )
     print(f"\nFAMILY ROWS (28d, {len(hits)} of {len(query_rows)} query rows):")

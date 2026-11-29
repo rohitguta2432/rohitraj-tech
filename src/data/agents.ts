@@ -93,6 +93,8 @@ export const agents: AgentShowcase[] = [
         status: "live",
         repoUrl: "https://github.com/rohitguta2432/loopr",
         demo: "loopr",
+        detailPath: "/agents/loopr",
+        detailLabel: "Prompt-optimization loop — how it works",
         metrics: [
             { label: "Prompt lift (demo)", value: "0% → 100%" },
             { label: "Tests passing", value: "28 / 28" },
@@ -176,6 +178,8 @@ export const agents: AgentShowcase[] = [
         status: "live",
         repoUrl: "https://github.com/rohitguta2432/mcpguard",
         demo: "mcpguard",
+        detailPath: "/agents/mcpguard",
+        detailLabel: "MCP manifest security scanner — what it checks",
         metrics: [
             { label: "Threat classes", value: "6" },
             { label: "Eval recall", value: "100%" },
@@ -197,6 +201,8 @@ export const agents: AgentShowcase[] = [
         status: "live",
         repoUrl: "https://github.com/rohitguta2432/cadence",
         demo: "cadence",
+        detailPath: "/agents/cadence",
+        detailLabel: "SEO content agent — pipeline and linter",
         metrics: [
             { label: "SEO validity", value: "100%" },
             { label: "Schema validity", value: "100%" },
