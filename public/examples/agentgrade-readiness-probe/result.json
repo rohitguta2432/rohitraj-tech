@@ -1,0 +1,20 @@
+{
+  "fixture": "synthetic unfinished prototype; not a client system",
+  "scanner_commit": "983e9080ac1de43975ca7b25327e93c12c6c66be",
+  "scanner_sha256": "4e622ab0aebcf42f50f5c7cabe961cd9628a0706e6fd983c47f99ac6df860e95",
+  "files_scanned": 2,
+  "observed": {
+    "tracing_lead": [
+      "README.md:2: Roadmap only: add Langfuse tracing and PII redaction."
+    ],
+    "privacy_lead": [
+      "README.md:2: Roadmap only: add Langfuse tracing and PII redaction."
+    ],
+    "evaluation_directory_present": true,
+    "evaluation_runner_signal_found": false,
+    "playbook_path_found": false,
+    "scanner_produced_score_or_verdict": false
+  },
+  "review": "Both signal hits are roadmap text; the evaluation directory is empty. No implemented tracing, privacy control or working evaluation was demonstrated.",
+  "boundary_checks": "PASS"
+}
