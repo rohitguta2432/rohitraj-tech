@@ -12,6 +12,24 @@
 # Requires: ~/.config/gsc/indexing-sa.json (see docs/google-indexing-setup.md)
 
 set -euo pipefail
+trap 'rc=$?; echo "[$(date "+%F %T")] === reindex finished (exit $rc) ==="' EXIT
+
+# Read-only requests can be retried after a connection reset. A regular output
+# file lets curl discard partial responses before a retry, keeping JSON valid.
+read_request() {
+  local response_file rc
+  response_file=$(mktemp -t seo-reindex-response)
+  if curl --silent --show-error --fail-with-body \
+    --retry 3 --retry-all-errors --retry-delay 2 --retry-max-time 180 \
+    --connect-timeout 10 --max-time 45 --output "$response_file" "$@"; then
+    cat "$response_file"
+    rm -f "$response_file"
+  else
+    rc=$?
+    rm -f "$response_file"
+    return "$rc"
+  fi
+}
 
 HOST="rohitraj.tech"
 SITE_URL="sc-domain:${HOST}"
@@ -30,6 +48,7 @@ if [ ! -f "${SA_KEY}" ]; then
   exit 1
 fi
 
+echo "[$(date '+%F %T')] === reindex starting ==="
 echo "==> Reindex audit pipeline"
 echo "    site=${SITE_URL}"
 echo "    dry_run=${DRY_RUN}"
@@ -38,10 +57,18 @@ echo "    dry_run=${DRY_RUN}"
 echo
 echo "--- Fetching sitemap ---"
 URLS=()
+if ! SITEMAP=$(read_request "${SITEMAP_URL}"); then
+  echo "ERROR: Failed to fetch sitemap after retries"
+  exit 1
+fi
 while IFS= read -r url; do
   URLS+=("$url")
-done < <(curl -s "${SITEMAP_URL}" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
+done < <(printf '%s' "$SITEMAP" | grep -o '<loc>[^<]*' | sed 's/<loc>//')
 echo "    ${#URLS[@]} URL(s) in sitemap"
+if [ "${#URLS[@]}" -eq 0 ]; then
+  echo "ERROR: Sitemap contained no URLs; audit incomplete"
+  exit 1
+fi
 
 # ---------- Step 2: Get OAuth token (combined scopes) ----------
 echo
@@ -87,10 +114,15 @@ INSPECT_PAYLOAD_TPL='{"inspectionUrl":"%s","siteUrl":"%s"}'
 
 for u in "${URLS[@]}"; do
   payload=$(printf "${INSPECT_PAYLOAD_TPL}" "${u}" "${SITE_URL}")
-  resp=$(curl -s -X POST "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect" \
+  if ! resp=$(read_request -X POST "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect" \
     -H "Authorization: Bearer ${TOKEN}" \
     -H "Content-Type: application/json" \
-    -d "${payload}")
+    -d "${payload}"); then
+    ERRORS+=("${u}")
+    printf "  [!] %s — request failed after retries; continuing audit\n" "${u}"
+    sleep 0.3
+    continue
+  fi
   verdict=$(echo "${resp}" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('inspectionResult',{}).get('indexStatusResult',{}).get('verdict','UNKNOWN'))" 2>/dev/null || echo "ERROR")
   coverage=$(echo "${resp}" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('inspectionResult',{}).get('indexStatusResult',{}).get('coverageState','-'))" 2>/dev/null || echo "-")
 
@@ -120,6 +152,10 @@ echo "    Total:       ${#URLS[@]}"
 
 if [ "${#NOT_INDEXED[@]}" -eq 0 ]; then
   echo
+  if [ "${#ERRORS[@]}" -gt 0 ]; then
+    echo "ERROR: Audit incomplete — ${#ERRORS[@]} URL(s) could not be inspected."
+    exit 1
+  fi
   echo "==> Nothing to submit — all sitemap URLs already indexed."
   exit 0
 fi
@@ -138,6 +174,10 @@ done
 if [ "${DRY_RUN}" -eq 1 ]; then
   echo
   echo "==> Dry-run: skipping submission. ${#TO_SUBMIT[@]} URLs would have been submitted."
+  if [ "${#ERRORS[@]}" -gt 0 ]; then
+    echo "ERROR: Audit incomplete — ${#ERRORS[@]} URL(s) could not be inspected."
+    exit 1
+  fi
   exit 0
 fi
 
@@ -145,10 +185,19 @@ echo
 echo "==> Submitting ${#TO_SUBMIT[@]} non-indexed URLs to IndexNow..."
 URL_JSON=$(printf '"%s",' "${TO_SUBMIT[@]}" | sed 's/,$//')
 PAYLOAD="{\"host\":\"${HOST}\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"https://${HOST}/${INDEXNOW_KEY}.txt\",\"urlList\":[${URL_JSON}]}"
-curl -s -o /dev/null -w "    IndexNow HTTP %{http_code}\n" \
+if ! curl --silent --show-error --fail --connect-timeout 10 --max-time 60 \
+  -o /dev/null -w "    IndexNow HTTP %{http_code}\n" \
   -X POST "https://api.indexnow.org/indexnow" \
   -H "Content-Type: application/json; charset=utf-8" \
-  --data "${PAYLOAD}" || echo "    IndexNow request failed"
+  --data "${PAYLOAD}"; then
+  echo "ERROR: IndexNow request failed"
+  exit 1
+fi
+
+if [ "${#ERRORS[@]}" -gt 0 ]; then
+  echo "ERROR: Audit incomplete — ${#ERRORS[@]} URL(s) could not be inspected."
+  exit 1
+fi
 
 echo
 echo "==> Done."

@@ -196,6 +196,10 @@ My [freelance AI engineering service](/services/fractional-ai-engineer) covers m
 
 Related reading: [Qwen3.8-27B as your local coding agent](/notes/qwen3-8-27b-local-coding-agent-claude-code-2026) for the 24GB build this post compares against.`,
     },
+    {
+      heading: 'Need help choosing and deploying a local model?',
+      content: 'Start with a representative workload and measure memory use, latency and task completion on the hardware you plan to deploy. A [freelance AI engineer](/services/fractional-ai-engineer) can own that evaluation and integration. If the model must connect to customer data and workflows inside your team, the [forward deployed engineer engagement](/services/forward-deployed-engineer) covers embedded delivery through production.',
+    },
   ],
   cta: {
     text: 'Scope your local-model evaluation and integration',

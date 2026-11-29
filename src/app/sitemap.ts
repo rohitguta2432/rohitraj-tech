@@ -17,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/agents",
         "/agents/resolvr",
         "/agents/chainlens",
+        "/agents/loopr",
+        "/agents/mcpguard",
+        "/agents/cadence",
         "/projects",
         "/notes",
     ];
@@ -66,8 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/notes": latestPostDate,
         "/services": latestServiceDate,
         // Chainlens launched: the agent host and its new detail page changed.
-        "/agents": new Date("2026-09-30"),
         "/agents/chainlens": new Date("2026-09-30"),
+        // Loopr, MCPGuard and Cadence got detail pages; the host now links to them.
+        "/agents": new Date("2026-11-28"),
+        "/agents/loopr": new Date("2026-11-28"),
+        "/agents/mcpguard": new Date("2026-11-28"),
+        "/agents/cadence": new Date("2026-11-28"),
     };
     const metadataReviewDate = new Date("2026-09-29");
     const reviewedPages = new Set([

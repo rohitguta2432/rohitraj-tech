@@ -250,7 +250,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "qwen-image-2-1-commercial-license-alternatives-2026",
     "title": "Qwen-Image-2.1 Commercial Use: The License Problem and What to Ship Instead (2026)",
     "date": "2026-09-21",
-    "updated": "2026-09-29",
+    "updated": "2026-10-24",
     "excerpt": "Qwen-Image-2.1 shipped on 20 September 2026 with 7B parameters, native 2K output and a real alpha channel — under a research-only license that forbids commercial use. Here is exactly what the license prohibits, which open image models you can actually ship, and how to catch a license downgrade in CI before it reaches production.",
     "readingTime": "13 min read",
     "keywords": [

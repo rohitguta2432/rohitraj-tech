@@ -17,6 +17,8 @@ const DATE_PUBLISHED = "2026-09-30";
 const DATE_MODIFIED = "2026-09-30";
 const REPO_URL = "https://github.com/rohitguta2432/chainlens";
 const SCREENSHOT = "/agents/chainlens.png";
+const VIDEO = "/videos/chainlens.mp4";
+const POSTER = "/images/projects/chainlens-poster.jpg";
 
 const SEO_TITLE = "Chainlens: Wallet & Smart Contract Risk Scanner";
 const SEO_DESCRIPTION =
@@ -178,6 +180,17 @@ export default async function ChainlensPage() {
         ],
     };
 
+    const videoSchema = {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: "Chainlens — 15-second demo",
+        description: "Chainlens scanning live mainnet data: a registry-flagged phishing contract grades E, and USDC shows no scam signals but is upgradeable by a single key.",
+        thumbnailUrl: `${SITE_CONFIG.url}${POSTER}`,
+        contentUrl: `${SITE_CONFIG.url}${VIDEO}`,
+        uploadDate: DATE_MODIFIED,
+        duration: "PT15S",
+    };
+
     const faqSchema = generateFAQSchema(faqs);
     const techArticleSchema = generateTechArticleSchema({
         headline: "Chainlens — Wallet & Smart-Contract Risk Scanner",
@@ -194,6 +207,7 @@ export default async function ChainlensPage() {
         <>
             <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
             <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
+            <script type="application/ld+json">{JSON.stringify(videoSchema)}</script>
             <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
             <script type="application/ld+json">{JSON.stringify(techArticleSchema)}</script>
 
@@ -224,6 +238,26 @@ export default async function ChainlensPage() {
                             <a href="#scan" className="btn btn-primary">Scan an address ↓</a>
                             <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">View on GitHub</a>
                         </div>
+                    </div>
+                </section>
+
+                <section className="rel-section rel-section-alt">
+                    <div className="container" style={{ maxWidth: 980 }}>
+                        <figure className="agent-screenshot" style={{ margin: 0 }}>
+                            <video
+                                controls
+                                muted
+                                playsInline
+                                preload="metadata"
+                                poster={POSTER}
+                                style={{ width: "100%", height: "auto", display: "block", borderRadius: 12 }}
+                            >
+                                <source src={VIDEO} type="video/mp4" />
+                            </video>
+                            <figcaption>
+                                15-second demo on live mainnet data: a registry-flagged phishing contract grades E; USDC has no scam signals but is upgradeable by a single key.
+                            </figcaption>
+                        </figure>
                     </div>
                 </section>
 
