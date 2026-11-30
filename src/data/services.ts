@@ -586,6 +586,10 @@ export const services: Service[] = [
  answer: "Start with a free 30-minute scoping call; an NDA can be signed beforehand. Use the short scoping brief to name the operator, current workflow steps and systems crossed by the pilot. Bring approved input and output examples, an acceptance owner and the people who can grant access. Mark missing access, unavailable reviewers and deadline dependencies for review rather than assuming they are ready. I confirm availability and the first milestone after reviewing those constraints. The first build targets one complete path in staging; its delivery date depends on the integration and data being ready.",
  },
  {
+ question: "Can a forward deployed engineer work remotely across time zones?",
+ answer: "Yes. I work remotely from Bengaluru, India (IST, UTC+5:30). Before agreeing a pilot, we check that the people doing the workflow and the relevant system owners can join the discovery, staging review and handover sessions. Record their time zones, actual overlap windows and decision deadlines in the short scoping brief; recheck dated sessions when daylight-saving changes affect your team. Between sessions, I keep workflow findings, demonstrated behavior, open questions and blockers in your agreed project workspace. Each blocked decision has an owner and a next review time, so your team can respond without repeating discovery. If the available overlap or an on-site requirement prevents access to the operators, resolve that constraint before committing delivery dates. Working sessions and incident coverage are agreed separately.",
+ },
+ {
  question: "How does our team take over when the FDE pilot ends?",
  answer: "We agree the transfer tasks before the final review. Your operator and receiving engineer lead a staging rehearsal using the runbook: complete an approved task, handle a failed integration, find its recorded outcome and route unresolved work to the named owner. For an operator interface, rehearse a keyboard-only review and correction with your users; record blocked controls, unclear errors and status changes they cannot perceive. Check the agreed browser and assistive technology before accepting that workflow. I observe and correct missing instructions. Record which tasks they completed, where help was needed and who owns each remaining gap in the delivery brief. Before closing, confirm the support end date, escalation route and removal of my access. If a required task is still blocked, agree a repair or keep that workflow disabled; a handover meeting alone is not acceptance.",
  },
@@ -774,7 +778,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-11-29",
+ updated: "2026-11-30",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
@@ -1150,7 +1154,7 @@ export const services: Service[] = [
  },
  {
  question: "Do you work with companies outside India?",
- answer: "Yes. I am based in Bengaluru, India and work remotely with teams worldwide. We agree review hours and timezone overlap before starting, and use written updates between sessions. We also confirm repository and cloud ownership, access permissions, and any NDA or IP terms needed for the engagement.",
+ answer: "Yes. I am based in Bengaluru, India (IST, UTC+5:30) and work remotely with teams worldwide. Before starting, record working days, dated overlap windows, review deadlines and the decision owner in the short scoping brief; recheck sessions affected by your team's daylight-saving changes. A review handoff includes the code or demo, how to reproduce it, evaluation results, known failures and the decision needed. We agree where that record lives and when to expect a response, so review can continue between sessions. If a required decision or access is missing, I mark the affected milestone blocked and confirm the next step with its owner; silence does not approve a release. We also confirm repository and cloud ownership, access permissions, and any NDA or IP terms. Delivery hours and incident-response coverage are separate agreements.",
  },
  {
  question: "When should I hire full-time instead of fractional?",
@@ -1158,7 +1162,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-11-29",
+ updated: "2026-11-30",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",

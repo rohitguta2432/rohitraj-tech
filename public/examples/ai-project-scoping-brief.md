@@ -22,6 +22,21 @@ Use this before a first conversation about a defined AI feature or an embedded F
 
 Use the [freelance AI engineering service](/services/fractional-ai-engineer) for a defined feature or an evolving AI backlog. Use the [forward deployed engineering service](/services/forward-deployed-engineer) when discovery with operators and integration across their workflow need to happen together.
 
+## Remote collaboration and review availability
+
+Complete this together before committing dates. Required hours are a constraint to assess, not confirmed availability. Rohit is based in Bengaluru, India (IST, UTC+5:30); record each participant's local time zone and check the actual meeting dates when daylight-saving changes apply.
+
+| Decision | Record for this scope |
+|---|---|
+| Shared working time | Required participants, time zones, proposed overlap windows and working days; confirm mutual availability |
+| Live sessions | AI feature: architecture, demo and release reviews. FDE pilot: operator walkthrough, system-owner decisions, staging review and handover. Name attendees and any required on-site access |
+| Written review handoff | Code/demo reference, reproduction steps, evaluation evidence, known failures and the specific decision requested; keep private evidence in approved storage |
+| Decisions between sessions | Project workspace, reviewer and backup, response expectation and deadline with time zone; record the decision where the team can find it |
+| Blocked work | Missing access or decision, affected milestone, responsible owner, next review time and agreed work that can continue; silence is not approval |
+| Coverage boundaries | Delivery sessions, holidays or absences, receiving owner and separately agreed incident contact/coverage |
+
+If a required operator or reviewer cannot participate, revise the plan before accepting the milestone. This worksheet follows [GitLab's guidance to consider participants' time zones and provide written meeting context](https://handbook.gitlab.com/handbook/company/culture/all-remote/meetings/); it is a planning aid, not a claim of continuous availability.
+
 ## Record the scope-review decision
 
 Complete this part together after the initial review; leaving a field blank does not imply approval.
