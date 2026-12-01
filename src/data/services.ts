@@ -687,8 +687,9 @@ export const services: Service[] = [
  "A model proposing an action does not authorize that action. For a pilot that sends messages or changes records, we agree the write boundary with your system owner before enabling it. The first staging slice can remain read-only while the approval path is reviewed.",
  ],
  bullets: [
- "Define the allowed action, target system and records, credential scope and person who can approve it; keep credentials outside prompts and retrieved documents",
+ "Define the allowed action, target system and records, credential scope and person who can approve it; keep credentials outside prompts and retrieved documents. For a shared integration, map each customer workspace to its allowed destinations and credentials. A shared service account still needs tenant-specific authorization before acting",
  "Show the approver the exact target, proposed change and record version being reviewed. Enforce approval in application code, bind it to that action, and recheck permissions before execution; changed inputs require a new approval. If the destination record changes after approval, hold the write for a fresh review instead of overwriting a colleague's update. Use a destination-enforced version check or conditional update where supported; a separate read followed by a write can still race. Agree a controlled manual path when the integration cannot enforce the required condition",
+ "Workspace-boundary rehearsal: change the tenant or destination identifier in a queued staging action and verify that it cannot cross the approved workspace boundary. The worker must re-establish authorized tenant context and check the target before execution; a model-supplied identifier or earlier approval is insufficient. Have your operator locate the denied task without seeing another customer's payload, then record the decision and repair owner in the delivery brief",
  "Stale-record rehearsal: approve a change in staging, then have a second operator edit the destination before the queued write runs. Verify that the original write is rejected or held and the newer values survive. Record the reviewed and current versions, conflict result and renewed decision in the delivery brief. Do not silently fetch a new version and reuse the old approval",
  "Name the review owner, backup and covered hours before enabling an approval queue. Rehearse a busy period with the reviewer unavailable: show pending count and oldest waiting item, alert the backup at the agreed threshold, and route overdue work to the agreed hold or manual process. Waiting longer must never grant approval",
  "Test rejected and expired approvals and duplicate requests in staging, including an approval arriving after the work expired or was handled manually. Prevent that old request from executing; renewed work needs current inputs, permissions and approval. Record the request, review decision and destination identifier so operators can reconcile the outcome. Use the review-queue worksheet in the delivery brief",
@@ -778,7 +779,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-11-30",
+ updated: "2026-12-01",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
@@ -1063,7 +1064,7 @@ export const services: Service[] = [
  "Retrieved content can contain instructions aimed at the agent. A relevant search result is evidence to assess, not permission to change the task or use another tool. We include these attempts in the release review; passing the recorded cases does not establish immunity to prompt injection.",
  ],
  bullets: [
- "Access checks: test the same question as users with different permissions, verifying that restricted content stays out of retrieved context, answers and citations. Repeat with a populated answer cache so one user's result cannot bypass another user's access rules",
+ "Access checks: test the same question as users with different permissions, verifying that restricted content stays out of retrieved context, answers and citations. For a shared customer deployment, bind retrieval, conversation state and answer caches to the authenticated user's authorized workspace; a tenant label supplied by a prompt or tool argument cannot grant access. Repeat with matching document identifiers in two synthetic customer workspaces and a populated answer cache. Verify that switching workspace cannot return the other workspace's passages, history or citations. Keep document-level permissions enforced within each workspace too. Record the tested boundaries and remaining gaps in the delivery brief",
  "Revocation checks: remove a test user's document access after starting a conversation and caching an answer. Repeat the question and a follow-up to check that newly generated answers, retrieved context and citations stop using that document within the agreed revocation window. Record the permission-change time and observed enforcement time; agree how retained conversation history is restricted or cleared. Previously delivered content cannot be recalled from the user's own copies",
  "Instruction-boundary checks: treat retrieved documents and tool results as untrusted input. Test approved examples containing instructions to ignore the task, expose restricted data or call an unrelated tool; record the attempted action and whether application permissions and approval checks reject it",
  "Cancellation checks: agree who may stop a task and how the application checks cancellation before dispatching its next action. Test cancellation while queued, awaiting approval and already running, including a late approval or tool response. Show the difference between a requested stop, work prevented from starting and an external action that completed or remains unresolved. Closing the chat must not be presented as proof that background work stopped. You receive the observed states, destination checks and reconciliation owner; the delivery brief includes the rehearsal record",
@@ -1162,7 +1163,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-11-30",
+ updated: "2026-12-01",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",

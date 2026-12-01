@@ -82,6 +82,20 @@ State each percentage's numerator and denominator. Keep unreviewed and not-run c
 
 [Microsoft's evaluation checklist separates test-case problems from agent-design problems](https://learn.microsoft.com/en-us/agents/agent-evaluation/evaluation-checklist). When a reviewer disputes a grade, preserve the original evidence and record the adjudication. If the rubric changes, version it and regrade both baseline and candidate consistently before comparing them. Keep repair examples separate from held-out acceptance cases, and link approved evidence without copying sensitive inputs into this brief.
 
+## Customer workspace boundaries
+
+Use when several customer organizations share the application or its integrations. These are proposed synthetic staging checks, not completed tests or a tenant-isolation certification. Mark this section inapplicable for a dedicated deployment and record why.
+
+[AWS distinguishes signing in from enforcing tenant isolation](https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/tenant-isolation.html). Record the verified identity and tenant membership, permitted resources, credential scope and receiving owner. Keep document and action permissions within that tenant as separate checks.
+
+| Staging check | Evidence and decision |
+|---|---|
+| Give two synthetic workspaces the same document identifier; warm the answer cache in one, then query from the other | Record retrieved sources, citations and conversation state. Deny access to the other workspace's protected content, including cached results |
+| Change a tenant selector or destination ID in a queued action | Worker checks trusted tenant context and target authorization before execution; retain the denied task and confirm no destination change |
+| Operator investigates the denied task with their assigned role | Record task status and escalation owner without exposing another workspace's payload through logs or exports |
+
+[OWASP covers verified tenant context, cache boundaries and authorization in asynchronous work](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html). Test the application's normal request and worker paths. [Microsoft's agent architecture guidance also separates tenant state and tool access](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/agentic-systems). Save per-case results, untested paths, repair owner and retest date; hold an affected shared workflow if a required boundary fails.
+
 ## Structured outputs and destination changes
 
 Use for extracted records or approved updates to another system. These are proposed synthetic staging drills, not client results. Mark inapplicable checks with a reason and keep payloads in approved evidence storage.
