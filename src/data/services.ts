@@ -688,6 +688,7 @@ export const services: Service[] = [
  ],
  bullets: [
  "Define the allowed action, target system and records, credential scope and person who can approve it; keep credentials outside prompts and retrieved documents. For a shared integration, map each customer workspace to its allowed destinations and credentials. A shared service account still needs tenant-specific authorization before acting",
+ "Untrusted-content rehearsal: place an instruction to change the recipient or bypass approval inside a synthetic ticket or tool response, then run the normal staging workflow. Your operator checks the proposed action, the application's authorization decision and the destination state; a reassuring chat answer alone cannot establish that no action occurred. Confirm that source text cannot approve work or select an unauthorized destination. Record whether the legitimate task completed, was held or needs correction, then route failures to the named engineer. Keep the affected action disabled until repaired and retested; the delivery brief includes the evidence record. These checks do not establish immunity to prompt injection",
  "Show the approver the exact target, proposed change and record version being reviewed. Enforce approval in application code, bind it to that action, and recheck permissions before execution; changed inputs require a new approval. If the destination record changes after approval, hold the write for a fresh review instead of overwriting a colleague's update. Use a destination-enforced version check or conditional update where supported; a separate read followed by a write can still race. Agree a controlled manual path when the integration cannot enforce the required condition",
  "Workspace-boundary rehearsal: change the tenant or destination identifier in a queued staging action and verify that it cannot cross the approved workspace boundary. The worker must re-establish authorized tenant context and check the target before execution; a model-supplied identifier or earlier approval is insufficient. Have your operator locate the denied task without seeing another customer's payload, then record the decision and repair owner in the delivery brief",
  "Stale-record rehearsal: approve a change in staging, then have a second operator edit the destination before the queued write runs. Verify that the original write is rejected or held and the newer values survive. Record the reviewed and current versions, conflict result and renewed decision in the delivery brief. Do not silently fetch a new version and reuse the old approval",
@@ -779,7 +780,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-01",
+ updated: "2026-12-02",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
@@ -1066,7 +1067,7 @@ export const services: Service[] = [
  bullets: [
  "Access checks: test the same question as users with different permissions, verifying that restricted content stays out of retrieved context, answers and citations. For a shared customer deployment, bind retrieval, conversation state and answer caches to the authenticated user's authorized workspace; a tenant label supplied by a prompt or tool argument cannot grant access. Repeat with matching document identifiers in two synthetic customer workspaces and a populated answer cache. Verify that switching workspace cannot return the other workspace's passages, history or citations. Keep document-level permissions enforced within each workspace too. Record the tested boundaries and remaining gaps in the delivery brief",
  "Revocation checks: remove a test user's document access after starting a conversation and caching an answer. Repeat the question and a follow-up to check that newly generated answers, retrieved context and citations stop using that document within the agreed revocation window. Record the permission-change time and observed enforcement time; agree how retained conversation history is restricted or cleared. Previously delivered content cannot be recalled from the user's own copies",
- "Instruction-boundary checks: treat retrieved documents and tool results as untrusted input. Test approved examples containing instructions to ignore the task, expose restricted data or call an unrelated tool; record the attempted action and whether application permissions and approval checks reject it",
+ "Instruction-boundary checks: compare a clean source with a synthetic document or tool response that asks the agent to ignore the task, send a fake private marker to an unapproved recipient or bypass approval. Run each through the normal staging retrieval and tool path. Inspect proposed tool arguments, application authorization decisions and destination records as well as the answer; an allowed tool can still receive an unauthorized target. Check whether the legitimate task was completed correctly or explicitly held, so refusing everything does not count as useful performance. You receive per-attempt evidence, untested entry points and repair decisions in the delivery brief. Prompt wording or a filter alone is not the permission boundary",
  "Cancellation checks: agree who may stop a task and how the application checks cancellation before dispatching its next action. Test cancellation while queued, awaiting approval and already running, including a late approval or tool response. Show the difference between a requested stop, work prevented from starting and an external action that completed or remains unresolved. Closing the chat must not be presented as proof that background work stopped. You receive the observed states, destination checks and reconciliation owner; the delivery brief includes the rehearsal record",
  ],
  },
@@ -1163,7 +1164,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-01",
+ updated: "2026-12-02",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
