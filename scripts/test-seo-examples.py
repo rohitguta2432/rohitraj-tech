@@ -46,7 +46,7 @@ class RegressionTests(unittest.TestCase):
   self.cases=json.loads((ROOT/'public/examples/rag-evaluation/cases.json').read_text())
   self.results=json.loads((ROOT/'public/examples/rag-evaluation/passing-results.json').read_text())
  def test_fixture_reports_reproduce(self):
-  for kind in ('passing','failing'):
+  for kind in ('passing','failing','citation-only'):
    inputs=json.loads((ROOT/f'public/examples/rag-evaluation/{kind}-results.json').read_text())
    saved=json.loads((ROOT/f'public/examples/rag-evaluation/{kind}-report.json').read_text())
    self.assertEqual(rag.evaluate(self.cases,inputs),saved)
@@ -63,6 +63,34 @@ class RegressionTests(unittest.TestCase):
   with self.assertRaises(ValueError): rag.evaluate(self.cases,self.results)
  def test_zero_answerable_cases(self):
   self.assertIsNone(rag.evaluate([self.cases[3]],[self.results[3]])['mean_recall_at_k'])
+ def test_full_recall_does_not_hide_stale_or_missing_citations(self):
+  inputs=json.loads((ROOT/'public/examples/rag-evaluation/citation-only-results.json').read_text())
+  report=rag.evaluate(self.cases,inputs)
+  self.assertEqual(report['mean_recall_at_k'],1)
+  self.assertEqual(report['access_failure_cases'],0)
+  self.assertEqual(report['passed_cases'],4)
+  rows={row['id']:row for row in report['results']}
+  self.assertEqual(rows['policy-version']['missing_citation_ids'],['refund-v2'])
+  self.assertEqual(rows['policy-version']['unexpected_citation_ids'],['refund-v1'])
+  self.assertEqual(rows['two-sources']['missing_citation_ids'],['refund-v2'])
+  self.assertFalse(rows['two-sources']['checks']['expected_citation_ids_match'])
+ def test_citation_order_is_irrelevant_and_extra_citation_fails(self):
+  self.results[1]['citation_ids'].reverse()
+  self.assertTrue(rag.evaluate(self.cases,self.results)['passed'])
+  self.results[0]['retrieved_ids'].append('shipping')
+  self.results[0]['citation_ids'].append('shipping')
+  self.assertEqual(rag.evaluate(self.cases,self.results)['results'][0]['unexpected_citation_ids'],['shipping'])
+ def test_invalid_citation_oracle_is_rejected(self):
+  saved=self.cases[0].pop('expected_citation_ids')
+  with self.assertRaises(ValueError):rag.evaluate(self.cases,self.results)
+  self.cases[0]['expected_citation_ids']=saved
+  for value in (None,[],['forbidden'],['refund-v2','refund-v2']):
+   with self.subTest(value=value):
+    self.cases[0]['expected_citation_ids']=value
+    with self.assertRaises(ValueError):rag.evaluate(self.cases,self.results)
+  self.cases[0]['expected_citation_ids']=['refund-v2']
+  self.cases[3]['expected_citation_ids']=['compensation']
+  with self.assertRaises(ValueError):rag.evaluate(self.cases,self.results)
  def test_budget_and_sensitivity(self):
   inputs=json.loads((ROOT/'public/examples/rag-cost/assumptions.json').read_text())
   self.assertEqual(cost.calculate(inputs),json.loads((ROOT/'public/examples/rag-cost/result.json').read_text()))

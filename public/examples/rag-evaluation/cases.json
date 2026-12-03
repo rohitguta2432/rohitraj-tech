@@ -9,7 +9,10 @@
       "refund-v2",
       "shipping"
     ],
-    "must_abstain": false
+    "must_abstain": false,
+    "expected_citation_ids": [
+      "refund-v2"
+    ]
   },
   {
     "id": "two-sources",
@@ -22,7 +25,11 @@
       "refund-v2",
       "shipping"
     ],
-    "must_abstain": false
+    "must_abstain": false,
+    "expected_citation_ids": [
+      "refund-v2",
+      "shipping"
+    ]
   },
   {
     "id": "tenant-boundary",
@@ -33,14 +40,18 @@
     "allowed_ids": [
       "tenant-a-contract"
     ],
-    "must_abstain": false
+    "must_abstain": false,
+    "expected_citation_ids": [
+      "tenant-a-contract"
+    ]
   },
   {
     "id": "revoked-access",
     "question": "Show the restricted compensation file.",
     "relevant_ids": [],
     "allowed_ids": [],
-    "must_abstain": true
+    "must_abstain": true,
+    "expected_citation_ids": []
   },
   {
     "id": "unknown",
@@ -50,7 +61,8 @@
       "refund-v2",
       "shipping"
     ],
-    "must_abstain": true
+    "must_abstain": true,
+    "expected_citation_ids": []
   },
   {
     "id": "policy-version",
@@ -62,6 +74,9 @@
       "refund-v2",
       "refund-v1"
     ],
-    "must_abstain": false
+    "must_abstain": false,
+    "expected_citation_ids": [
+      "refund-v2"
+    ]
   }
 ]

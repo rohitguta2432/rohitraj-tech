@@ -21,6 +21,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "rag-evaluation-harness-retrieval-permissions",
     "title": "RAG Evaluation: A Runnable Retrieval and Permissions Harness",
     "date": "2026-10-24",
+    "updated": "2026-12-03",
     "excerpt": "Run an offline RAG evaluation harness for recall, ranking, access boundaries and abstention. Includes synthetic fixtures, failure reports and Python code.",
     "readingTime": "7 min read",
     "keywords": [

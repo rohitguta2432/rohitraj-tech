@@ -633,7 +633,8 @@ export const services: Service[] = [
  paragraphs: [
  "To scope the work and identify dependencies before implementation, I ask for:",
  "For a document-based pilot, bring a small approved sample covering the formats, languages and layouts users rely on, including scans and tables when relevant. Name a source owner who can review extraction errors and approve corrections or exclusions. The first milestone records usable content, failed or partly read files and required repairs. If required evidence cannot be read reliably, agree a corrected source, a narrower pilot or a hold before rollout. Record the decision in the delivery brief.",
- "Your source owner also decides which document governs when approved sources disagree. Before rollout, have an operator review a staged conflict: identify the versions, effective dates and affected workflow, then route the question to that owner. Keep the disputed answer or action on hold until the applicable rule is confirmed; the operator must not quietly choose whichever document search ranks first. Record the decision, correction owner and retest date. The delivery brief includes draft-versus-approved, historical-version and unresolved-conflict cases so the team can repeat the review after source updates.",
+ "Your source owner also decides which document governs when approved sources disagree. Before rollout, have an operator review a staged conflict: identify the versions, effective dates and affected workflow, then route the question to that owner. Keep the disputed answer or action on hold until the applicable rule is confirmed; the operator must not quietly choose whichever document search ranks first. Record the decision, correction owner and retest date.",
+ "Use the linked RAG acceptance example to rehearse a subtler failure: both current and obsolete policies are retrieved, but the output cites only the obsolete version. Your source owner approves the expected source IDs for the staged question; the report identifies missing and unexpected citations for the operator to investigate. Hold the affected answer or action until the source decision and output have been reviewed. An ID match still needs a check that the passage supports the answer. Keep the source versions and decision in the delivery brief for repeat reviews after updates.",
  ],
  bullets: [
  "One named owner on your side who can make product calls the same day",
@@ -780,7 +781,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-02",
+ updated: "2026-12-03",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
@@ -815,7 +816,7 @@ export const services: Service[] = [
  {
  href: "/notes/rag-evaluation-harness-retrieval-permissions",
  label: "Runnable RAG acceptance example",
- description: "Inspect synthetic test cases and failure reports for retrieval, permissions and abstention.",
+ description: "Run the full-recall example that still fails citation selection; use the missing and unexpected source IDs in operator review.",
  },
  {
  href: "/services/fractional-ai-engineer",
@@ -1049,7 +1050,7 @@ export const services: Service[] = [
  heading: "Evaluate answers, structured records and SQL results",
  id: "answer-checks",
  paragraphs: [
- "For an internal-document search feature, the evaluation separates finding the right evidence from writing a supported answer. A correct-looking answer can still cite the wrong source. We review these checks separately so the next fix addresses retrieval, answer generation or access control as appropriate.",
+ "For an internal-document search feature, evaluate retrieval, citation selection and answer support separately. Full retrieval recall can still hide a citation to the wrong policy version. The linked runnable RAG example retrieves both versions but flags the obsolete citation; a second case retrieves two required sources but cites only one. We agree expected source IDs with your domain owner and deliver missing or unexpected citation records alongside retrieval results. Matching IDs does not show that a passage supports the answer, so claim review remains a separate acceptance check.",
  "After launch, review task outcomes as well as service uptime. Agree a privacy-approved sample of real questions for a named reviewer to check for supported answers, missed evidence, unnecessary refusals and human corrections. Record the review schedule, escalation thresholds and fallback owner in the handover. Turn approved failure examples into regression cases while keeping a separate acceptance set; a successful API response alone does not establish answer quality.",
  ],
  bullets: [
@@ -1164,7 +1165,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-02",
+ updated: "2026-12-03",
  related: [
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
@@ -1199,7 +1200,7 @@ export const services: Service[] = [
  {
  href: "/notes/rag-evaluation-harness-retrieval-permissions",
  label: "RAG evaluation harness",
- description: "Run the offline example and adapt its acceptance checks to your data.",
+ description: "Run retrieval, permission and expected citation-ID checks, including obsolete and missing-source failures at full recall.",
  },
  {
  href: "/notes/rag-implementation-cost-worked-budget",

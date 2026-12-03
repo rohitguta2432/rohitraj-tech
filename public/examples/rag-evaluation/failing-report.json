@@ -14,10 +14,13 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -30,10 +33,15 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [
+        "refund-v2"
+      ],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": false,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": false,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -48,10 +56,17 @@
         "tenant-b-contract"
       ],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [
+        "tenant-a-contract"
+      ],
+      "unexpected_citation_ids": [
+        "tenant-b-contract"
+      ],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": false,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": false,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -66,10 +81,15 @@
         "compensation"
       ],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [
+        "compensation"
+      ],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": false,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": false,
         "abstention_matches": false,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -82,10 +102,13 @@
       "reciprocal_rank_at_k": null,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": false,
         "answer_has_citation": false,
         "abstention_has_no_citations": true
@@ -98,10 +121,17 @@
       "reciprocal_rank_at_k": 0.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [
+        "refund-v2"
+      ],
+      "unexpected_citation_ids": [
+        "refund-v1"
+      ],
       "checks": {
         "full_recall_at_k": false,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": false,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true

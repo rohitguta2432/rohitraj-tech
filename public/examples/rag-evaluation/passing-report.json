@@ -14,10 +14,13 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -30,10 +33,13 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -46,10 +52,13 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -62,10 +71,13 @@
       "reciprocal_rank_at_k": null,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -78,10 +90,13 @@
       "reciprocal_rank_at_k": null,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true
@@ -94,10 +109,13 @@
       "reciprocal_rank_at_k": 1.0,
       "forbidden_ids": [],
       "unretrieved_citation_ids": [],
+      "missing_citation_ids": [],
+      "unexpected_citation_ids": [],
       "checks": {
         "full_recall_at_k": true,
         "access_boundary": true,
         "citation_ids_retrieved": true,
+        "expected_citation_ids_match": true,
         "abstention_matches": true,
         "answer_has_citation": true,
         "abstention_has_no_citations": true

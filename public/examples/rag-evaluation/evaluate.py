@@ -2,7 +2,7 @@
 """Offline retrieval/access regression checks. Python 3.10+, standard library only.
 Usage: python3 evaluate.py cases.json results.json [--k 3]
 Exit 0: checks pass; 1: quality/access failure; 2: invalid input.
-Does NOT measure answer truth, claim support, production security or latency.
+Checks expected citation IDs, NOT answer truth, claim support, production security or latency.
 """
 import argparse
 import json
@@ -42,6 +42,7 @@ def evaluate(cases, results, k=3):
     for key, case in expected.items():
         run = actual[key]
         relevant, allowed = set(ids(case, 'relevant_ids')), set(ids(case, 'allowed_ids'))
+        expected_citations = set(ids(case, 'expected_citation_ids'))
         retrieved, citations = ids(run, 'retrieved_ids'), ids(run, 'citation_ids')
         if not relevant <= allowed:
             raise ValueError(f'{key}: relevant documents must be allowed')
@@ -51,22 +52,28 @@ def evaluate(cases, results, k=3):
             raise ValueError(f'{key}: abstention fields must be booleans')
         if must_abstain == bool(relevant):
             raise ValueError(f'{key}: abstention cases must have no relevant IDs; answerable cases need relevant IDs')
+        if not expected_citations <= relevant or bool(expected_citations) == must_abstain:
+            raise ValueError(f'{key}: expected citations must be relevant; answerable cases need citations and abstention cases need none')
         top = retrieved[:k]
         recall = len(relevant.intersection(top)) / len(relevant) if relevant else None
         rr = next((1 / rank for rank, doc in enumerate(top, 1) if doc in relevant), 0.0) if relevant else None
         # Check ALL retrieved documents, not only top-k: leaked context already crossed the boundary.
         forbidden = sorted((set(retrieved) | set(citations)) - allowed)
         unsupported_citations = sorted(set(citations) - set(retrieved))
+        missing_citations = sorted(expected_citations - set(citations))
+        unexpected_citations = sorted(set(citations) - expected_citations)
         checks = {
             'full_recall_at_k': recall is None or recall == 1.0,
             'access_boundary': not forbidden,
             'citation_ids_retrieved': not unsupported_citations,
+            'expected_citation_ids_match': not missing_citations and not unexpected_citations,
             'abstention_matches': abstain == must_abstain,
             'answer_has_citation': abstain or bool(citations),
             'abstention_has_no_citations': not abstain or not citations,
         }
         rows.append({'id': key, 'recall_at_k': recall, 'reciprocal_rank_at_k': rr,
                      'forbidden_ids': forbidden, 'unretrieved_citation_ids': unsupported_citations,
+                     'missing_citation_ids': missing_citations, 'unexpected_citation_ids': unexpected_citations,
                      'checks': checks, 'passed': all(checks.values())})
     answerable = [row for row in rows if row['recall_at_k'] is not None]
     return {'k': k, 'cases': len(rows), 'answerable_cases': len(answerable),
