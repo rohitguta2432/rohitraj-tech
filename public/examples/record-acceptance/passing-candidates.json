@@ -1,0 +1,5 @@
+[
+  {"id": "pack-quantity", "sku": "GLOVE-PAIR", "quantity": 24, "unit": "pair", "source_line_id": "line-1"},
+  {"id": "catalog-variant", "sku": "FILTER-A-EACH", "quantity": 18, "unit": "each", "source_line_id": "line-2"},
+  {"id": "ordinary-row", "sku": "NOTEBOOK-EACH", "quantity": 5, "unit": "each", "source_line_id": "line-3"}
+]

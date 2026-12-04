@@ -10,6 +10,43 @@ rag=module('rag','public/examples/rag-evaluation/evaluate.py')
 cost=module('cost','public/examples/rag-cost/calculate.py')
 weekly=module('weekly','scripts/seo-weekly-report.py')
 sql=module('sql','public/examples/sql-acceptance/demo.py')
+records=module('records','public/examples/record-acceptance/evaluate.py')
+
+class RecordAcceptanceTests(unittest.TestCase):
+ def setUp(self):
+  self.base=ROOT/'public/examples/record-acceptance'
+  self.cases=json.loads((self.base/'cases.json').read_text())
+  self.rows=json.loads((self.base/'passing-candidates.json').read_text())
+ def test_reports_reproduce_and_semantic_errors_survive_types(self):
+  for kind in ('passing','failing'):
+   rows=json.loads((self.base/f'{kind}-candidates.json').read_text())
+   report=records.evaluate(self.cases,rows)
+   self.assertEqual(report,json.loads((self.base/f'{kind}-report.json').read_text()))
+   self.assertEqual(report['schema_valid_cases'],3)
+   self.assertEqual(report['passed_cases'],3 if kind=='passing' else 1)
+  fields={r['id']:[f['field'] for f in r['field_mismatches']] for r in report['results']}
+  self.assertEqual(fields,{'pack-quantity':['quantity'],'catalog-variant':['sku'],'ordinary-row':[]})
+ def test_unit_and_source_mismatches_are_not_hidden_by_correct_quantity(self):
+  self.rows[0]['unit']='box'
+  self.rows[1]['source_line_id']='line-1'
+  report=records.evaluate(self.cases,self.rows)
+  self.assertEqual(report['schema_valid_cases'],3)
+  self.assertEqual(report['passed_cases'],1)
+  self.assertEqual(report['results'][0]['field_mismatches'][0]['field'],'unit')
+  self.assertEqual(report['results'][1]['field_mismatches'][0]['field'],'source_line_id')
+ def test_incomplete_duplicate_and_extra_exports_are_rejected(self):
+  for rows in (self.rows[:-1],self.rows+[self.rows[0]],self.rows+[dict(self.rows[0],id='extra')]):
+   with self.assertRaises(ValueError):records.evaluate(self.cases,rows)
+ def test_invalid_candidate_values_fail_instead_of_matching(self):
+  for value in (True,0,-1,24.0,'24',None):
+   with self.subTest(value=value):
+    self.rows[0]['quantity']=value
+    report=records.evaluate(self.cases,self.rows)
+    self.assertFalse(report['results'][0]['schema_valid'])
+    self.assertFalse(report['passed'])
+ def test_bad_oracle_is_invalid_not_a_candidate_failure(self):
+  self.cases[0]['expected']['quantity']=True
+  with self.assertRaises(ValueError):records.evaluate(self.cases,self.rows)
 
 class SqlAcceptanceTests(unittest.TestCase):
  def setUp(self):

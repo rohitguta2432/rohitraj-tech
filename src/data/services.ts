@@ -673,6 +673,7 @@ export const services: Service[] = [
  "For workflows with stored tasks, agree a recovery drill before handover: restored queues stay paused while your operator reconciles completed and unresolved actions against the destination systems, including work handled manually during the outage. An older task snapshot must not resend a message or repeat a completed write. Recheck current permissions and approvals before releasing any remaining work. Record missing task history, recovery time, unresolved items and the system owner's resume-or-hold decision in the delivery brief. Rehearse with synthetic tasks in isolated staging; do not replay restored work into production.",
  ],
  bullets: [
+ "Record handoff: before a CSV import, your operator checks the receiving system's SKU and quantity unit against the approved source line. In the linked synthetic record example, every candidate passes field/type checks, yet one row turns two boxes into two pairs instead of 24 and another selects the wrong product code. Rehearse finding the source, correcting the row and obtaining renewed approval before a staged import. Record the catalog version, conversion decision and receiving-system result; a valid file alone does not establish a correct handoff",
  "Source-sync handover: your operator reviews an interrupted source sync before accepting a complete import. They locate the last completed sync, missing or failed items and affected workflows, then route the gap to the connector or source owner. Rehearse recovery against an approved source inventory; matching counts alone can conceal missing IDs or wrong versions. Keep unsupported answers and actions on hold under the agreed fallback until coverage is reconciled. Record exclusions, current access checks and the owner's resume-or-hold decision in the delivery brief",
  "Integration change: your operator investigates a staged API response with a missing required field or unfamiliar status. They identify the affected workflow, locate held tasks and route the mismatch to the named integration owner. Do not interpret unreadable data as an empty result or let the agent guess a replacement field. Recheck the repaired mapping, permissions and destination outcome before the release owner resumes dependent work. Record the tested contract and decision in the delivery brief",
  "Model outage: rehearse provider timeouts and rate-limit failures with your operator in staging. Confirm that only an approved model route can receive the task; if it is unavailable too, show the agreed hold or manual workflow after bounded retries. The operator identifies delayed or stopped work, the model used and the escalation owner. Agree who can resume service and how outstanding work is reconciled; record the drill in the delivery brief",
@@ -781,8 +782,13 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-03",
+ updated: "2026-12-04",
  related: [
+ {
+ href: "/examples/record-acceptance/README.md",
+ label: "Record handoff: reproduce quantity and SKU failures",
+ description: "Run three synthetic rows, inspect field-level mismatches and plan the operator review before a receiving-system import.",
+ },
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
  label: "Prototype readiness: reproduce a static scanner boundary",
@@ -1055,7 +1061,7 @@ export const services: Service[] = [
  ],
  bullets: [
  "Answer checks: use a written rubric for source support, completeness and appropriate clarification or refusal. Agree repeat runs for variable answers before testing; keep every output and its grade instead of selecting the best attempt. Report distinct questions and total attempts separately, including failures, timeouts and ungraded outputs. If an automated grader is used, compare its decisions with a domain reviewer's grades on an agreed sample and inspect disagreements. You receive the rubric, grader version and per-attempt evidence in the acceptance report; one successful answer does not establish consistent behavior",
- "Structured-output checks: valid JSON can still contain the wrong customer, unit or total. For document-to-record work, validate required fields and allowed values in application code, then check identifiers, units and totals against approved sources and business rules. Include schema-valid but incorrect examples in acceptance; missing or conflicting evidence goes to review before downstream use. Record the field, source, failed rule and correction decision in the delivery brief",
+ "Structured-output checks: field types do not establish business correctness. The linked offline record example passes field/type checks for all three synthetic rows but catches a wrong pack quantity and a wrong product code. Agree expected records with your source owner before inspecting generated candidates; compare SKU, quantity, receiving unit and source-line reference separately. You receive expected and observed values for each failed field, plus the source and correction decision. Missing or conflicting evidence goes to review before downstream use. The fixture performs no extraction or import and is not a client accuracy result",
  "Chat-to-SQL checks: agree the business meaning, reporting period and units before generating a query. Compare returned rows and totals with domain-owner-approved answers on a fixed data snapshot; include duplicate joins, empty results and ambiguous questions that need clarification. Successful SQL execution alone does not establish a correct answer",
  ],
  },
@@ -1165,8 +1171,13 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-03",
+ updated: "2026-12-04",
  related: [
+ {
+ href: "/examples/record-acceptance/README.md",
+ label: "Structured records: run schema-valid failure cases",
+ description: "Compare synthetic quantities, units, product codes and source references with independently authored expected records.",
+ },
  {
  href: "/examples/agentgrade-readiness-probe/README.md",
  label: "Prototype readiness: reproduce a static scanner boundary",

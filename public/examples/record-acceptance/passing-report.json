@@ -1,0 +1,29 @@
+{
+  "cases": 3,
+  "schema_valid_cases": 3,
+  "passed_cases": 3,
+  "passed": true,
+  "results": [
+    {
+      "id": "pack-quantity",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [],
+      "passed": true
+    },
+    {
+      "id": "catalog-variant",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [],
+      "passed": true
+    },
+    {
+      "id": "ordinary-row",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [],
+      "passed": true
+    }
+  ]
+}

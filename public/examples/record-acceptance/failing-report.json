@@ -1,0 +1,41 @@
+{
+  "cases": 3,
+  "schema_valid_cases": 3,
+  "passed_cases": 1,
+  "passed": false,
+  "results": [
+    {
+      "id": "pack-quantity",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [
+        {
+          "field": "quantity",
+          "expected": 24,
+          "observed": 2
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "catalog-variant",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [
+        {
+          "field": "sku",
+          "expected": "FILTER-A-EACH",
+          "observed": "FILTER-B-EACH"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "ordinary-row",
+      "schema_valid": true,
+      "schema_errors": [],
+      "field_mismatches": [],
+      "passed": true
+    }
+  ]
+}

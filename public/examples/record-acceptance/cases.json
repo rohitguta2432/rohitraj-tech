@@ -1,0 +1,17 @@
+[
+  {
+    "id": "pack-quantity",
+    "source_text": "Line 1: 2 boxes of sample gloves, 12 pairs per box. Approved catalog mapping: GLOVE-PAIR; receiving unit: pair.",
+    "expected": {"sku": "GLOVE-PAIR", "quantity": 24, "unit": "pair", "source_line_id": "line-1"}
+  },
+  {
+    "id": "catalog-variant",
+    "source_text": "Line 2: 3 cases of sample filter cartridges, 6 each per case. Approved catalog mapping: FILTER-A-EACH; receiving unit: each.",
+    "expected": {"sku": "FILTER-A-EACH", "quantity": 18, "unit": "each", "source_line_id": "line-2"}
+  },
+  {
+    "id": "ordinary-row",
+    "source_text": "Line 3: 5 sample notebooks. Approved catalog mapping: NOTEBOOK-EACH; receiving unit: each.",
+    "expected": {"sku": "NOTEBOOK-EACH", "quantity": 5, "unit": "each", "source_line_id": "line-3"}
+  }
+]

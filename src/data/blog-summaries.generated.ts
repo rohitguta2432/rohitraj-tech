@@ -60,7 +60,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "freelance-ai-engineer-project-scope-2026",
     "title": "Hiring a Freelance AI Engineer: Scope and Acceptance Criteria (2026)",
     "date": "2026-10-06",
-    "updated": "2026-10-24",
+    "updated": "2026-12-04",
     "excerpt": "Define the workflow, deliverables and acceptance tests before hiring an AI engineer. A practical buyer guide with a scope template, failure drills and handover checks.",
     "readingTime": "14 min read",
     "keywords": [
