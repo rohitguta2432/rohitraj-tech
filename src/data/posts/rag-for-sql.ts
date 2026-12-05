@@ -2,7 +2,7 @@ import type { BlogPost } from '@/types/blog';
 
 export const ragForSql: BlogPost = {
   slug: 'rag-for-sql',
-  updated: '2026-10-25',
+  updated: '2026-12-05',
   seoTitle: 'RAG for SQL Generation: A Practical Guide',
   seoDescription: 'Build schema context for text-to-SQL, test business results with a runnable join-error example, and separate query accuracy from database permissions.',
   title: 'RAG for SQL Generation: Schema Context and Acceptance Tests',
@@ -58,6 +58,26 @@ The script creates an in-memory SQLite database with seven synthetic orders and 
 All three statements execute. The first repeats order 1 because it has two line items. The attempted DISTINCT fix drops a legitimate equal amount: orders 1 and 3 are different orders with the same value. The accepted query needs no line-item join for this metric. This follows the row-matching behavior described in [PostgreSQL's join documentation](https://www.postgresql.org/docs/current/queries-table-expressions.html).
 
 The script deliberately prints two rejected results and one accepted result, then exits normally. It does not measure model accuracy, retrieval quality, latency or production permissions. Its UTC strings and integer cents avoid timezone conversion and rounding; refunds, tax and currency conversion need additional cases for a real system.`,
+    },
+    {
+      heading: 'Check for accidental agreement on one snapshot',
+      content: `A matching total on one dataset can conceal a flawed query. Run the same downloaded script with its second mode:
+
+\`\`\`bash
+python3 demo.py --snapshots
+\`\`\`
+
+In the simple synthetic snapshot, order 1 has one line item and order 3 is worth 8,000 cents. Eligible orders 1, 2 and 3 total 23,000 cents. The second snapshot restores the original rows, including two line items for order 1 and the equal amounts on orders 1 and 3. The metric stays unchanged; its independently specified total is 25,000 cents.
+
+| Query | Simple: expected 23,000 | Second: expected 25,000 | Matching snapshots |
+| --- | ---: | ---: | ---: |
+| Duplicate join | 23,000 | 35,000 | 1 of 2 |
+| DISTINCT amounts | 23,000 | 15,000 | 1 of 2 |
+| Order grain | 23,000 | 25,000 | 2 of 2 |
+
+All three queries match the first snapshot. The second exposes two errors without requiring identical SQL text or calling a model. Inspect the [recorded per-snapshot results](/examples/sql-acceptance/snapshot-result.json) and [fixture changes](/examples/sql-acceptance/README.md). These authored outputs were reproduced on 5 December 2026; they are not model accuracy measurements or StellarMIND results. Both modes intentionally exit normally and report the expected failures.
+
+For [AI engineering acceptance](/services/fractional-ai-engineer), ask for the question, metric definition, snapshot identifier, eligible rows and expected versus observed result for each case. For an [FDE reporting pilot](/services/forward-deployed-engineer), have the operator and metric owner investigate the changed total, keep the affected answer out of rollout and route the query for repair. Rerun both snapshots after a correction. A finite matching set cannot prove correctness on unseen data, and result checks do not establish database permissions.`,
     },
     {
       heading: 'What you can inspect in StellarMIND',

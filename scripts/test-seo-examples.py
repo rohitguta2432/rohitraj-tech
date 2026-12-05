@@ -62,6 +62,17 @@ class SqlAcceptanceTests(unittest.TestCase):
   self.db.execute('INSERT INTO order_items VALUES (9, 1)')
   self.assertEqual(self.total(),25000)
   self.assertEqual(self.total('duplicate_join'),45000)
+ def test_single_snapshot_agreement_does_not_accept_flawed_queries(self):
+  report=sql.run_snapshot_check()
+  saved=json.loads((ROOT/'public/examples/sql-acceptance/snapshot-result.json').read_text())
+  self.assertEqual(report,saved)
+  self.assertEqual([r['actual_cents'] for r in report['snapshots'][0]['results']],[23000]*3)
+  self.assertEqual([r['actual_cents'] for r in report['snapshots'][1]['results']],[35000,15000,25000])
+  self.assertEqual([q['passed_snapshots'] for q in report['query_checks']],[1,1,2])
+  # Each run starts with isolated data; generating the simple snapshot cannot
+  # mutate the original example or a subsequent execution.
+  self.assertEqual(sql.run_demo()['results'][-1]['actual_cents'],25000)
+  self.assertEqual(sql.run_snapshot_check(),report)
  def test_equal_amount_orders_are_not_duplicates(self):
   self.db.execute("INSERT INTO orders VALUES (8, 10000, 'USD', 'paid', '2026-09-20T00:00:00Z')")
   self.db.execute('INSERT INTO order_items VALUES (9, 8)')

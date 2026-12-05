@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "metric": "Paid order value in USD, September 2026 UTC, one row per order",
+  "snapshots": [
+    {
+      "snapshot": "simple",
+      "expected_order_ids": [
+        1,
+        2,
+        3
+      ],
+      "expected_cents": 23000,
+      "results": [
+        {
+          "query": "duplicate_join",
+          "actual_cents": 23000,
+          "matches_expected": true
+        },
+        {
+          "query": "distinct_amount",
+          "actual_cents": 23000,
+          "matches_expected": true
+        },
+        {
+          "query": "order_grain",
+          "actual_cents": 23000,
+          "matches_expected": true
+        }
+      ]
+    },
+    {
+      "snapshot": "join_and_equal_amounts",
+      "expected_order_ids": [
+        1,
+        2,
+        3
+      ],
+      "expected_cents": 25000,
+      "results": [
+        {
+          "query": "duplicate_join",
+          "actual_cents": 35000,
+          "matches_expected": false
+        },
+        {
+          "query": "distinct_amount",
+          "actual_cents": 15000,
+          "matches_expected": false
+        },
+        {
+          "query": "order_grain",
+          "actual_cents": 25000,
+          "matches_expected": true
+        }
+      ]
+    }
+  ],
+  "query_checks": [
+    {
+      "query": "duplicate_join",
+      "passed_snapshots": 1,
+      "total_snapshots": 2
+    },
+    {
+      "query": "distinct_amount",
+      "passed_snapshots": 1,
+      "total_snapshots": 2
+    },
+    {
+      "query": "order_grain",
+      "passed_snapshots": 2,
+      "total_snapshots": 2
+    }
+  ]
+}

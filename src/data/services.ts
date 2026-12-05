@@ -753,7 +753,7 @@ export const services: Service[] = [
  "Schema retrieval limited to that scope; review query structure and permitted functions rather than trusting a SELECT or WITH prefix",
  "Query timeouts and result limits, plus staging tests for writes, restricted data and expensive queries",
  "Agree metric definitions, reporting timezone, currency and exclusions with your operations or finance owner; ask for clarification when a question leaves them unresolved",
- "Record generated queries and compare result rows and totals against independently checked answers on approved data snapshots, including duplicate joins and reporting-period boundaries",
+ "Rehearse a matching total that fails on another snapshot: in the linked SQL example, all three queries match the simple dataset, but two fail when repeated order lines and equal-valued orders appear. Your operator and metric owner review the eligible orders, expected total and observed mismatch, then route the query for repair before rollout. Keep the metric definition fixed and rerun both snapshots after correction; database access checks remain separate",
  ],
  doneMeans: "the domain owner accepts the result checks against agreed metric definitions, and the database owner accepts the access checks, including denied writes and out-of-scope reads. Keep unresolved questions and failed cases visible before rollout; a query executing without an error is not business acceptance.",
  },
@@ -782,7 +782,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-04",
+ updated: "2026-12-05",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -1062,7 +1062,7 @@ export const services: Service[] = [
  bullets: [
  "Answer checks: use a written rubric for source support, completeness and appropriate clarification or refusal. Agree repeat runs for variable answers before testing; keep every output and its grade instead of selecting the best attempt. Report distinct questions and total attempts separately, including failures, timeouts and ungraded outputs. If an automated grader is used, compare its decisions with a domain reviewer's grades on an agreed sample and inspect disagreements. You receive the rubric, grader version and per-attempt evidence in the acceptance report; one successful answer does not establish consistent behavior",
  "Structured-output checks: field types do not establish business correctness. The linked offline record example passes field/type checks for all three synthetic rows but catches a wrong pack quantity and a wrong product code. Agree expected records with your source owner before inspecting generated candidates; compare SKU, quantity, receiving unit and source-line reference separately. You receive expected and observed values for each failed field, plus the source and correction decision. Missing or conflicting evidence goes to review before downstream use. The fixture performs no extraction or import and is not a client accuracy result",
- "Chat-to-SQL checks: agree the business meaning, reporting period and units before generating a query. Compare returned rows and totals with domain-owner-approved answers on a fixed data snapshot; include duplicate joins, empty results and ambiguous questions that need clarification. Successful SQL execution alone does not establish a correct answer",
+ "Chat-to-SQL checks: a matching total on one dataset can conceal a flawed query. The linked SQL example runs unchanged queries across two synthetic snapshots: the duplicate-join and DISTINCT-amount queries pass the first and fail the second. Agree the metric, reporting period and units with your domain owner, then retain expected and observed rows and totals for each approved snapshot. Include empty results and questions needing clarification. These authored fixtures measure neither model accuracy nor database permissions",
  ],
  },
  {
@@ -1171,7 +1171,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-04",
+ updated: "2026-12-05",
  related: [
  {
  href: "/examples/record-acceptance/README.md",

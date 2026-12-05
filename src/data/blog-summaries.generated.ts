@@ -3268,7 +3268,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "rag-for-sql",
     "title": "RAG for SQL Generation: Schema Context and Acceptance Tests",
     "date": "2026-01-28",
-    "updated": "2026-10-25",
+    "updated": "2026-12-05",
     "excerpt": "A runnable synthetic SQL example, inspectable StellarMIND source and a checklist for evaluating retrieved schema, business results and database access.",
     "readingTime": "7 min read",
     "keywords": [
