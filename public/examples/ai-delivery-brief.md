@@ -267,6 +267,31 @@ Do not assume changing a source permission updates every derived copy immediatel
 
 Save the release/configuration version, actual results, reviewer and retest date. Use approved evidence storage; do not copy restricted payloads into this brief. Revocation controls future access and reuse under the agreed policy; it cannot erase content someone already downloaded. Retention of audit records and backups is a separate documented decision. For work that may already have executed, use the outcome checks below before deciding on another attempt.
 
+## Capacity evidence and overload recovery
+
+Use before accepting a workload or expanding a limited rollout. This is a proposed staging worksheet, not a completed load test, capacity promise or client result. Agree a bounded test in an isolated environment with synthetic or approved data, a spend ceiling and stop conditions. Do not direct a stress test at production or an unapproved external service.
+
+- Workflow, release, model route, infrastructure and dependency quotas:
+- Input-size mix, retrieved context and tool calls per task; cache state:
+- Offered arrival rate, maximum concurrent tasks, run duration and test phases:
+- Intake, queue-age, retry and usage limits; alert and recovery owners:
+- Completion criterion, latency target, recovery window and stop conditions:
+
+[AWS recommends testing request size together with request rate and recording the tested limits](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_mitigate_interaction_failure_throttle_requests.html). Choose conditions from this workflow's expected demand; there is no universal user-count threshold here. Test an approved provider separately from a simulated dependency: a mock can exercise application behavior but cannot establish the provider's actual capacity.
+
+| Proposed phase | Evidence to record | Review decision |
+|---|---|---|
+| Expected demand with representative short and long inputs | Offered and admitted tasks, intake rejections, completed, failed and unfinished work; input mix and actual concurrency | Check usable outcomes and latency against the agreed workload, including long inputs |
+| Bounded burst or a deliberately lowered staging limit | Intake decision per task, queue depth and oldest age, downstream calls and retry counts | Confirm visible overload handling and bounded retries without silently losing admitted work |
+| Return to expected demand | Backlog over time, recovery duration, expired tasks and unresolved destination outcomes | Resume only eligible work under current permissions and approvals; reconcile manual completions first |
+
+Use unique task IDs and a stated observation cutoff. Reconcile offered tasks with admitted tasks and intake rejections; split admitted work into completed, failed or cancelled (including expiry), and still pending at that cutoff. Count retry attempts separately from unique tasks. Mark missing observations explicitly. Report completion latency with its sample count and exclusions; successful-task percentiles alone do not describe rejected or unfinished work. Keep model time, queue wait and human review effort distinguishable.
+
+For an [AI engineering build](https://rohitraj.tech/services/fractional-ai-engineer), retain the repeatable workload configuration, per-task evidence and command with the receiving engineer. For an [FDE pilot](https://rohitraj.tech/services/forward-deployed-engineer), have the operator locate delayed work, explain its visible status and route the constraint to its owner. Record the release owner's expand, repair or hold decision and remaining gaps. Retest relevant workflow and quality checks after a capacity change; increasing a quota does not establish a usable or correct result.
+
+- Actual results and evidence location; untested conditions:
+- Repair owner, retest date and approved workload boundary:
+
 ## Human review capacity and overdue work
 
 Use when a person must review an output or approve an action. This is a proposed staging worksheet, not a measured staffing requirement or client result. [AWS recommends measuring queue age and limiting backlogs](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_mitigate_interaction_failure_fail_fast.html); apply those operating checks to the review step as well as automated processing.

@@ -676,6 +676,7 @@ export const services: Service[] = [
  "Record handoff: before a CSV import, your operator checks the receiving system's SKU and quantity unit against the approved source line. In the linked synthetic record example, every candidate passes field/type checks, yet one row turns two boxes into two pairs instead of 24 and another selects the wrong product code. Rehearse finding the source, correcting the row and obtaining renewed approval before a staged import. Record the catalog version, conversion decision and receiving-system result; a valid file alone does not establish a correct handoff",
  "Source-sync handover: your operator reviews an interrupted source sync before accepting a complete import. They locate the last completed sync, missing or failed items and affected workflows, then route the gap to the connector or source owner. Rehearse recovery against an approved source inventory; matching counts alone can conceal missing IDs or wrong versions. Keep unsupported answers and actions on hold under the agreed fallback until coverage is reconciled. Record exclusions, current access checks and the owner's resume-or-hold decision in the delivery brief",
  "Integration change: your operator investigates a staged API response with a missing required field or unfamiliar status. They identify the affected workflow, locate held tasks and route the mismatch to the named integration owner. Do not interpret unreadable data as an empty result or let the agent guess a replacement field. Recheck the repaired mapping, permissions and destination outcome before the release owner resumes dependent work. Record the tested contract and decision in the delivery brief",
+ "Overload rehearsal: use a bounded burst of synthetic tasks in isolated staging so your operator can distinguish work accepted into the queue from work rejected at intake. They locate the oldest pending task, identify the constrained dependency and route the alert to its owner. After arrivals fall, check that the backlog clears within the agreed recovery window; reconcile expired, manually completed and unresolved tasks before resuming them. Record the tested workload and the release owner's expand, repair or hold decision in the delivery brief. Raising a provider quota alone does not establish that the workflow can handle more work",
  "Model outage: rehearse provider timeouts and rate-limit failures with your operator in staging. Confirm that only an approved model route can receive the task; if it is unavailable too, show the agreed hold or manual workflow after bounded retries. The operator identifies delayed or stopped work, the model used and the escalation owner. Agree who can resume service and how outstanding work is reconciled; record the drill in the delivery brief",
  "Incident evidence: have your operator investigate a staged failure using a request identifier instead of pasting the conversation into a support ticket. With their assigned access, they should find the failed step, approval and destination outcome, then escalate to the named engineer. Check that an unauthorized support role cannot open restricted traces or exports. Agree any separately approved content access and record the rehearsal in the delivery brief",
  "Stop and recovery rehearsal: your operator cancels a queued task, then requests a stop while another task is already calling an integration. Verify which work stopped before execution and which actions completed or still need reconciliation. A stop request is not proof that an external action was cancelled. Keep affected items visible, assign unresolved outcomes to the system owner and record who may authorize new work. Rehearse a partial failure too; corrections need the agreed approval or manual handling, without overwriting later human changes or resending messages as a rollback. Save the evidence in the delivery brief",
@@ -782,7 +783,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-05",
+ updated: "2026-12-06",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -1101,7 +1102,7 @@ export const services: Service[] = [
  ],
  bullets: [
  "Measure cost per completed task, including retrieval, model calls, tool calls and retries; report failed or abandoned attempts as well as successful runs, with provider usage separated from application infrastructure",
- "Test representative short and long inputs at agreed concurrency, recording typical and slow responses, timeouts and rate-limit failures. Measure from task submission to the usable result, including queue and approval waits; a fast model call can hide a slow workflow. Report reviewer handling time separately so the operating estimate includes human effort",
+ "Capacity evidence: agree the input-size mix, arrival rate, concurrent tasks, test duration and configuration before a bounded staging run. Report offered, admitted, rejected, completed and unfinished tasks separately; a fast response among successful requests can hide rejected or waiting work. Measure submission-to-usable-result latency for completed tasks, state that denominator and retain timeouts and rate-limit failures alongside it. Include queue and approval waits, then check backlog recovery after arrivals fall. You receive the workload record and remaining limits in the delivery brief; report active reviewer time separately",
  "Set input-size, tool-call, retry and usage limits in application code. If work queues, agree pending-work and age limits, the alert owner and what users see when a task is delayed. Rehearse a burst of arrivals and unavailable reviewers in staging; expired work stays unexecuted pending an explicit decision, and an overloaded queue follows the agreed hold or manual fallback. Record the results in the delivery brief",
  "Hand over the workload assumptions, measured results, alert destination and person responsible for usage review. Recheck quality, latency and cost before approving a model or workflow change",
  ],
@@ -1171,7 +1172,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-05",
+ updated: "2026-12-06",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
