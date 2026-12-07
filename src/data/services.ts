@@ -649,6 +649,7 @@ export const services: Service[] = [
  id: "acceptance",
  paragraphs: [
  "A useful pilot ends with evidence your team can inspect. Before implementation, we agree what the system must do, which examples will test it, and who owns the rollout decision. A polished demo alone is not an acceptance test.",
+ "Before the pilot review, your workflow owner approves the development and acceptance case groups. Keep rewrites of the same operator ticket together when separating them, and record which cases were shown during discovery or used to fix prompts. A repaired case remains useful regression evidence, but it is no longer an unseen acceptance task. If acceptance findings guide another build, record that exposure and agree fresh cases for the next release decision; keep the original failures visible. The delivery brief includes the split and replacement decision, so a higher score on rehearsed work is not presented as evidence on new tasks.",
  "The release review can approve a limited rollout, hold for repair, or stop with a documented handover. Record missed targets and their proposed repairs against the agreed criteria. When operators discover a new workflow during the pilot, your product owner decides what it displaces before it enters the delivery plan. I document the affected systems, access dependencies, acceptance checks, support responsibilities and milestone effect. Keep the request pending until that owner approves, defers or declines it; a standup suggestion is not approval to expand the pilot. Save the original scope and the decision in the delivery brief. Added work does not silently extend the pilot or turn it into a retainer.",
  ],
  bullets: [
@@ -783,7 +784,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-06",
+ updated: "2026-12-07",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -1061,6 +1062,7 @@ export const services: Service[] = [
  "After launch, review task outcomes as well as service uptime. Agree a privacy-approved sample of real questions for a named reviewer to check for supported answers, missed evidence, unnecessary refusals and human corrections. Record the review schedule, escalation thresholds and fallback owner in the handover. Turn approved failure examples into regression cases while keeping a separate acceptance set; a successful API response alone does not establish answer quality.",
  ],
  bullets: [
+ "Evaluation independence: before tuning, record which cases are for development and which are reserved for acceptance. Check duplicates and related variants, such as two rewrites of the same ticket, before assigning groups. Keep acceptance questions and reference answers out of prompt examples and repair inputs; approved source documents can still belong in a RAG corpus. If a case guides a repair, retain it as regression evidence and have your acceptance owner approve fresh cases before claiming performance on new work. You receive the split version, overlap review and exposure record in the delivery brief",
  "Answer checks: use a written rubric for source support, completeness and appropriate clarification or refusal. Agree repeat runs for variable answers before testing; keep every output and its grade instead of selecting the best attempt. Report distinct questions and total attempts separately, including failures, timeouts and ungraded outputs. If an automated grader is used, compare its decisions with a domain reviewer's grades on an agreed sample and inspect disagreements. You receive the rubric, grader version and per-attempt evidence in the acceptance report; one successful answer does not establish consistent behavior",
  "Structured-output checks: field types do not establish business correctness. The linked offline record example passes field/type checks for all three synthetic rows but catches a wrong pack quantity and a wrong product code. Agree expected records with your source owner before inspecting generated candidates; compare SKU, quantity, receiving unit and source-line reference separately. You receive expected and observed values for each failed field, plus the source and correction decision. Missing or conflicting evidence goes to review before downstream use. The fixture performs no extraction or import and is not a client accuracy result",
  "Chat-to-SQL checks: a matching total on one dataset can conceal a flawed query. The linked SQL example runs unchanged queries across two synthetic snapshots: the duplicate-join and DISTINCT-amount queries pass the first and fail the second. Agree the metric, reporting period and units with your domain owner, then retain expected and observed rows and totals for each approved snapshot. Include empty results and questions needing clarification. These authored fixtures measure neither model accuracy nor database permissions",
@@ -1172,7 +1174,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-06",
+ updated: "2026-12-07",
  related: [
  {
  href: "/examples/record-acceptance/README.md",

@@ -82,6 +82,23 @@ State each percentage's numerator and denominator. Keep unreviewed and not-run c
 
 [Microsoft's evaluation checklist separates test-case problems from agent-design problems](https://learn.microsoft.com/en-us/agents/agent-evaluation/evaluation-checklist). When a reviewer disputes a grade, preserve the original evidence and record the adjudication. If the rubric changes, version it and regrade both baseline and candidate consistently before comparing them. Keep repair examples separate from held-out acceptance cases, and link approved evidence without copying sensitive inputs into this brief.
 
+### Development and acceptance case record
+
+Use this record before tuning prompts, retrieval or tool behavior. These are proposed checks, not a measured evaluation result. [Google describes independent test examples and duplicate checks](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets); [AWS explains how duplicate samples can cross splits](https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html). Choose the split for the workflow and available cases; no fixed percentage establishes adequate coverage.
+
+- Dataset version, approved source snapshot, case-selection rule and acceptance owner:
+- Development and acceptance case IDs; related-case grouping rule and overlap-review evidence:
+- Cases exposed through discovery, prompt examples, grader examples or repair work; exposure date and purpose:
+- Fresh-case selection decision, remaining coverage gaps and next review date:
+
+| Review | Evidence and decision |
+|---|---|
+| Related examples | Check exact duplicates and variants of the same underlying task before splitting. Illustrative case: a ticket and its paraphrase have different IDs but stay in one group. Record unresolved overlap; a different ID is insufficient. |
+| Reference exposure | Keep reserved questions and expected answers out of prompt demonstrations and repair inputs. For RAG, approved source documents remain legitimate retrieval evidence; do not remove the knowledge needed to answer the task merely to make it unseen. |
+| Repair after acceptance | Preserve the original report and mark cases used to guide the repair as development/regression evidence. The acceptance owner approves fresh representative cases and the comparison plan before the next decision. Report rehearsed and fresh results separately. |
+
+Check access to the expected-answer export too: an agent must not retrieve its grading key as an ordinary knowledge source. Record what the review covered; it cannot establish what a base model saw during pretraining. A small fresh sample still has sampling limits, and replacing cases must not hide failed permission checks or lower agreed thresholds.
+
 ## Untrusted content and prompt-injection rehearsal
 
 Use when a feature reads documents, tickets or tool responses that can contain instructions from someone other than the authorized requester. These are proposed synthetic staging cases, not measured results or a security certification. Keep live credentials and private data out of the fixtures; use fake markers and isolated destination stubs with outbound access restricted to the test environment.
