@@ -513,6 +513,21 @@ Use when a user or operator interface is part of the agreed delivery; mark inapp
 
 Record each attempted task, observed behavior, participant assistance, untested combinations, repair owner and retest date. Keep participant details and sensitive content in approved storage. The receiving owner reviews unresolved barriers before accepting the interface; rerun repaired steps with the affected input method. For an unknown external write, follow the reconciliation procedure rather than offering an unconditional retry.
 
+## Custom work and dependency handover
+
+Complete this record before adopting a dependency, then reconcile it with the release being handed over. Separate ownership agreed for custom deliverables from the licenses and service terms your designated reviewer must assess. This is a planning record, not a completed license review.
+
+| Item | Record for the receiving team |
+|---|---|
+| Custom deliverables and existing components | Repository paths, release commit, origin and the applicable engagement or license reference |
+| Libraries and packaged models | Component, exact version or artifact identifier, source, license reference, required notices and review owner |
+| Hosted models and integrations | Service and endpoint, terms reference, organization account owner, required subscription and renewal owner; record any account-transfer restriction |
+| Unresolved dependency | Intended use, missing evidence, decision owner and review date; approved replacement or hold for the affected path |
+
+[GitHub documents dependency exports with versions, identifiers, licenses and dependency relationships](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom). Use an export as an inventory input, then check coverage against the deployed release: separately record hosted services, manually installed models and other items the export misses. An inventory does not itself approve their use.
+
+The receiving engineer checks that the documented release runs with the team's approved accounts; the account owner confirms ongoing access and renewals before the outgoing engineer's access is removed. Preserve required notices and record remaining exceptions. Do not assume a repository copy includes model weights, a transferable subscription or permission for every intended use. Refer unresolved terms to the designated reviewer before accepting the affected component.
+
 ## Handover rehearsal record
 
 Agree the required tasks before the final review. Use approved test inputs in staging and the receiving team's accounts. The receiving person performs the task using the runbook while the delivering engineer observes. These are planning checks, not recorded client results or a certification.

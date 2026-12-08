@@ -547,7 +547,7 @@ export const services: Service[] = [
  "AI systems: agents, RAG pipelines, LLM features and MCP integrations, with rollout, monitoring and a support window agreed in the scope",
  "Two engagement models: fractional (2 days/week, ongoing) or a fixed-scope pilot with a defined production outcome",
  "Evaluation harnesses before launch, with recorded results and visible failure cases",
- "Your stack, your repo, your IP — I work inside your GitHub from day one",
+ "Work in your repository from day one, with custom-work ownership agreed and third-party dependencies disclosed",
  "Weekly written progress notes a non-technical founder can read",
  "Handoff documentation so your team can run the system without me",
  ],
@@ -592,6 +592,10 @@ export const services: Service[] = [
  {
  question: "How does our team take over when the FDE pilot ends?",
  answer: "We agree the transfer tasks before the final review. Your operator and receiving engineer lead a staging rehearsal using the runbook: complete an approved task, handle a failed integration, find its recorded outcome and route unresolved work to the named owner. For an operator interface, rehearse a keyboard-only review and correction with your users; record blocked controls, unclear errors and status changes they cannot perceive. Check the agreed browser and assistive technology before accepting that workflow. I observe and correct missing instructions. Record which tasks they completed, where help was needed and who owns each remaining gap in the delivery brief. Before closing, confirm the support end date, escalation route and removal of my access. If a required task is still blocked, agree a repair or keep that workflow disabled; a handover meeting alone is not acceptance.",
+ },
+ {
+ question: "What do we own, and which dependencies remain after the pilot?",
+ answer: "We agree ownership of the custom deliverables in the engagement terms and work in your repository. Before adopting a third-party library, model or hosted integration, I record its version or service, license or terms reference, account owner and any unresolved approval. Your designated reviewer decides whether it fits your intended use; repository access alone does not settle that question. At handover, your receiving engineer and account owner check the dependency record against the deployed workflow, including subscriptions and renewals needed to keep it running. Record any component that cannot be transferred, its replacement plan and the responsible owner. The delivery brief includes this record, so ending my access does not leave an unassigned dependency.",
  },
  {
  question: "What happens to integrations and data if we stop the pilot?",
@@ -784,7 +788,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-07",
+ updated: "2026-12-08",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -999,7 +1003,7 @@ export const services: Service[] = [
  "Evals and monitoring for every system shipped — you can see it working",
  "Embedded ways of working: your repo, your Slack, your standup",
  "For ongoing work, a prioritized AI backlog reviewed against observed results and business needs",
- "Source code, deployment instructions and a documented handover to your receiving engineer",
+ "Source code, deployment instructions, a third-party dependency record and a documented handover to your receiving engineer",
  ],
  techStack: [
  "Claude API",
@@ -1145,6 +1149,10 @@ export const services: Service[] = [
  answer: "Your receiving engineer runs the handover checks in staging from a clean checkout, using your team's accounts and the documented setup. They build the application, run the versioned evaluation command, deploy the agreed release and locate a failed request in the approved logs. They also exercise the documented fallback. We save the release version, commands, results and any steps that needed my help, then correct the instructions and repeat blocked tasks. This makes missing access or undocumented setup visible before ownership transfers. The delivery brief includes a record for these checks; a screen-share demonstration is not a substitute for your engineer running them.",
  },
  {
+ question: "Who owns the AI code, and can another engineer run it?",
+ answer: "We agree ownership of the custom code and deliverables in the engagement terms. You receive the source and deployment instructions in your repository, plus a record separating custom work from existing libraries, model dependencies and hosted services. For each external dependency, record the version or service, license or terms reference, account owner and any review still needed for your intended use. A successful build does not establish that those approvals or subscriptions are in place. Your designated reviewer resolves the terms; your receiving engineer tests the documented release using your team's approved accounts. Keep required notices with the handover and assign renewals or replacements to a named owner. The delivery brief includes the record; handing over application source does not make a hosted model self-hostable.",
+ },
+ {
  question: "How do we recover stored AI data after an outage?",
  answer: "For stateful features, agree which data needs backup and which indexes can be rebuilt, the acceptable interruption and data-loss window, and who owns recovery. Your receiving engineer follows the runbook to restore an approved backup into an isolated staging environment or rebuild from approved sources, then runs the agreed retrieval and access checks. Reconcile source deletions and permission changes made since the recovery point before serving users; if current authority cannot be established, keep the affected data unavailable. Record the recovered state, elapsed time, missing updates and repair owner in the delivery brief. A successful backup job alone does not demonstrate recovery.",
  },
@@ -1174,7 +1182,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-07",
+ updated: "2026-12-08",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
