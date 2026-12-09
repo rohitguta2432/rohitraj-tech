@@ -465,7 +465,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         </div>
 
                         <div style={{ marginTop: "3rem", marginBottom: "3rem" }}>
-                            <EnquiryForm sourcePath={`/services/${service.slug}`} />
+                            <EnquiryForm sourcePath={`/services/${service.slug}`} brief={service.enquiryBrief} />
                             <ContactActions enquiryHref="#enquiry" />
                         </div>
                     </div>

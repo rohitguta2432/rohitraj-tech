@@ -3,8 +3,9 @@
 import { useRef, useState, type FormEvent } from "react";
 import { trackConfirmedEnquiry } from "@/lib/contact-tracking";
 import { readVisit } from "@/lib/lead-attribution";
+import type { Service } from "@/types/service";
 
-export default function EnquiryForm({ sourcePath }: { sourcePath: string }) {
+export default function EnquiryForm({ sourcePath, brief }: { sourcePath: string; brief?: Service["enquiryBrief"] }) {
   const requestId = useRef<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "received">("idle");
   const [error, setError] = useState("");
@@ -36,8 +37,8 @@ export default function EnquiryForm({ sourcePath }: { sourcePath: string }) {
 
   return (
     <section id="enquiry" className="enquiry-card" aria-labelledby="enquiry-title">
-      <h2 id="enquiry-title">Tell me what you’re building</h2>
-      <p>Share the problem, your timeline, and what you need help with. I’ll reply to your email.</p>
+      <h2 id="enquiry-title">{brief?.title ?? "Tell me what you’re building"}</h2>
+      <p>{brief?.introduction ?? "Share the problem, your timeline, and what you need help with. I’ll reply to your email."}</p>
       {status === "received" ? (
         <div className="enquiry-success" role="status">
           <h3>Your enquiry has been received.</h3>
@@ -49,7 +50,14 @@ export default function EnquiryForm({ sourcePath }: { sourcePath: string }) {
             <label htmlFor="enquiry-name">Your name<input id="enquiry-name" name="name" autoComplete="name" minLength={2} maxLength={120} required disabled={status === "sending"} /></label>
             <label htmlFor="enquiry-email">Email<input id="enquiry-email" name="email" type="email" autoComplete="email" maxLength={254} required disabled={status === "sending"} /></label>
           </div>
-          <label htmlFor="enquiry-message">What do you need help with?<textarea id="enquiry-message" name="message" rows={4} minLength={10} maxLength={2000} placeholder="For example: an AI agent for our support team, with a first pilot this month." required disabled={status === "sending"} /></label>
+          {brief && (
+            <div id="enquiry-message-help">
+              <p>Use any of these prompts to start your brief:</p>
+              <ul style={{ color: "var(--text-secondary)", lineHeight: 1.6, listStyle: "disc", paddingLeft: "1.25rem", margin: "0 0 1rem" }}>{brief.prompts.map(prompt => <li key={prompt}>{prompt}</li>)}</ul>
+              <p>A short description is enough; mark anything you do not know. Keep credentials and private records out of this form. For more structure, use the <a href="/examples/ai-project-scoping-brief.md">optional short scoping brief</a>.</p>
+            </div>
+          )}
+          <label htmlFor="enquiry-message">What do you need help with?<textarea id="enquiry-message" name="message" rows={4} minLength={10} maxLength={2000} aria-describedby={brief ? "enquiry-message-help" : undefined} placeholder={brief?.placeholder ?? "For example: an AI agent for our support team, with a first pilot this month."} required disabled={status === "sending"} /></label>
           <label htmlFor="enquiry-discovery">How did you find me? (optional)
             <select id="enquiry-discovery" name="discoverySource" defaultValue="" disabled={status === "sending"}>
               <option value="">Prefer not to say</option>

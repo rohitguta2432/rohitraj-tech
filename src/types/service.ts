@@ -18,6 +18,13 @@ export const serviceSchema = z.object({
     answer: z.string(),
   })),
   cta: z.string(),
+  /** Optional, service-specific help for the existing free-text enquiry. */
+  enquiryBrief: z.object({
+    title: z.string().min(1),
+    introduction: z.string().min(1),
+    prompts: z.array(z.string().min(1)).min(1),
+    placeholder: z.string().min(1),
+  }).optional(),
   /** Curated shortcuts to the buyer's main delivery questions on a long page. */
   pageGuide: z.object({
     title: z.string().min(1),

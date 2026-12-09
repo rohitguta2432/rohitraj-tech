@@ -1,5 +1,7 @@
+import "@testing-library/jest-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import EnquiryForm from "../EnquiryForm";
+import { services } from "@/data/services";
 
 const receiptId = "d9a494e4-b663-42d2-9a60-f62727096535";
 const fetchMock = jest.fn();
@@ -65,4 +67,27 @@ it("accepts an optional discovery answer without cookies or automatic attributio
   const body = JSON.parse(fetchMock.mock.calls[0][1].body);
   expect(body.discoverySource).toBe("google");
   expect(body.attribution).toBeUndefined();
+});
+
+it.each(["fractional-ai-engineer", "forward-deployed-engineer"])("associates %s guidance with the message and submits only the buyer's own brief", async slug => {
+  const brief = services.find(service => service.slug === slug)!.enquiryBrief!;
+  const sourcePath = `/services/${slug}`;
+  fetchMock.mockResolvedValue({ ok: true, json: async () => ({ success: true, receiptId }) });
+  render(<EnquiryForm sourcePath={sourcePath} brief={brief} />);
+
+  expect(screen.getByRole("heading", { name: brief.title })).toBeInTheDocument();
+  const message = screen.getByLabelText("What do you need help with?");
+  expect(message).toHaveAccessibleDescription(expect.stringContaining(brief.prompts[0]));
+  expect(message).toHaveValue("");
+  expect(screen.getByRole("link", { name: "optional short scoping brief" })).toHaveAttribute("href", "/examples/ai-project-scoping-brief.md");
+  expect(screen.getAllByRole("textbox").filter(field => field.hasAttribute("required"))).toHaveLength(3);
+
+  fill();
+  fireEvent.click(screen.getByRole("button", { name: "Send project brief" }));
+  await screen.findByText("Your enquiry has been received.");
+  const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+  expect(body.sourcePath).toBe(sourcePath);
+  expect(body.message).toBe("Build an AI support agent.");
+  expect(JSON.stringify(body)).not.toContain(brief.placeholder);
+  expect(document.getElementById("enquiry-message-help")).toBeNull();
 });

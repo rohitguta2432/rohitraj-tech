@@ -520,6 +520,16 @@ export const services: Service[] = [
  },
  {
  slug: "forward-deployed-engineer",
+ enquiryBrief: {
+ title: "Discuss one workflow for an FDE pilot",
+ introduction: "Describe the workflow you want to improve and who does it today. I’ll reply to your email to clarify the pilot scope and next step.",
+ prompts: [
+ "Which operator does the task, and where do people hand work to each other?",
+ "Which systems provide inputs or receive changes, and who can approve access?",
+ "Where does the current process get stuck? Include a deadline and internal decision owner if known.",
+ ],
+ placeholder: "Example: Helpdesk-to-billing refunds, with manual exception review. Access is still unknown.",
+ },
  pageGuide: {
  title: "Plan your FDE pilot and team handover",
  links: [
@@ -788,7 +798,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-08",
+ updated: "2026-12-09",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -972,6 +982,16 @@ export const services: Service[] = [
  },
  {
  slug: "fractional-ai-engineer",
+ enquiryBrief: {
+ title: "Discuss your AI feature or prototype",
+ introduction: "Describe the feature you want to add or repair. I’ll reply to your email to clarify the engineering scope and next step.",
+ prompts: [
+ "What should one input produce, and what goes wrong with the current approach?",
+ "Is this a new feature, an existing prototype or an ongoing backlog? Describe the application and data sources.",
+ "What would an acceptable first result look like? Include a deadline or data-processing constraint if known.",
+ ],
+ placeholder: "Example: Repair old-policy citations in our search prototype. Deadline is not yet agreed.",
+ },
  pageGuide: {
  title: "Review your AI build, acceptance and ownership",
  links: [
@@ -1182,7 +1202,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-08",
+ updated: "2026-12-09",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
