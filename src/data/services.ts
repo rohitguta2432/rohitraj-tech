@@ -721,6 +721,7 @@ export const services: Service[] = [
  heading: "Shipped work that maps to forward deployed problems",
  id: "project-evidence",
  paragraphs: [
+ "For an operator-led pilot, Ballast provides a concrete approval workflow to inspect: proposals run, wait for review or are blocked with recorded reasons. Use the linked policy tests and sandbox walkthrough to plan what your operator must see and who may resolve a held action. Its pending approvals are not persisted across a restart, and live ad-account writes remain unverified. Treat those limits as handover questions: agree how held work survives interruptions and verify the destination before authorizing rollout.",
  "For a stalled pilot, inspect the linked agentgrade readiness probe before treating a repository report as rollout evidence. In the synthetic example, roadmap text triggers tracing and privacy signals while an empty evaluation directory is reported as present. Use the findings to name missing work and its owner, then require the agreed staging workflow, permission and operator-recovery checks before release. The runnable probe demonstrates a static-scanner boundary; it does not verify live integrations, grade a client system or authorize production access.",
  "These portfolio case studies let you inspect delivery patterns before a scoping call. Review the linked repositories where available; OrderPilot has a public recorded demo and a private repository. Assess each example against your workflow, data and acceptance criteria. They are engineering examples; results for a new engagement must be measured separately.",
  "Agent Autopsy's reproducible evaluation shows why operators must review diagnostic alerts before treating them as pilot acceptance evidence. In one synthetic case, a job moved from queued to running to complete, but repeated status calls triggered a loop warning. Other probes exposed missed failures. These author-written cases are not client results or a production accuracy estimate. For your pilot, agree which repeated actions are legitimate, who reviews an alert and how the final task outcome is checked. The linked case study includes the inputs, expected and observed findings, and unchanged engine source.",
@@ -798,8 +799,18 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-09",
+ updated: "2026-12-10",
  related: [
+ {
+ href: "/projects/ballast",
+ label: "Ballast: inspect the approval workflow and its limits",
+ description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
+ },
+ {
+ href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
+ label: "Ballast policy tests: reviewed source revision",
+ description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
+ },
  {
  href: "/examples/record-acceptance/README.md",
  label: "Record handoff: reproduce quantity and SKU failures",
@@ -1136,6 +1147,7 @@ export const services: Service[] = [
  {
  heading: "Review the engineering before a scoping call",
  paragraphs: [
+ "Ballast's public code makes the action boundary inspectable: its planner exposes propose_change, and application code checks the Rust engine's verdict before dispatching an update. The policy tests cover allowed budget changes, held proposals and denied limits. Use the linked source revision to review where model output becomes an executable action and which rules your own build needs. The project uses a sandbox; live ad-account writes remain unverified. These are engineering examples, with acceptance for your feature agreed separately.",
  "The linked agentgrade readiness probe shows a limit to check when taking over a prototype: its static scanner finds tracing and privacy terms in a synthetic roadmap and detects an empty evaluation directory. Those are leads to inspect, not working controls. Run the pinned example, then ask which findings come from implemented code, which describe planned work and which still need execution. The probe checks the scanner output only; it does not run the model-assisted grading step or certify a system for production.",
  "The OrderPilot demo shows source lines beside catalog suggestions, with ambiguous matches and unit conversions left for a reviewer. Use the linked case study to scope document-to-record acceptance: which source supports each field, what needs correction, and when an approved draft may be exported. Its documented boundary is a CSV export, not a live ERP integration. This is a single-user MVP with synthetic catalog data and a private repository; the optional AI path has only been tested with mocked provider responses. Treat it as a review-workflow example, not a measured extraction benchmark or client outcome.",
  "StellarMIND shows a Spring Boot MCP server, schema retrieval with pgvector and read-only SQL boundaries. For agent evaluation, the linked Agent Autopsy case study includes a pinned engine, runnable synthetic transcripts and per-case expected and observed findings. Its unchanged heuristic engine flags some successful responses as errors and misses an undeclared tool in a second parallel call. A wrong final answer also produces no finding: answer correctness is outside this engine's scope.",
@@ -1202,8 +1214,18 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-09",
+ updated: "2026-12-10",
  related: [
+ {
+ href: "/projects/ballast",
+ label: "Ballast: inspect the approval workflow and its limits",
+ description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
+ },
+ {
+ href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
+ label: "Ballast policy tests: reviewed source revision",
+ description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
+ },
  {
  href: "/examples/record-acceptance/README.md",
  label: "Structured records: run schema-valid failure cases",
