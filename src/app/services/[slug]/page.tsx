@@ -206,6 +206,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
                                         ))}
                                     </ul>
                                 )}
+                                {section.links && (
+                                    <ul style={{ paddingLeft: "1.25rem", margin: "1rem 0 0", lineHeight: 1.7 }}>
+                                        {section.links.map((link) => (
+                                            <li key={link.href} style={{ padding: "0.5rem 0" }}>
+                                                <Link href={link.href} style={{ color: "var(--accent)", textUnderlineOffset: "0.2em" }}>
+                                                    {link.label}
+                                                </Link>
+                                                {link.description && (
+                                                    <p style={{ color: "var(--text-secondary)", margin: "0.25rem 0 0", fontSize: "0.95rem" }}>
+                                                        {link.description}
+                                                    </p>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
                         ))}
 

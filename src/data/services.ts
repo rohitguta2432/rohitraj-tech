@@ -732,6 +732,33 @@ export const services: Service[] = [
  "claude-autodev: a staged development pipeline with required artifacts and checks before a stage advances",
  "OrderPilot: a recorded order-review workflow showing source evidence, ambiguous catalog matches, unit conversions and approval before CSV export. Use it to agree what an operator must resolve and what the receiving system must check. It is a single-user MVP with synthetic catalog data, not a live ERP integration; the optional AI path has only been tested with mocked provider responses",
  ],
+ links: [
+ {
+ href: "/projects/ballast",
+ label: "Ballast: review operator holds and restart limits",
+ description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
+ },
+ {
+ href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
+ label: "Ballast policy tests: reviewed source revision",
+ description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
+ },
+ {
+ href: "/examples/agentgrade-readiness-probe/README.md",
+ label: "Prototype readiness: reproduce a static scanner boundary",
+ description: "Run the pinned synthetic probe and distinguish repository signals from implemented controls and runtime acceptance evidence.",
+ },
+ {
+ href: "/projects/orderpilot",
+ label: "OrderPilot: watch review decisions before CSV export",
+ description: "Watch the recorded review flow and inspect its limits before scoping approval roles, exception handling and the receiving-system integration.",
+ },
+ {
+ href: "/projects/agent-autopsy#autopsy-evidence",
+ label: "Agent Autopsy: reproduce operator-alert false alarms",
+ description: "Review synthetic false alarms and missed failures, then define operator review and task-outcome checks for your pilot.",
+ },
+ ],
  },
  ],
  comparison: {
@@ -799,42 +826,17 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-10",
+ updated: "2026-12-11",
  related: [
- {
- href: "/projects/ballast",
- label: "Ballast: inspect the approval workflow and its limits",
- description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
- },
- {
- href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
- label: "Ballast policy tests: reviewed source revision",
- description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
- },
  {
  href: "/examples/record-acceptance/README.md",
  label: "Record handoff: reproduce quantity and SKU failures",
  description: "Run three synthetic rows, inspect field-level mismatches and plan the operator review before a receiving-system import.",
  },
  {
- href: "/examples/agentgrade-readiness-probe/README.md",
- label: "Prototype readiness: reproduce a static scanner boundary",
- description: "Run the pinned synthetic probe and distinguish repository signals from implemented controls and runtime acceptance evidence.",
- },
- {
  href: "/examples/ai-project-scoping-brief.md",
  label: "Start here: short AI project scoping brief",
  description: "Prepare one workflow, its operator and access owners, with unresolved dependencies visible before planning the pilot.",
- },
- {
- href: "/projects/orderpilot",
- label: "Order review demo: operator decisions before export",
- description: "Watch the recorded review flow and inspect its limits before scoping approval roles, exception handling and the receiving-system integration.",
- },
- {
- href: "/projects/agent-autopsy#autopsy-evidence",
- label: "Agent diagnostics: inspect the measured failures",
- description: "Review synthetic false alarms and missed failures, then define operator review and task-outcome checks for your pilot.",
  },
  {
  href: "/examples/ai-delivery-brief.md",
@@ -1013,6 +1015,7 @@ export const services: Service[] = [
  { label: "Permissions and cancellation", href: "#permission-checks" },
  { label: "Data access and retention", href: "#data-boundaries" },
  { label: "Operating budget and limits", href: "#operating-budget" },
+ { label: "Public code, demos and evaluation limits", href: "#project-evidence" },
  { label: "Handover and engagement FAQs", href: "#service-faqs" },
  { label: "Delivery brief and further reading", href: "#delivery-resources" },
  ],
@@ -1146,12 +1149,40 @@ export const services: Service[] = [
  },
  {
  heading: "Review the engineering before a scoping call",
+ id: "project-evidence",
  paragraphs: [
  "Ballast's public code makes the action boundary inspectable: its planner exposes propose_change, and application code checks the Rust engine's verdict before dispatching an update. The policy tests cover allowed budget changes, held proposals and denied limits. Use the linked source revision to review where model output becomes an executable action and which rules your own build needs. The project uses a sandbox; live ad-account writes remain unverified. These are engineering examples, with acceptance for your feature agreed separately.",
  "The linked agentgrade readiness probe shows a limit to check when taking over a prototype: its static scanner finds tracing and privacy terms in a synthetic roadmap and detects an empty evaluation directory. Those are leads to inspect, not working controls. Run the pinned example, then ask which findings come from implemented code, which describe planned work and which still need execution. The probe checks the scanner output only; it does not run the model-assisted grading step or certify a system for production.",
  "The OrderPilot demo shows source lines beside catalog suggestions, with ambiguous matches and unit conversions left for a reviewer. Use the linked case study to scope document-to-record acceptance: which source supports each field, what needs correction, and when an approved draft may be exported. Its documented boundary is a CSV export, not a live ERP integration. This is a single-user MVP with synthetic catalog data and a private repository; the optional AI path has only been tested with mocked provider responses. Treat it as a review-workflow example, not a measured extraction benchmark or client outcome.",
  "StellarMIND shows a Spring Boot MCP server, schema retrieval with pgvector and read-only SQL boundaries. For agent evaluation, the linked Agent Autopsy case study includes a pinned engine, runnable synthetic transcripts and per-case expected and observed findings. Its unchanged heuristic engine flags some successful responses as errors and misses an undeclared tool in a second parallel call. A wrong final answer also produces no finding: answer correctness is outside this engine's scope.",
  "Use the example to review what an evaluation actually measures before commissioning a repair. Ask for the input, expected behavior, observed result and limitation for each check, with task correctness evaluated separately from diagnostic signatures. These author-written fixtures are not held-out tests, client results or a production accuracy estimate. Acceptance cases for your system must come from your approved workflow and data.",
+ ],
+ links: [
+ {
+ href: "/projects/ballast",
+ label: "Ballast: inspect proposal-to-dispatch code",
+ description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
+ },
+ {
+ href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
+ label: "Ballast policy tests: reviewed source revision",
+ description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
+ },
+ {
+ href: "/examples/agentgrade-readiness-probe/README.md",
+ label: "Prototype readiness: reproduce a static scanner boundary",
+ description: "Run the pinned synthetic probe and distinguish repository signals from implemented controls and runtime acceptance evidence.",
+ },
+ {
+ href: "/projects/orderpilot",
+ label: "OrderPilot: inspect source-to-record review",
+ description: "See the recorded source-to-draft review and documented CSV boundary; use the limitations to define your own extraction and field-acceptance tests.",
+ },
+ {
+ href: "/projects/agent-autopsy#autopsy-evidence",
+ label: "Agent Autopsy: reproduce diagnostic boundary cases",
+ description: "Inspect the pinned code, synthetic inputs and per-case results, including what the diagnostic engine cannot evaluate.",
+ },
  ],
  },
  ],
@@ -1214,42 +1245,17 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-10",
+ updated: "2026-12-11",
  related: [
- {
- href: "/projects/ballast",
- label: "Ballast: inspect the approval workflow and its limits",
- description: "Review the recorded sandbox, public repository and restart limits before planning action permissions and operator handover.",
- },
- {
- href: "https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs",
- label: "Ballast policy tests: reviewed source revision",
- description: "Inspect the allowed, held and denied proposal cases. These tests exercise authored engine scenarios; they do not verify a live ad account.",
- },
  {
  href: "/examples/record-acceptance/README.md",
  label: "Structured records: run schema-valid failure cases",
  description: "Compare synthetic quantities, units, product codes and source references with independently authored expected records.",
  },
  {
- href: "/examples/agentgrade-readiness-probe/README.md",
- label: "Prototype readiness: reproduce a static scanner boundary",
- description: "Run the pinned synthetic probe and distinguish repository signals from implemented controls and runtime acceptance evidence.",
- },
- {
  href: "/examples/ai-project-scoping-brief.md",
  label: "Start here: short AI project scoping brief",
  description: "Describe one feature, approved examples and your current baseline; leave unknowns visible for the first scope review.",
- },
- {
- href: "/projects/orderpilot",
- label: "Document extraction: inspect the review workflow",
- description: "See the recorded source-to-draft review and documented CSV boundary; use the limitations to define your own extraction and field-acceptance tests.",
- },
- {
- href: "/projects/agent-autopsy#autopsy-evidence",
- label: "Agent evaluation: reproduce the boundary cases",
- description: "Inspect the pinned code, synthetic inputs and per-case results, including what the diagnostic engine cannot evaluate.",
  },
  {
  href: "/examples/ai-delivery-brief.md",

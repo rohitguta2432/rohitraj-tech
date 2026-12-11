@@ -45,6 +45,12 @@ export const serviceSchema = z.object({
     heading: z.string().min(1),
     paragraphs: z.array(z.string()),
     bullets: z.array(z.string()).optional(),
+    /** Evidence or resources kept beside the explanation they support. */
+    links: z.array(z.object({
+      href: z.string().min(1),
+      label: z.string().min(1),
+      description: z.string().optional(),
+    })).optional(),
   })).optional(),
   /** Side-by-side comparison table, e.g. FDE vs agency vs in-house hire. */
   comparison: z.object({
