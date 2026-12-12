@@ -533,6 +533,7 @@ export const services: Service[] = [
  pageGuide: {
  title: "Plan your FDE pilot and team handover",
  links: [
+ { label: "When to hire an FDE", href: "#engagement-scope" },
  { label: "Pilot plan", href: "#pilot-plan" },
  { label: "Acceptance and release decision", href: "#acceptance" },
  { label: "Limited rollout and cutover", href: "#rollout-plan" },
@@ -546,7 +547,7 @@ export const services: Service[] = [
  title: "Hire a Forward Deployed Engineer (AI)",
  metaTitle: "Hire a Forward Deployed Engineer (AI FDE)",
  metaDescription:
- "Hire Rohit Raj as your forward deployed AI engineer. Production agents, MCP integrations and LLM features, with evals and full code ownership.",
+ "Hire Rohit Raj as a forward deployed AI engineer to build a pilot with your operators, test it in your systems and hand over the code and runbook.",
  headline: "Hire a Forward Deployed Engineer Who Gets AI to Production — Not Another Stalled Pilot",
  subheadline:
  "A forward deployed engineer embeds inside your company, learns your workflows, and builds AI systems through to production. Not advice from the sidelines — working software in your repo.",
@@ -555,7 +556,7 @@ export const services: Service[] = [
  whatYouGet: [
  "An AI consultant who works as a forward deployed engineer — embedded in your Slack, your standups, your codebase",
  "AI systems: agents, RAG pipelines, LLM features and MCP integrations, with rollout, monitoring and a support window agreed in the scope",
- "Two engagement models: fractional (2 days/week, ongoing) or a fixed-scope pilot with a defined production outcome",
+ "A fixed-scope pilot with a rollout decision, or ongoing fractional delivery on agreed days each week",
  "Evaluation harnesses before launch, with recorded results and visible failure cases",
  "Work in your repository from day one, with custom-work ownership agreed and third-party dependencies disclosed",
  "Weekly written progress notes a non-technical founder can read",
@@ -614,18 +615,20 @@ export const services: Service[] = [
  ],
  sections: [
  {
- heading: "When you need a forward deployed engineer, and when you don't",
+ heading: "When should you hire a forward deployed engineer?",
+ id: "engagement-scope",
  paragraphs: [
- "The forward deployed model fits work where requirements emerge from using the real systems: your ticketing tool, your warehouse, your permission rules and the people whose daily work changes. The engineer needs access to those people and approved examples to discover the constraints, build the integration, and review it with the users.",
- "Choose embedded delivery when workflow discovery and implementation need to happen together. A model evaluation with a clear dataset may fit a narrower consulting project. A product feature with stable requirements may fit a scoped freelance AI engineering build. The engagement should match the decisions and access the work requires.",
+ "Hire an FDE when the people doing the work need to help define how the software should behave. A stalled demo is a good starting point if your operators can show me where it breaks down.",
+ "Consider a hypothetical order desk. Who can resolve a product match when an order leaves out the size? Sales may know what the customer meant, but only the catalog owner can approve a substitution. That handoff shapes the pilot.",
  ],
  bullets: [
- "Good fit: a pilot that worked in a demo and stalled before production",
- "Good fit: an agent that needs to read or act on internal systems, where nobody trusts it with production credentials yet",
- "Good fit: leadership wants AI shipped this quarter, and the in-house team is fully booked on the core product",
- "Not a fit: you want a strategy document with no build. Hire an advisor for that",
- "Consider scoped freelance delivery: a standalone feature with clear requirements and a defined handover",
- "Not a fit: the AI workload already fills five days a week, permanently. Hire full-time, and I can help write that spec",
+ "For the first milestone, I trace one exception with sales and the catalog owner, then build the review path in staging. The order stays on hold while the size is unknown.",
+ "At the pilot review, an operator finds the original line, records the clarification and routes any substitution for approval. If the reviewer is unavailable, the team must be able to keep the order on hold and follow up manually.",
+ "Before any live imports, your release owner reviews the recorded decisions and runbook. Reserve fractional days for continuing work, or hire full-time if the workflow needs a permanent owner every day.",
+ ],
+ links: [
+ { href: "/examples/ai-project-scoping-brief.md", label: "Use the sample pilot brief to name the operator and decision owner" },
+ { href: "/services/fractional-ai-engineer", label: "Already have review rules? Scope a freelance AI engineering build" },
  ],
  },
  {
@@ -639,7 +642,7 @@ export const services: Service[] = [
  "Week 2: target a first working slice in staging against approved examples, with gaps and dependencies visible",
  "Weeks 3–4: the work that separates a demo from production: evals in CI, permission scopes, audit logging, failure handling, a fallback when the model is down or wrong",
  "Week 5: review acceptance evidence with the release owner; if approved, begin a limited rollout behind a flag or a human-approval step",
- "Week 6: decision point. Stop with a documented system your team owns, or continue on a fractional retainer for the next items on the backlog",
+ "Week 6: hand over the code, runbook and outstanding decisions under the agreed terms, or plan the next items on a fractional retainer",
  ],
  },
  {
@@ -826,17 +829,12 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-11",
+ updated: "2026-12-12",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
  label: "Record handoff: reproduce quantity and SKU failures",
  description: "Run three synthetic rows, inspect field-level mismatches and plan the operator review before a receiving-system import.",
- },
- {
- href: "/examples/ai-project-scoping-brief.md",
- label: "Start here: short AI project scoping brief",
- description: "Prepare one workflow, its operator and access owners, with unresolved dependencies visible before planning the pilot.",
  },
  {
  href: "/examples/ai-delivery-brief.md",
@@ -852,11 +850,6 @@ export const services: Service[] = [
  href: "/notes/rag-evaluation-harness-retrieval-permissions",
  label: "Runnable RAG acceptance example",
  description: "Run the full-recall example that still fails citation selection; use the missing and unexpected source IDs in operator review.",
- },
- {
- href: "/services/fractional-ai-engineer",
- label: "Freelance AI Engineer",
- description: "For a defined AI product feature or recurring engineering backlog, with scope and handover agreed upfront.",
  },
  {
  href: "/notes/freelance-ai-engineer-project-scope-2026",
@@ -1061,11 +1054,16 @@ export const services: Service[] = [
  ],
  },
  {
- heading: "A scoped project or a fractional AI engineer?",
+ heading: "Should you scope one feature or hire a fractional AI engineer?",
  id: "engagement-scope",
  paragraphs: [
- "A scoped project fits one defined outcome with stable inputs and a clear handover. A fractional engagement fits an evolving backlog that needs the same engineer making architecture decisions, shipping changes and checking how the system behaves after release. We choose the engagement around the work rather than treating every AI task as a long retainer.",
- "For work that requires daily contact with operators and several internal systems, the forward deployed engineer pilot is the more specific option. For a product backlog of agents, retrieval and LLM features, this freelance AI engineering engagement keeps design and delivery with one person.",
+ "Choose a scoped build when you can show me the input, the expected result and who will accept it. Suppose your team already has rules for reviewing purchase orders and needs a feature that suggests catalog matches.",
+ "The first deliverable is a draft order with a source line for each item. Your reviewer checks an exact match and an order that omits the size. If the catalog lists two sizes, the feature must flag the incomplete line for review and leave the product code blank. Placing an order is outside this scope.",
+ "Choose fractional delivery if you expect a stream of changes. As suppliers add new formats, I can use reserved days to extend the parser and rerun earlier test cases to catch regressions.",
+ ],
+ links: [
+ { href: "/examples/ai-project-scoping-brief.md", label: "Adapt the sample feature brief and acceptance checks" },
+ { href: "/services/forward-deployed-engineer", label: "Still deciding who handles exceptions? Explore an embedded FDE pilot" },
  ],
  },
  {
@@ -1233,7 +1231,7 @@ export const services: Service[] = [
  },
  {
  question: "Can you train my existing team on Claude Code and AI-assisted development?",
- answer: "Yes — this is an increasingly common part of engagements. I set up Claude Code for your team: custom skills for your codebase, MCP servers for your internal tools, agent workflows for repetitive engineering work, and guardrails so AI-written code meets your review bar. Your engineers ship faster with AI instead of watching me do it.",
+ answer: "Yes. We can use a task from your repository to make a change with Claude Code, run your tests and review the diff. Depending on the task, I can set up a reusable skill or connect an approved internal tool through MCP. For handover, another engineer repeats the workflow and explains which changes they would reject under your review rules.",
  },
  {
  question: "Do you work with companies outside India?",
@@ -1245,17 +1243,12 @@ export const services: Service[] = [
  },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-11",
+ updated: "2026-12-12",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
  label: "Structured records: run schema-valid failure cases",
  description: "Compare synthetic quantities, units, product codes and source references with independently authored expected records.",
- },
- {
- href: "/examples/ai-project-scoping-brief.md",
- label: "Start here: short AI project scoping brief",
- description: "Describe one feature, approved examples and your current baseline; leave unknowns visible for the first scope review.",
  },
  {
  href: "/examples/ai-delivery-brief.md",
@@ -1291,11 +1284,6 @@ export const services: Service[] = [
  href: "/services/claude-code-consultant",
  label: "Claude Code Consultant",
  description: "The team-enablement half of this engagement as a standalone rollout.",
- },
- {
- href: "/services/forward-deployed-engineer",
- label: "Hire a Forward Deployed Engineer",
- description: "Fixed-scope pilot with a defined production outcome, if you want proof before a retainer.",
  },
  ],
  },

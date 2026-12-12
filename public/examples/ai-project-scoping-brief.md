@@ -22,6 +22,18 @@ Use this before a first conversation about a defined AI feature or an embedded F
 
 Use the [freelance AI engineering service](/services/fractional-ai-engineer) for a defined feature or an evolving AI backlog. Use the [forward deployed engineering service](/services/forward-deployed-engineer) when discovery with operators and integration across their workflow need to happen together.
 
+## Two sample briefs for the same order
+
+These examples are hypothetical. An order says “six blue filters” and the catalog lists both small and large blue filters. Copy the brief closest to your situation and replace the details.
+
+### Feature build with an existing review rule
+
+> Our order desk already handles missing sizes. We need a draft in our existing app. For “six large blue filters”, show the approved large filter code, quantity six and the source line. For “six blue filters”, keep the quantity and source, leave the code blank and flag the missing size. Our product lead will check both drafts against the sample catalog. Our engineer needs the code and repeatable tests. Exclude live orders and customer messages.
+
+### Embedded pilot with an unresolved handoff
+
+> Sales asks the customer about missing sizes, but nobody tracks the order while we wait. Our catalog owner approves substitutions. Work with both teams to agree who follows up and build a staging queue for one order desk. Show us a clarified order and one that stays on hold while the approver is away. Our operations lead will check the decision history and manual follow-up before considering rollout. Staging access is pending. Keep live imports disabled.
+
 ## Remote collaboration and review availability
 
 Complete this together before committing dates. Required hours are a constraint to assess, not confirmed availability. Rohit is based in Bengaluru, India (IST, UTC+5:30); record each participant's local time zone and check the actual meeting dates when daylight-saving changes apply.

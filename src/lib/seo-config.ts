@@ -195,7 +195,7 @@ export const serviceSchema = {
         url: SITE_CONFIG.url,
     },
     name: 'AI Consulting & Forward Deployed Engineering',
-    description: 'AI consulting delivered forward-deployed: one senior engineer embedded with your team, shipping agents, MCP integrations, and LLM features to production. Fractional retainer or fixed-scope pilot; full code ownership.',
+    description: 'Rohit Raj works with your team to build and evaluate AI agents, MCP integrations and LLM features. The engagement terms define ownership of custom code. The handover identifies third-party dependencies.',
     areaServed: [
         { '@type': 'Country', name: 'India' },
         { '@type': 'Place', name: 'Worldwide' },
@@ -217,7 +217,7 @@ export const serviceSchema = {
                 itemOffered: {
                     '@type': 'Service',
                     name: 'Text-to-SQL Systems',
-                    description: 'Natural language to SQL query systems with high accuracy and schema-awareness.',
+                    description: 'Build text-to-SQL features using schema retrieval and test query results against agreed examples.',
                 },
             },
             {
