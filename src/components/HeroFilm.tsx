@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import DuckBot from "@/components/brand/DuckBot";
 import type { Film } from "@/components/megacity/engine";
 import { FILM_DURATION, phaseAt } from "@/components/megacity/timeline";
+import { pickScene, TALL_QUERY, VIDEO_SCENES } from "@/components/heroScenes";
 // Imported, not referenced by its /images path: the bundler serves it from a
 // content-hashed URL with a one-year immutable cache, where files requested
 // straight from public/ are only cached for five seconds by the host.
@@ -11,9 +12,14 @@ import poster from "../../public/images/megacity/poster.webp";
 
 type Status = "idle" | "loading" | "ready" | "failed";
 
+/** What the hero needs from whatever plays behind it: the live film or a video. */
+type Player = Pick<Film, "play" | "pause" | "isPlaying" | "dispose">;
+
 interface FilmControls {
     status: Status;
     playing: boolean;
+    /** The HUD's chapter while a video scene plays; null while the film names its own. */
+    label: string | null;
     togglePlay: () => void;
     /** Hear the film's clock every frame, without re-rendering anything. */
     onFrame: (listener: (t: number) => void) => () => void;
@@ -22,7 +28,53 @@ interface FilmControls {
 const FilmContext = createContext<FilmControls | null>(null);
 
 /**
- * The hero's moving background: Megacity Awakening, drawn live behind the copy.
+ * Play a looping, muted background video through the same controls as the film.
+ * Nothing is downloaded until the first play(), so a visitor who never starts it
+ * (reduced motion) only ever loads its still.
+ */
+function videoPlayer(
+    el: HTMLVideoElement,
+    src: string,
+    { onPlayState, onFrame }: { onPlayState: (playing: boolean) => void; onFrame: (t: number) => void },
+): Player {
+    let raf = 0;
+    const tick = () => {
+        onFrame(el.currentTime);
+        raf = requestAnimationFrame(tick);
+    };
+    const playingNow = () => {
+        onPlayState(true);
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(tick);
+    };
+    const paused = () => {
+        onPlayState(false);
+        cancelAnimationFrame(raf);
+    };
+    el.addEventListener("playing", playingNow);
+    el.addEventListener("pause", paused);
+    // React leaves the muted attribute off the element, and browsers only autoplay muted video.
+    el.muted = true;
+    return {
+        play: () => {
+            if (!el.getAttribute("src")) el.src = src;
+            // Refused autoplay (iOS Low Power Mode) keeps the still and offers the play button.
+            el.play().catch(paused);
+        },
+        pause: () => el.pause(),
+        isPlaying: () => !el.paused,
+        dispose: () => {
+            cancelAnimationFrame(raf);
+            el.removeEventListener("playing", playingNow);
+            el.removeEventListener("pause", paused);
+            el.pause();
+        },
+    };
+}
+
+/**
+ * The hero's moving background: on a first visit Megacity Awakening, drawn live
+ * behind the copy, and on each visit after that the next scene in `heroScenes`.
  *
  * The hero text stays server-rendered on top, so the headline is still the first
  * thing to paint and the page reads the same with the film off. Underneath sits a
@@ -32,23 +84,40 @@ const FilmContext = createContext<FilmControls | null>(null);
  * first touch, or after a few seconds — so it never competes with the hero for
  * bandwidth or main-thread time. It pauses whenever the hero is off screen, and
  * reduced-motion visitors get the film's final frame as a still until they press play.
+ *
+ * Storage only exists in the browser, so the visit's scene is picked after
+ * hydration: the server paints the film's poster, and a video scene's still fades
+ * in over it. The video keeps the film's timing — loaded after the page, paused
+ * off screen — and reduced-motion visitors get its still until they press play.
  */
 export function HeroFilm({ className, children }: { className: string; children: ReactNode }) {
     const sectionRef = useRef<HTMLElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const filmRef = useRef<Film | null>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const filmRef = useRef<Player | null>(null);
     const userPaused = useRef(false);
     const frameListeners = useRef(new Set<(t: number) => void>());
+    const picked = useRef<number | null>(null);
+    const [scene, setScene] = useState<number | null>(null);
     const [status, setStatus] = useState<Status>("idle");
     const [playing, setPlaying] = useState(false);
+    const video = scene ? VIDEO_SCENES[scene - 1] : null;
+
+    useEffect(() => {
+        // Held in a ref so a re-run effect (Strict Mode) does not advance the rotation twice.
+        picked.current ??= pickScene();
+        setScene(picked.current);
+    }, []);
 
     useEffect(() => {
         const section = sectionRef.current;
         const canvas = canvasRef.current;
-        if (!section || !canvas) return;
+        const el = videoRef.current;
+        if (scene === null || !section || !(canvas || el)) return;
         if (typeof window.matchMedia !== "function" || typeof IntersectionObserver === "undefined") return;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const lite = window.matchMedia("(pointer: coarse)").matches || Math.min(window.innerWidth, window.innerHeight) < 600;
+        const clip = scene > 0 ? VIDEO_SCENES[scene - 1] : null;
         // Real input only: a touch or wheel always precedes a user's scroll, while bare
         // scroll events also fire from the router's own scroll handling on load.
         const triggers = ["pointerdown", "touchstart", "keydown", "wheel"] as const;
@@ -62,11 +131,29 @@ export function HeroFilm({ className, children }: { className: string; children:
             window.clearTimeout(timer);
             for (const t of triggers) window.removeEventListener(t, soon);
         };
+        const onFrame = (t: number) => frameListeners.current.forEach((listener) => listener(t));
+        const start = (player: Player) => {
+            if (cancelled) {
+                player.dispose();
+                return;
+            }
+            filmRef.current = player;
+            setStatus("ready");
+            if (reduce) return;
+            if (onScreen) player.play();
+            else autoPaused = true;
+        };
         const boot = () => {
             if (booted || cancelled) return;
             booted = true;
             disarm();
             setStatus("loading");
+            if (clip && el) {
+                const tall = window.matchMedia(TALL_QUERY).matches;
+                start(videoPlayer(el, tall ? clip.src.tall : clip.src.wide, { onPlayState: setPlaying, onFrame }));
+                return;
+            }
+            if (!canvas) return;
             import("@/components/megacity/engine")
                 // A background sits under copy, so it runs a touch brighter with a lighter vignette.
                 .then(({ createFilm }) => createFilm(canvas, {
@@ -74,19 +161,13 @@ export function HeroFilm({ className, children }: { className: string; children:
                     exposure: 1.45,
                     vignette: 0.78,
                     onPlayState: setPlaying,
-                    onFrame: (t) => frameListeners.current.forEach((listener) => listener(t)),
+                    onFrame,
                 }),
             )
                 .then((film) => {
-                    if (cancelled) {
-                        film.dispose();
-                        return;
-                    }
-                    filmRef.current = film;
-                    setStatus("ready");
+                    // Reduced motion: the film's final frame stands in as the still.
                     if (reduce) film.seek(FILM_DURATION);
-                    else if (onScreen) film.play();
-                    else autoPaused = true;
+                    start(film);
                 })
                 .catch(() => {
                     if (!cancelled) setStatus("failed");
@@ -127,12 +208,14 @@ export function HeroFilm({ className, children }: { className: string; children:
             filmRef.current?.dispose();
             filmRef.current = null;
         };
-    }, []);
+    }, [scene]);
 
+    const label = video?.label ?? null;
     const controls = useMemo<FilmControls>(
         () => ({
             status,
             playing,
+            label,
             onFrame: (listener) => {
                 frameListeners.current.add(listener);
                 return () => frameListeners.current.delete(listener);
@@ -149,17 +232,38 @@ export function HeroFilm({ className, children }: { className: string; children:
                 }
             },
         }),
-        [status, playing],
+        [status, playing, label],
     );
 
     return (
         <FilmContext.Provider value={controls}>
-            <section ref={sectionRef} className={className} data-film={status}>
+            <section ref={sectionRef} className={className} data-film={status} data-scene={video?.id ?? "megacity"}>
                 <div className="poster-film" aria-hidden="true">
                     {/* The opening frame, painted before the film exists; it doubles as the no-WebGL fallback. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={poster.src} alt="" width={poster.width} height={poster.height} fetchPriority="high" decoding="async" />
-                    <canvas ref={canvasRef} />
+                    {video ? (
+                        <>
+                            {/* The video's first frame, faded in over the film's poster once it has loaded. */}
+                            <picture>
+                                <source media={TALL_QUERY} srcSet={video.still.tall.src} width={video.still.tall.width} height={video.still.tall.height} />
+                                <img
+                                    className="poster-film-still"
+                                    src={video.still.wide.src}
+                                    alt=""
+                                    width={video.still.wide.width}
+                                    height={video.still.wide.height}
+                                    decoding="async"
+                                    onLoad={(e) => {
+                                        e.currentTarget.dataset.on = "";
+                                    }}
+                                />
+                            </picture>
+                            <video ref={videoRef} muted playsInline loop preload="none" disablePictureInPicture disableRemotePlayback />
+                        </>
+                    ) : (
+                        <canvas ref={canvasRef} />
+                    )}
                 </div>
                 <div className="poster-scrim" aria-hidden="true" />
                 <FilmHud />
@@ -326,15 +430,17 @@ function FilmHud() {
     const film = useContext(FilmContext);
     const clock = useRef<HTMLSpanElement>(null);
     const onFrame = film?.onFrame;
+    const label = film?.label ?? null;
+    const chapter = useCallback((t: number) => (label ?? phaseAt(t)).toUpperCase(), [label]);
 
     useEffect(() => {
         if (!onFrame) return;
         let shown = "";
         return onFrame((t) => {
-            const text = `T+${pad(Math.floor(t))}.${Math.floor((t % 1) * 10)} / ${phaseAt(t).toUpperCase()}`;
+            const text = `T+${pad(Math.floor(t))}.${Math.floor((t % 1) * 10)} / ${chapter(t)}`;
             if (text !== shown && clock.current) clock.current.textContent = shown = text;
         });
-    }, [onFrame]);
+    }, [onFrame, chapter]);
 
     return (
         <div className="poster-hud" aria-hidden="true">
@@ -347,7 +453,8 @@ function FilmHud() {
             </span>
             <span className="poster-hud-read" data-at="tr">
                 <span className="poster-hud-live" />
-                <span ref={clock}>T+00.0 / {phaseAt(0).toUpperCase()}</span>
+                {/* Keyed by scene: the clock's text is written straight to the DOM each frame, so a new scene gets a fresh node rather than React patching one it no longer owns. */}
+                <span ref={clock} key={label ?? "film"}>{`T+00.0 / ${chapter(0)}`}</span>
             </span>
         </div>
     );

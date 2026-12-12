@@ -5344,7 +5344,8 @@ code,
 }
 
 .poster-film img,
-.poster-film canvas {
+.poster-film canvas,
+.poster-film video {
   position: absolute;
   inset: 0;
   display: block;
@@ -5352,8 +5353,20 @@ code,
   height: 100%;
 }
 
-.poster-film img {
+.poster-film img,
+.poster-film video {
   object-fit: cover;
+}
+
+/* A video scene's still (its first frame) fades in over the film's poster once it has
+   loaded. The video plays on top of it without a fade: its first frame is the still. */
+.poster-film-still {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.poster-film-still[data-on] {
+  opacity: 1;
 }
 
 /* The canvas stays hidden until its first frame is drawn, then cross-fades over the poster. */
@@ -5378,6 +5391,15 @@ code,
     linear-gradient(90deg, rgba(3, 5, 11, 0.62) 0%, rgba(3, 5, 11, 0.46) 34%, rgba(3, 5, 11, 0.2) 62%, rgba(3, 5, 11, 0.04) 100%),
     linear-gradient(0deg, rgba(3, 5, 11, 0.7) 0%, rgba(3, 5, 11, 0) 30%),
     linear-gradient(180deg, rgba(3, 5, 11, 0.4) 0%, rgba(3, 5, 11, 0) 18%);
+}
+
+/* The video scenes are brighter than the film's night street (the Synthetic City is
+   lilac and salmon), so the text column gets a deeper shade over them. */
+.poster:not([data-scene="megacity"]) .poster-scrim {
+  background:
+    linear-gradient(90deg, rgba(3, 5, 11, 0.74) 0%, rgba(3, 5, 11, 0.6) 34%, rgba(3, 5, 11, 0.26) 62%, rgba(3, 5, 11, 0.06) 100%),
+    linear-gradient(0deg, rgba(3, 5, 11, 0.78) 0%, rgba(3, 5, 11, 0) 34%),
+    linear-gradient(180deg, rgba(3, 5, 11, 0.46) 0%, rgba(3, 5, 11, 0) 20%);
 }
 
 /* The camera frame over the film (FilmHud): corner marks and two mono readouts,
@@ -5751,10 +5773,15 @@ code,
   .poster-scrim {
     background: linear-gradient(180deg, rgba(3, 5, 11, 0.36) 0%, rgba(3, 5, 11, 0.5) 45%, rgba(3, 5, 11, 0.72) 100%);
   }
+
+  .poster:not([data-scene="megacity"]) .poster-scrim {
+    background: linear-gradient(180deg, rgba(3, 5, 11, 0.5) 0%, rgba(3, 5, 11, 0.62) 45%, rgba(3, 5, 11, 0.82) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poster-film canvas {
+  .poster-film canvas,
+  .poster-film-still {
     transition: none;
   }
 }

@@ -139,6 +139,11 @@
   opacity: 1;
 }
 
+/* It shows the film's finished city, so it belongs over the film only, not the video scenes. */
+.poster:not([data-scene="megacity"]) .nx-lens {
+  display: none;
+}
+
 .nx-lens img {
   position: absolute;
   inset: 0;
