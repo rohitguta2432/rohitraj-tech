@@ -14,12 +14,14 @@ import awakeTall from "../../public/images/hero/awake-tall.webp";
  * The hero's backgrounds, one per visit to the home page.
  *
  * Scene 0 is Megacity Awakening, the live WebGL film whose story the rest of the
- * home page tells, so a first visit always gets it. The others are looping videos
- * rendered from two companion three.js scenes (the Orbit rain district and the
- * Synthetic City), with no text in the picture so the hero copy sits over them,
- * and a second of crossfade at the end so the loop has no seam. Each comes in a
- * 16:9 cut for landscape screens and a 9:16 cut for portrait ones, and its still
- * is the video's first frame, so playback starts without a jump.
+ * home page tells. A first visit starts at a random scene and every later one
+ * moves on to the next, so a visitor sees all five before any comes back. The
+ * others are looping videos rendered from two companion three.js scenes (the
+ * Orbit rain district and the Synthetic City), with no text in the picture so the
+ * hero copy sits over them, and a second of crossfade at the end so the loop has
+ * no seam. Each comes in a 16:9 cut for landscape screens and a 9:16 cut for
+ * portrait ones, and its still is the video's first frame, so playback starts
+ * without a jump.
  */
 export interface VideoScene {
     id: string;
@@ -51,16 +53,21 @@ export const TALL_QUERY = "(max-aspect-ratio: 4/5)";
 
 const KEY = "rr-hero-scene";
 
-/** The scene after the one stored last time; the film when nothing usable was stored. */
-export function sceneAfter(last: string | null): number {
+/**
+ * The scene after the one stored last time. With nothing usable stored (a first
+ * visit, or a browser that forgets, such as a private window or an app's
+ * built-in browser) it picks one at random, so those visitors don't all land on
+ * the same scene.
+ */
+export function sceneAfter(last: string | null, random: () => number = Math.random): number {
     const n = last === null ? NaN : Number(last);
-    return Number.isInteger(n) && n >= 0 ? (n + 1) % SCENE_COUNT : 0;
+    return Number.isInteger(n) && n >= 0 ? (n + 1) % SCENE_COUNT : Math.floor(random() * SCENE_COUNT);
 }
 
 /**
  * Pick this visit's scene and remember it, so the next visit (a reload, or coming
  * back through a link) moves on to the next one. Where storage is blocked every
- * visit gets the film.
+ * visit is a random scene.
  */
 export function pickScene(): number {
     try {
@@ -68,6 +75,6 @@ export function pickScene(): number {
         window.localStorage.setItem(KEY, String(next));
         return next;
     } catch {
-        return 0;
+        return sceneAfter(null);
     }
 }
