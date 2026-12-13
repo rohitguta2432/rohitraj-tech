@@ -2,14 +2,14 @@ import type { BlogPost } from '@/types/blog';
 
 export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   slug: 'what-does-a-forward-deployed-engineer-do-2026',
-  updated: "2026-11-28",
-  seoTitle: "What Is a Forward Deployed Engineer (FDE)? Role and Skills",
-  seoDescription: "What is a forward deployed engineer (FDE)? A plain definition, what the role does week to week, the FDSE and Delta titles, skills, and when to hire one.",
+  updated: "2026-12-13",
+  seoTitle: "What Is a Forward Deployed Engineer (FDE)? Role, Skills",
+  seoDescription: "What is a forward deployed engineer (FDE)? A plain definition, day-to-day work, FDE vs software and solutions engineers, skills, and how FDEs are hired.",
   title: 'What Is a Forward Deployed Engineer? Role, Skills and When to Hire One',
   date: '2026-09-05',
   excerpt:
-    'A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs across teams, and when an embedded FDE or freelance AI engineer fits the work.',
-  readingTime: '12 min read',
+    'A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs from software and solutions engineers, how companies interview and hire FDEs, and when an embedded FDE or freelance AI engineer fits the work.',
+  readingTime: '14 min read',
   keywords: [
     'forward deployed engineer',
     'what is a forward deployed engineer',
@@ -23,6 +23,13 @@ export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
     'forward deployed engineer skills',
     'hire forward deployed engineer',
     'fractional forward deployed engineer',
+    'how to hire a forward deployed engineer',
+    'forward deployed engineer hiring process',
+    'forward deployed engineer interview',
+    'forward deployed engineer interview questions',
+    'fde interview loop',
+    'forward deployed engineer job description',
+    'forward deployed engineer work sample',
   ],
   coverImage: {
     src: '/images/notes/what-does-a-forward-deployed-engineer-do-2026-cover.jpg',
@@ -31,13 +38,15 @@ export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   sections: [
     {
       heading: 'TL;DR',
-      content: `A **forward deployed engineer (FDE)** is a customer-facing software engineer who turns a specific customer's problem into working software: understanding the workflow, integrating data and systems, deploying the solution, and checking whether it works for users. Responsibilities vary by company; the defining feature is close involvement in the customer's delivery outcome. If you need that embedded ownership, [hire a forward deployed engineer](/services/forward-deployed-engineer). If you need hands-on AI delivery for an existing product backlog, compare the [freelance AI engineer engagement](/services/fractional-ai-engineer).`,
+      content: `A **forward deployed engineer (FDE)** is a software engineer who works directly with a customer to turn that customer's specific problem into working, deployed software. Instead of building one capability for many customers, an FDE learns the customer's workflow, connects their data and systems, ships the solution into their environment and stays responsible for it after launch. If you need that embedded ownership, [hire a forward deployed engineer](/services/forward-deployed-engineer); for hands-on AI delivery against an existing product backlog, compare the [freelance AI engineer engagement](/services/fractional-ai-engineer).`,
     },
     {
       heading: 'What is a forward deployed engineer?',
       content: `By [Rohit Raj](/about) — AI Consultant · Forward Deployed Engineer · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
 
-A **forward deployed engineer** is a software engineer who works from inside the customer's organisation rather than from inside the vendor's product team. The "forward deployed" phrase is borrowed from the military: forward deployed units operate at the front, close to where things actually happen, instead of at headquarters.
+**Definition:** a forward deployed engineer is a software engineer who builds, deploys and supports software for one specific customer, inside that customer's systems, rather than building a general product feature for many customers.
+
+In plain terms, a **forward deployed engineer** is a software engineer who works from inside the customer's organisation rather than from inside the vendor's product team. The "forward deployed" phrase is borrowed from the military: forward deployed units operate at the front, close to where things actually happen, instead of at headquarters.
 
 Applied to software, that means the FDE sits with the customer — in their meetings, their data, their compliance rules, their half-documented legacy systems — and builds the thing that makes a product work for that customer specifically. They are not writing a ticket for someone else to pick up in two sprints. They are the person who ships it, deploys it into the customer's environment, and answers for it when it breaks.
 
@@ -140,6 +149,34 @@ Notice how little of that list is "prompting". The model is the cheap part. The 
 - **Ownership.** The defining trait. The FDE does not hand off at "deployed"; they hand off at "your team can run this without me".`,
     },
     {
+      id: 'how-companies-hire-forward-deployed-engineers',
+      heading: 'How companies hire forward deployed engineers',
+      content: `Because the job combines user discovery, building and deploying, integration, evaluation and handover, a good FDE hiring process checks each of those separately. A strong engineer who has never worked with users, or a strong communicator who has not deployed code, leaves a gap someone else has to fill.
+
+**Start with the work, not the title.** Before writing a job description, write down who uses the system, which data and tools it needs, who approves a result and what fails today. A useful FDE job description names that workflow first, then lists what the engineer will do (discovery, building, integration, evaluation, rollout, handover), what they will not do (for example quota-carrying sales or continuous on-call), the shared hours and decision owner, and the interview steps.
+
+**A typical four-step FDE interview loop:**
+
+1. **Workflow conversation.** The candidate hears the real workflow and what fails today. Interviewers listen for questions about users, data and who approves a result — discovery skill before any code is written.
+2. **Past-work walkthrough.** The candidate walks through something they built: a repository, a design note or a sanitized client example, and says which parts they personally built, how it was tested and what happened at handover.
+3. **Paid work sample.** One bounded task — a staging integration, a retrieval evaluation or a permission test — with approved data, limited access and an acceptance check written down before work starts. Production credentials should not be a condition of a trial.
+4. **Review with users and maintainers.** The candidate presents the result to one person who would use it and one who would maintain it, and explains what is still uncertain.
+
+**What is assessed at each stage:**
+
+| Skill | How interviewers check it |
+|---|---|
+| Discovery with users | A time the request changed after they watched the work being done |
+| Building and deploying | Which parts they personally built and shipped, shown in something reviewable |
+| Integration | The hardest system they connected and what blocked them |
+| Evaluation | How they decided a release was ready, with examples and failure cases |
+| Communication and handover | What the receiving team got and who owned the system afterwards |
+
+Questions that tend to separate candidates: *Tell me about a time the problem you were given was not the real problem.* *What could your software do, and what was it prevented from doing?* *What went wrong after release, and how did you find out?* A specific account with a tradeoff and a limit is a stronger signal than a general answer. Puzzle-style coding rounds test a narrower skill than the job needs.
+
+The [FDE hiring kit](/examples/fde-hiring-kit.md) has a fill-in job description, the interview scorecard and a work-sample brief. If you would rather start with one engineer on a bounded outcome than run a full search, the [forward deployed engineer pilot](/services/forward-deployed-engineer) and the [fractional FDE engagement](/services/fractional-forward-deployed-engineer) describe those options.`,
+    },
+    {
       heading: 'What evidence should an FDE hand over?',
       content: `Ask for a small delivery pack that another engineer can run: the agreed workflow and exclusions, source code, deployment instructions, evaluation cases, known limitations and a named operational owner. For an AI retrieval feature, include tenant-boundary and missing-evidence tests alongside successful examples.
 
@@ -149,7 +186,7 @@ Use the [downloadable AI delivery brief](/examples/ai-delivery-brief.md) to reco
       heading: 'Three ways to get forward deployed engineering capacity',
       content: `If your AI work is stuck between pilot and production, you have three options.
 
-**1. Hire an FDE in-house.** Right when the AI workload reliably fills a full week, shapes your core roadmap, and you can win a scarce profile against the model vendors hiring for the same title. Expect a long search and a ramp before the first system ships. [How to hire a forward deployed engineer](/notes/forward-deployed-engineer-hiring-process-2026) covers the skills to screen for, the interview loop, a job description template and the paid work sample.
+**1. Hire an FDE in-house.** Right when the AI workload reliably fills a full week, shapes your core roadmap, and you can win a scarce profile against the model vendors hiring for the same title. Expect a long search and a ramp before the first system ships. [How companies hire forward deployed engineers](#how-companies-hire-forward-deployed-engineers) above covers the skills to screen for, the interview loop, the job description and the paid work sample.
 
 **2. Use your model vendor's FDE team.** OpenAI, Anthropic, and the large platforms embed engineers with strategic customers. Excellent if you qualify, but the engagement is naturally biased toward the vendor's platform and reserved for accounts above a certain size.
 
@@ -179,6 +216,9 @@ Because AI models generate value only once they are integrated with a customer's
 
 **Q: What skills does a forward deployed engineer need?**
 Full-stack engineering with integration depth, comfort with ambiguity, security and permission instincts, evaluation discipline for AI systems, clear communication with non-engineers, and end-to-end ownership of production outcomes.
+
+**Q: How do companies interview forward deployed engineers?**
+A common loop has four steps: a workflow conversation that tests discovery, a walkthrough of past work, a paid and bounded work sample with approved data, and a review of the result with a user and a maintainer. Each step checks a different part of the role: discovery, building and deploying, integration, evaluation and handover.
 
 **Q: Can I hire a forward deployed engineer on contract or fractionally?**
 Yes. Contract engagements are typically a fixed-scope pilot with one defined production outcome; fractional engagements are a fixed number of days per week on an ongoing retainer. Both keep the embedded, production-owning nature of the role without a full-time hire.

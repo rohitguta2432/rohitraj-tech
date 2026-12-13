@@ -105,7 +105,7 @@ That center-point is what you feed to your automation layer — Playwright, a ro
 
 **Computer-use and browser agents.** This is the headline use case. An agent decides "click Submit"; LocateAnything turns that intent into a pixel target on the actual rendered screenshot. It benchmarks on **ScreenSpot-Pro**, a GUI-grounding suite, precisely because NVIDIA is aiming at the agent market. If you have been fighting brittle CSS selectors that break every time a frontend ships, grounding against pixels is a genuinely different, more resilient approach — and it pairs naturally with the [computer-use models I compared here](/notes/gemini-computer-use-vs-claude-openai-2026).
 
-**Document intelligence.** Because it does scene-text and layout localization, you can ask "the total amount due" on an invoice and get the box, then crop-and-OCR just that region instead of running OCR over the whole page and hoping the parser guesses right. It slots in next to the [multimodal document models I looked at recently](/notes/deepseek-v4-vision-cheapest-multimodal-api-2026).
+**Document intelligence.** Because it does scene-text and layout localization, you can ask "the total amount due" on an invoice and get the box, then crop-and-OCR just that region instead of running OCR over the whole page and hoping the parser guesses right. It slots in next to the [multimodal document models I looked at recently](/notes/deepseek-v4-flash-vision-exp-api-guide-2026).
 
 **Visual QA and data extraction.** Scraping structured data out of screenshots, dashboards, or charts — "find every red status pill" — is a one-prompt job instead of a bespoke detector per layout.
 

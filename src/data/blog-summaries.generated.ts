@@ -57,47 +57,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "stellarmind"
   },
   {
-    "slug": "freelance-ai-engineer-project-scope-2026",
-    "title": "Hiring a Freelance AI Engineer: Scope and Acceptance Criteria (2026)",
-    "date": "2026-10-06",
-    "updated": "2026-12-04",
-    "excerpt": "Define the workflow, deliverables and acceptance tests before hiring an AI engineer. A practical buyer guide with a scope template, failure drills and handover checks.",
-    "readingTime": "14 min read",
-    "keywords": [
-      "freelance ai engineer project scope",
-      "hire freelance ai engineer",
-      "freelance ai engineer india",
-      "ai project acceptance criteria",
-      "ai engineer deliverables",
-      "ai project scope template",
-      "fractional ai engineer"
-    ],
-    "coverImage": {
-      "src": "/images/notes/freelance-ai-engineer-project-scope-2026-cover.jpg",
-      "alt": "Luminous orbital rings around a crystal illustrating freelance AI engineer project scope"
-    }
-  },
-  {
-    "slug": "why-ai-pilots-fail-production-2026",
-    "title": "Why AI Pilots Fail to Reach Production: A Release Decision Guide",
-    "date": "2026-10-03",
-    "updated": "2026-10-03",
-    "excerpt": "A working demo leaves release questions unanswered. Use a practical decision brief, failure drills and four checkpoints to decide whether your AI pilot should ship.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "why ai pilots fail to reach production",
-      "ai pilot to production",
-      "ai pilot release checklist",
-      "ai proof of concept production",
-      "forward deployed engineer ai pilot",
-      "ai deployment ownership"
-    ],
-    "coverImage": {
-      "src": "/images/notes/why-ai-pilots-fail-production-2026-cover.jpg",
-      "alt": "A luminous seed with branching roots illustrating the path from an AI pilot to production"
-    }
-  },
-  {
     "slug": "gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026",
     "title": "GPT-6.1 Sol vs Claude Sonnet 5.5: Which Costs Less for a Coding Agent? (2026)",
     "date": "2026-09-30",
@@ -179,28 +138,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/claude-code-agents-md-vs-claude-md-precedence-2026-cover.jpg",
       "alt": "low-poly nested translucent shells on a dark grid illustrating claude code agents.md instruction file precedence"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "ai-dev-week-2026-39",
-    "title": "This Week in AI Dev: Frontier Prices Halved and a 27B Model Fit in 6GB (Week 39 of 2026)",
-    "date": "2026-09-24",
-    "updated": "2026-09-29",
-    "excerpt": "Anthropic shipped Claude Opus 5.5 and OpenAI shipped GPT-6 Sol ninety minutes later, both at roughly half the old price. The same 48 hours also put a 27B multimodal model into 5.95GB and taught transformers to run llama.cpp's Metal kernels in-process. The cost floor moved at both ends of the stack at once — here is what actually changed and what to do about it.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "ai dev news week 39 2026",
-      "claude opus 5.5 pricing",
-      "gpt-6 sol luna pricing",
-      "ai model price cuts september 2026",
-      "local llm memory requirements 2026",
-      "transformers gguf metal kernels",
-      "ternary quantization llm"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-39-cover.jpg",
-      "alt": "descending constellation of luminous nodes in dark space illustrating falling AI model costs in week 39 of 2026"
     },
     "relatedProject": "myfinancial"
   },
@@ -291,31 +228,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "forward-deployed-engineer-hiring-process-2026",
-    "title": "How to Hire a Forward Deployed Engineer: Skills, Interview Loop and Trial",
-    "date": "2026-09-19",
-    "updated": "2026-11-29",
-    "excerpt": "Hire a forward deployed engineer by naming one workflow, screening five skills with evidence, running a four-step interview loop with a paid work sample, and agreeing acceptance and handover first. Includes a job description and scorecard you can copy.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "how to hire a forward deployed engineer",
-      "hire a forward deployed engineer",
-      "forward deployed engineer hiring process",
-      "forward deployed engineer job description",
-      "forward deployed engineer interview questions",
-      "forward deployed engineer skills to screen",
-      "fde interview loop",
-      "fractional forward deployed engineer",
-      "forward deployed engineer trial project",
-      "ai consultant vs full time hire"
-    ],
-    "coverImage": {
-      "src": "/images/notes/forward-deployed-engineer-hiring-process-2026-cover.jpg",
-      "alt": "Abstract converging pathways on a dark grid illustrating the forward deployed engineer hiring process"
-    },
-    "relatedProject": "stellarmind"
-  },
-  {
     "slug": "audit-agent-skills-security-claude-code-2026",
     "title": "How to Audit an Agent Skill Before You Install It (2026 Playbook)",
     "date": "2026-09-18",
@@ -382,9 +294,9 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "what-does-a-forward-deployed-engineer-do-2026",
     "title": "What Is a Forward Deployed Engineer? Role, Skills and When to Hire One",
     "date": "2026-09-05",
-    "updated": "2026-11-28",
-    "excerpt": "A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs across teams, and when an embedded FDE or freelance AI engineer fits the work.",
-    "readingTime": "12 min read",
+    "updated": "2026-12-13",
+    "excerpt": "A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs from software and solutions engineers, how companies interview and hire FDEs, and when an embedded FDE or freelance AI engineer fits the work.",
+    "readingTime": "14 min read",
     "keywords": [
       "forward deployed engineer",
       "what is a forward deployed engineer",
@@ -397,7 +309,14 @@ export const blogSummaries: BlogPostSummary[] = [
       "forward deployed engineer vs solutions engineer",
       "forward deployed engineer skills",
       "hire forward deployed engineer",
-      "fractional forward deployed engineer"
+      "fractional forward deployed engineer",
+      "how to hire a forward deployed engineer",
+      "forward deployed engineer hiring process",
+      "forward deployed engineer interview",
+      "forward deployed engineer interview questions",
+      "fde interview loop",
+      "forward deployed engineer job description",
+      "forward deployed engineer work sample"
     ],
     "coverImage": {
       "src": "/images/notes/what-does-a-forward-deployed-engineer-do-2026-cover.jpg",
@@ -426,29 +345,6 @@ export const blogSummaries: BlogPostSummary[] = [
     }
   },
   {
-    "slug": "ai-dev-week-2026-35",
-    "title": "This Week in AI Dev: The Price War Reaches Anthropic's Flagship (Week 35 of 2026)",
-    "date": "2026-08-25",
-    "updated": "2026-09-29",
-    "excerpt": "Anthropic's priciest model took 8.0% of its own customers' spend in July while Opus 4.8 took 28.0%. OpenAI extended a discount to November. A 22.4 GB quant claims Opus-class coding. Week 35 is the week the AI price war stopped being a headline and started being a routing decision.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "ai model price war august 2026",
-      "ai dev tools this week",
-      "gpt-5.6 sol pricing",
-      "glm-5.3 open weights",
-      "tiel-coder 35b a3b",
-      "best local coding model august 2026",
-      "xiaomi ai cube specs",
-      "ai dev week 35 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-35-cover.jpg",
-      "alt": "Descending cascade of glowing liquid-metal spheres illustrating the collapsing cost of frontier AI in 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
     "slug": "qwen3-8-27b-local-coding-agent-claude-code-2026",
     "title": "Qwen3.8-27B as Your Local Coding Agent: 24GB Setup, Quant Pick, and Claude Code Wiring (2026)",
     "date": "2026-08-24",
@@ -473,9 +369,9 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "deepseek-v4-flash-vision-exp-api-guide-2026",
     "title": "DeepSeek-V4-Flash-Vision-Exp API Guide: Limits, Pricing, and the 800px Trap (2026)",
     "date": "2026-08-23",
-    "updated": "2026-09-29",
-    "excerpt": "DeepSeek put image input on its V4-Flash API on August 21, 2026 as deepseek-v4-flash-vision-exp: 284B/13B-active MoE, 1M context, every image capped at 384 tokens at plain V4-Flash rates. Here is the working-developer read — the three ways to send an image, the limits that return 400, the 800×800 downscale that quietly breaks dense OCR, a cost table against Gemini 3.7 Flash and Qwen3.8-Max, and how I would wire it behind a router so the cheap path never becomes the only path.",
-    "readingTime": "13 min read",
+    "updated": "2026-12-13",
+    "excerpt": "DeepSeek V4 vision went from a June chat.deepseek.com switch-on to a named API model on August 21, 2026: deepseek-v4-flash-vision-exp, 284B/13B-active MoE, 1M context, every image capped at 384 tokens at plain V4-Flash rates. This is the working-developer guide and the cost case in one place — why it is the cheapest multimodal API (≈90 KV-cache entries per image vs ~870 for Claude and ~1,100 for Gemini), the three ways to send an image, the limits that return 400, the 800×800 downscale that breaks dense OCR, cost tables against GPT, Claude, Gemini 3.7 Flash and Qwen3.8-Max, and how to wire it behind a validating router so the cheap path never becomes the only path.",
+    "readingTime": "15 min read",
     "keywords": [
       "deepseek-v4-flash-vision-exp",
       "deepseek v4 flash vision api",
@@ -483,7 +379,11 @@ export const blogSummaries: BlogPostSummary[] = [
       "deepseek v4 flash vision pricing",
       "deepseek vision api limits",
       "deepseek vision vs gemini 3.7 flash",
-      "cheapest vision api for agents 2026"
+      "cheapest vision api for agents 2026",
+      "deepseek v4 vision",
+      "cheapest multimodal api 2026",
+      "deepseek vision vs gpt claude gemini",
+      "how to use deepseek vision api"
     ],
     "coverImage": {
       "src": "/images/notes/deepseek-v4-flash-vision-exp-api-guide-2026-cover.jpg",
@@ -511,29 +411,6 @@ export const blogSummaries: BlogPostSummary[] = [
       "alt": "Constellation of glowing teal and violet modular nodes illustrating DeepSeek Harness plugin agent architecture"
     },
     "relatedProject": "rohitraj-site"
-  },
-  {
-    "slug": "ai-dev-week-2026-33",
-    "title": "This Week in AI Dev: Models Day, Stolen Reasoning, and a $16,000 GPU (Week 33 of 2026)",
-    "date": "2026-08-13",
-    "updated": "2026-09-29",
-    "excerpt": "Week 33 of 2026 put three frontier models on the table inside 48 hours — DeepSeek V4 Pro at 1.6T params under MIT, Grok 4.6 one point behind Claude Opus 5, Meta back in open weights with Muse-Glimmer-30B. Then a paper showed the encrypted reasoning those closed models hide can be decoded by a weaker sibling model, and 315,320 scraped blocks gave up 182 credentials.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "deepseek v4 pro 0813 pricing",
-      "grok 4.6 benchmarks",
-      "stealing reasoning traces llm",
-      "agent plugins 1.0 copilot",
-      "muse glimmer 30b open weights",
-      "rtx pro 6000 price increase",
-      "ai dev week 33 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-33-cover.jpg",
-      "alt": "Liquid-metal spheres fracturing into particle streams illustrating AI dev tool releases in week 33 of 2026"
-    },
-    "relatedProject": "myfinancial"
   },
   {
     "slug": "prime-agent-rlm-continual-harness-guide-2026",
@@ -624,29 +501,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "scamrakshak"
   },
   {
-    "slug": "ai-dev-week-2026-32",
-    "title": "This Week in AI Dev: Everything Got Smaller, and Six CVEs Turned Out to Be Fake (Week 32 of 2026)",
-    "date": "2026-08-04",
-    "updated": "2026-09-29",
-    "excerpt": "Week 32 of 2026 was a compression week. MiniMax-H3 shipped open weights that fall from 123.6 GB to 42.5 GB, Cloudflare doubled Kimi K2.6 context to 1.37M tokens with an FP8 KV cache, and AirLLM hit 27.5k stars streaming a 2.8T model through 4 GB of VRAM. Meanwhile JFrog found 54 of 55 SQLite CVEs from one repo were AI-generated fiction — one briefly scored a CVSS 10.0.",
-    "readingTime": "6 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "minimax h3 vram requirements",
-      "cloudflare workers ai fp8 kv cache",
-      "qwen3.8-max benchmarks",
-      "ai generated fake cves sqlite",
-      "airllm large model low vram",
-      "github copilot model deprecations september 2026",
-      "ai dev week 32 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-32-cover.jpg",
-      "alt": "Swarm of luminous particles collapsing into one dense core illustrating AI model compression in week 32 of 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
     "slug": "deepseek-dspark-speculative-decoding-llamacpp-2026",
     "title": "DeepSeek DSpark in llama.cpp: How to Get 2x Local Inference on V4-Flash-0731 (2026)",
     "date": "2026-08-03",
@@ -665,29 +519,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/deepseek-dspark-speculative-decoding-llamacpp-2026-cover.jpg",
       "alt": "Swarm of luminous particles surging ahead of a dense glowing core illustrating DSpark speculative decoding for local LLM inference"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "ai-dev-week-2026-31",
-    "title": "This Week in AI Dev: Agent Skills Went GA, Then the Benchmark Landed (Week 31 of 2026)",
-    "date": "2026-07-30",
-    "updated": "2026-09-29",
-    "excerpt": "Week 31 of 2026 shipped one story twice. GitHub made agent skills and MCP generally available in Copilot code review, Google added hooks to Gemini Managed Agents — and on the same day, a benchmark showed the best model follows a written policy document just 36.2% of the time, while a self-propagating worm walked through Copilot for Word. Plus what Kimi K3 really costs to run locally (594 GB floor) and the 250B sleeper release you can actually serve.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "copilot code review agent skills",
-      "gemini managed agents hooks",
-      "handbook.md benchmark agents",
-      "copilot for word prompt injection worm",
-      "kimi k3 gguf local vram",
-      "solar-open2-250b upstage",
-      "ai dev week 31 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-31-cover.jpg",
-      "alt": "Glowing neural lattice sealed inside a translucent faceted shell illustrating AI agent skills and governance in week 31 of 2026"
     },
     "relatedProject": "myfinancial"
   },
@@ -1264,27 +1095,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "ai-dev-week-2026-26",
-    "title": "This Week in AI Dev: Open Weights Catch the Frontier While the Agent Stack Grows Plumbing (Week 26 of 2026)",
-    "date": "2026-06-23",
-    "updated": "2026-09-29",
-    "excerpt": "Week 26 of 2026 in AI dev tools: Z.ai's GLM-5.2 open weights match Claude Opus 4.8 and beat GPT-5.5 on coding at a sixth of the cost, MiniMax-M3 ships open multimodal weights with a 1M-token context, CircleCI adds an MCP server as MCP crosses 200 implementations, and indie devs ship agent-native version control (Oak), local memory for Claude Code (Recall), and proof a 0.6B model fine-tunes on a laptop.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "glm-5.2 open weights",
-      "minimax-m3",
-      "circleci mcp server",
-      "ai dev week 26 2026",
-      "open weight models june 2026",
-      "fine-tune local llm"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-26-cover.jpg",
-      "alt": "Glowing amber and crimson constellation of connected nodes illustrating AI dev tools weekly roundup week 26 of 2026"
-    }
-  },
-  {
     "slug": "sakana-fugu-orchestration-model-guide-2026",
     "title": "Sakana Fugu: The Orchestration Model That Commands Other LLMs (2026)",
     "date": "2026-06-23",
@@ -1325,28 +1135,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/vibethinker-3b-tiny-reasoning-model-guide-2026-cover.jpg",
       "alt": "A tiny radiant crystalline core emitting an enormous particle constellation illustrating VibeThinker-3B small reasoning model"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "deepseek-v4-vision-cheapest-multimodal-api-2026",
-    "title": "DeepSeek V4 Vision: The Cheapest Multimodal API to Ship in Production (2026)",
-    "date": "2026-06-20",
-    "updated": "2026-09-29",
-    "excerpt": "DeepSeek turned on vision for V4 this week — image understanding inside chat.deepseek.com and the API, hitting the Hacker News front page on June 18, 2026. The hook for builders: it encodes an ~800×800 image into roughly 90 KV-cache entries versus ~870 for Claude and ~1,100 for Gemini, which is where the \"10x cheaper multimodal\" headline comes from. This is the builder read — what actually shipped, the OpenAI-SDK call you paste today, where DeepSeek vision wins (OCR, documents, charts, UI screenshots), where it still loses to GPT and Gemini, an honest cost-and-capability comparison table, and how I would wire it in production with a fallback so a single cheap model never becomes a single point of failure.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "deepseek v4 vision",
-      "deepseek vision api",
-      "cheapest multimodal api 2026",
-      "deepseek vision model",
-      "deepseek v4 vision pricing",
-      "deepseek vision vs gpt claude gemini",
-      "how to use deepseek vision api"
-    ],
-    "coverImage": {
-      "src": "/images/notes/deepseek-v4-vision-cheapest-multimodal-api-2026-cover.jpg",
-      "alt": "A glowing multi-faceted crystal lens refracting a spectrum of light illustrating DeepSeek V4 Vision cheap multimodal AI"
     },
     "relatedProject": "myfinancial"
   },
@@ -1571,28 +1359,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "rohitraj-site"
   },
   {
-    "slug": "ai-dev-week-2026-24",
-    "title": "This Week in AI Dev: Codex Builds Apps, the Open-Weight Frontier Explodes, and Anthropic Meters the Agent SDK (Week 24 of 2026)",
-    "date": "2026-06-09",
-    "updated": "2026-09-29",
-    "excerpt": "Week 24 of 2026 in AI dev tools: OpenAI's Codex graduates from coding agent to app builder with Sites and role plugins, three open-weight models drop in 72 hours (MiniMax M3, Gemma 4 12B, NVIDIA Nemotron 3 Ultra), Anthropic moves the Agent SDK to metered billing on June 15, Microsoft Build hardens agent security, and the Gemini CLI consumer sunset hits June 18.",
-    "readingTime": "6 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "openai codex sites",
-      "minimax m3 open weight model",
-      "gemma 4 12b",
-      "anthropic agent sdk billing june 2026",
-      "gemini cli sunset 2026",
-      "ai coding agents 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-24-cover.jpg",
-      "alt": "Constellation of glowing connected nodes illustrating AI dev tools weekly roundup week 24 of 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
     "slug": "what-is-harness-engineering-codex-2026",
     "title": "What Is Harness Engineering? OpenAI’s Agent-First Codex Playbook (2026)",
     "date": "2026-06-08",
@@ -1723,28 +1489,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/llm-context-compression-cut-token-costs-2026-cover.jpg",
       "alt": "Dark editorial cover illustrating LLM context compression to cut token costs for AI agents in 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "ai-dev-week-2026-23",
-    "title": "This Week in AI Dev: Claude Opus 4.8, Copilot Goes Token-Metered, MCP's Stateless Next Spec (Week 23 of 2026)",
-    "date": "2026-06-02",
-    "updated": "2026-09-29",
-    "excerpt": "Six ships from Week 23 of 2026 that change how you build with AI: Claude Opus 4.8 lands, GitHub Copilot moves to token-metered AI Credits on June 1, the MCP next-spec RC locks a stateless protocol core, OpenAI Codex becomes an autonomous Goal-Mode runtime, Windsurf bundles Devin and raises prices, and the open-weight coding race tightens with Kimi K2.6 and GLM-5.1.",
-    "readingTime": "6 min read",
-    "keywords": [
-      "ai dev tools this week",
-      "github copilot ai credits billing",
-      "claude opus 4.8",
-      "mcp stateless spec 2026",
-      "openai codex goal mode",
-      "windsurf devin bundle",
-      "ai coding agents 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/ai-dev-week-2026-23-cover.jpg",
-      "alt": "Abstract editorial cover illustrating AI dev tools weekly roundup week 23 of 2026"
     },
     "relatedProject": "myfinancial"
   },
@@ -1950,29 +1694,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "propcheck"
   },
   {
-    "slug": "hire-ios-developer-india-mvp-2026",
-    "title": "Hire iOS Developer India 2026: Founding Engineer vs Agency vs Swift Freelancer (Real Cost)",
-    "date": "2026-05-22",
-    "updated": "2026-09-29",
-    "excerpt": "A founding engineer in India ships a native iOS MVP in 6–8 weeks for ₹7.5–10.5L fixed — Swift, SwiftUI, TestFlight, both review submissions, all in. A Bangalore agency quotes ₹28–42L for the same scope, lands in 17 weeks, and hands you a codebase mixing UIKit and SwiftUI across screens. Here is the May 2026 rate card, the App Store review traps that bite native iOS specifically, and the decision tree I wish my last three FinTech and consumer-app founders had read.",
-    "readingTime": "13 min read",
-    "keywords": [
-      "hire ios developer india 2026",
-      "ios developer india cost",
-      "swift mvp india",
-      "native ios founding engineer india",
-      "hire swiftui developer india",
-      "ios developer salary india 2026",
-      "ios mvp app store review india",
-      "native ios vs flutter vs react native india"
-    ],
-    "coverImage": {
-      "src": "/images/notes/hire-ios-developer-india-mvp-2026-cover.jpg",
-      "alt": "Glowing prism shattering into blue and violet light shards illustrating hire iOS developer India 2026 cost and tradeoffs"
-    },
-    "relatedProject": "sanatanapp"
-  },
-  {
     "slug": "resend-vs-sendgrid-vs-aws-ses-india-mvp-2026",
     "title": "Resend vs SendGrid vs AWS SES for India MVPs in 2026 — Real Cost on 10K Transactional Emails",
     "date": "2026-05-21",
@@ -1996,29 +1717,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "hire-flutter-developer-india-2026",
-    "title": "Hire Flutter Developer India 2026: Founding Engineer vs Agency vs FlutterFlow (Real Cost)",
-    "date": "2026-05-20",
-    "updated": "2026-09-29",
-    "excerpt": "A founding engineer in India ships a Flutter MVP in 5–8 weeks for ₹6.5–9.5L fixed. A Bangalore agency quotes ₹24–38L for the same scope and lands in 16. FlutterFlow saves 3 weeks of UI work and then traps you in a no-code stack you cannot extend. Here is the real cost math for May 2026, which Flutter packages survive production, and the decision tree I wish my last two FinTech clients had read.",
-    "readingTime": "13 min read",
-    "keywords": [
-      "hire flutter developer india 2026",
-      "flutter developer india cost",
-      "flutter mvp india",
-      "flutter founding engineer india",
-      "flutter vs flutterflow india",
-      "hire flutter developer cost",
-      "flutter riverpod bloc india mvp",
-      "flutter developer salary india 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/hire-flutter-developer-india-2026-cover.jpg",
-      "alt": "Cracked monolith with glowing amber fissures illustrating hire Flutter developer India 2026 cost and tradeoffs"
-    },
-    "relatedProject": "sanatanapp"
-  },
-  {
     "slug": "langgraph-vs-crewai-vs-autogen-india-mvp-2026",
     "title": "LangGraph vs CrewAI vs AutoGen: Which Multi-Agent Framework Wins for India MVPs in 2026",
     "date": "2026-05-18",
@@ -2040,29 +1738,6 @@ export const blogSummaries: BlogPostSummary[] = [
       "alt": "Topographic contour lines glowing on a dark surface illustrating LangGraph vs CrewAI vs AutoGen multi-agent framework comparison"
     },
     "relatedProject": "stellarmind"
-  },
-  {
-    "slug": "hire-react-native-developer-india-2026",
-    "title": "Hire React Native Developer India 2026: Founding Engineer vs Agency vs Freelance (Real Cost)",
-    "date": "2026-05-18",
-    "updated": "2026-09-29",
-    "excerpt": "A founding engineer in India ships your React Native MVP for ₹6–9L in 6 weeks. The same scope from a Bangalore agency quotes ₹22–35L and lands in 16. A Toptal freelancer is ₹4,500/hr and a 3-week hiring loop. Here is the real cost math for 2026, which model fails on which kind of app, and the decision tree I wish my last three clients had read.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "hire react native developer india 2026",
-      "react native developer india cost",
-      "react native mvp india",
-      "react native founding engineer india",
-      "react native agency vs freelance india",
-      "hire react native developer cost",
-      "react native expo india mvp",
-      "react native developer salary india 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/hire-react-native-developer-india-2026-cover.jpg",
-      "alt": "Stylized glowing hourglass on dark teal background illustrating hire React Native developer India 2026 timeline and cost"
-    },
-    "relatedProject": "sanatanapp"
   },
   {
     "slug": "drizzle-vs-prisma-vs-typeorm-india-mvp-2026",
@@ -2247,164 +1922,31 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "claude-code-vs-hire-developer-2026",
-    "title": "Claude Code vs Hiring a Developer in 2026: $20 CLI or $80K Engineer?",
-    "date": "2026-05-09",
-    "updated": "2026-09-29",
-    "excerpt": "Claude Code is the strongest agentic coding CLI of 2026. But $20–200/month buys assistance, not a finished product. This is the line between Claude Code as a developer multiplier and Claude Code as a developer replacement, with the cost math that actually matters when you ship to real users.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "claude code vs hire developer",
-      "claude code pricing 2026",
-      "anthropic claude code review",
-      "agentic coding cli comparison",
-      "founding engineer vs ai cli",
-      "claude code production limits",
-      "when ai cli breaks production"
-    ],
-    "coverImage": {
-      "src": "/images/notes/claude-code-vs-hire-developer-2026-cover.jpg",
-      "alt": "Glitched terminal stream in teal and violet illustrating Claude Code CLI vs hiring a developer in 2026"
-    },
-    "relatedProject": "rohitraj-site"
-  },
-  {
-    "slug": "v0-by-vercel-vs-hire-developer-2026",
-    "title": "v0 by Vercel vs Hiring a Developer in 2026 — When Generative UI Hits the Day-30 Wall",
-    "date": "2026-05-08",
-    "updated": "2026-09-29",
-    "excerpt": "v0 ships a clickable Next.js + shadcn prototype in 20 minutes for $20 a month. Then on day 30 you need auth, a real database, RLS, Stripe webhooks that survive retries, and a deploy that does not break preview. Here is exactly when v0 is the right call, when a real engineer is, and the cost crossover most founders only see after the prototype is already in customer hands.",
-    "readingTime": "13 min read",
-    "keywords": [
-      "v0 by vercel vs hire developer",
-      "v0 vercel pricing 2026",
-      "v0 production limits",
-      "v0 generative ui alternative",
-      "when v0 breaks mvp",
-      "hire developer fix v0 prototype",
-      "v0 vs founding engineer india",
-      "ai ui builder vs real engineer 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/v0-by-vercel-vs-hire-developer-2026-cover.jpg",
-      "alt": "Floating geometric crystals in cyan and magenta neon illustrating v0 by Vercel vs hiring a developer 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "replit-agent-vs-hire-developer-2026",
-    "title": "Replit Agent vs Hiring a Developer in 2026: Browser IDE Autonomy or Founding Engineer?",
-    "date": "2026-05-06",
-    "updated": "2026-09-29",
-    "excerpt": "Replit Agent v3 ships full-stack apps from a browser, runs its own tests, and deploys in one click. So why are founders still ending up with $400 monthly bills, broken auth, and rebuilds at month three? Honest pricing math, real failure modes, and when Replit Agent actually beats hiring a developer in 2026.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "replit agent vs hire developer",
-      "replit agent pricing 2026",
-      "replit agent v3 review",
-      "autonomous coding agent comparison",
-      "replit agent vs founding engineer",
-      "replit agent limitations",
-      "browser ide ai coding",
-      "replit agent cost india"
-    ],
-    "coverImage": {
-      "src": "/images/notes/replit-agent-vs-hire-developer-2026-cover.jpg",
-      "alt": "Liquid metal mercury surface with amber ripples illustrating Replit Agent vs hire developer 2026 comparison"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "devin-ai-vs-hire-developer-2026",
-    "title": "Devin AI vs Hiring a Developer in 2026: $20/Month Agent or Founding Engineer?",
-    "date": "2026-05-05",
-    "updated": "2026-09-29",
-    "excerpt": "Devin AI dropped from $500/mo to $20/mo and now scores 51.5% on SWE-bench. Should you fire your developer and let Cognition's autonomous agent ship your MVP? The honest math, real failure modes, and when Devin actually saves money in 2026.",
-    "readingTime": "10 min read",
-    "keywords": [
-      "devin ai vs hire developer",
-      "devin ai pricing 2026",
-      "cognition devin review",
-      "autonomous ai engineer",
-      "devin ai vs founding engineer",
-      "devin ai limitations",
-      "mvp development 2026",
-      "devin ai cost india"
-    ],
-    "coverImage": {
-      "src": "/images/notes/devin-ai-vs-hire-developer-2026-cover.jpg",
-      "alt": "Cracked monolith with glowing teal fissures illustrating Devin AI vs hire developer 2026 comparison"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "cursor-ai-vs-hire-developer-2026",
-    "title": "Cursor AI vs Hire Developer 2026 — When $200 Plan Hurts More",
-    "date": "2026-05-04",
-    "updated": "2026-09-29",
-    "excerpt": "Cursor Pro is $20/month, Pro+ is $60, Ultra is $200. One Agent task burns 5–10 premium requests, and a single multi-step refactor on a real codebase eats your monthly credit pool by week two. Here is exactly when Cursor is the right call, when a developer is, and the cost crossover most founders only see after they have shipped a security bug to prod.",
-    "readingTime": "13 min read",
-    "keywords": [
-      "cursor ai vs hire developer",
-      "cursor ide cost 2026",
-      "cursor pro ultra pricing",
-      "cursor production bugs",
-      "when cursor breaks mvp",
-      "hire developer fix cursor code",
-      "cursor vs founding engineer",
-      "ai ide alternative 2026"
-    ],
-    "coverImage": {
-      "src": "/images/notes/cursor-ai-vs-hire-developer-2026-cover.jpg",
-      "alt": "Two glowing pillars on dark grid, one cracked, illustrating Cursor AI vs hiring a developer cost comparison 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
     "slug": "bolt-new-vs-hire-developer-2026",
-    "title": "Bolt.new vs Hire Developer 2026 — When AI Builder Hits Limits",
+    "title": "Bolt.new, v0, Cursor, Devin, Replit Agent & Claude Code vs Hiring a Developer (2026)",
     "date": "2026-05-03",
-    "updated": "2026-09-29",
-    "excerpt": "Bolt.new ships a working prototype in 30 minutes for $25/month. Then complexity arrives — a 31% success rate on real SaaS apps, 5–8 million tokens burned on one Supabase auth bug, and a $5K–$40K hardening bill. Here is exactly when Bolt is the right call, when a developer is, and the cost crossover most founders find too late.",
-    "readingTime": "12 min read",
+    "updated": "2026-12-13",
+    "excerpt": "Six AI coding tools, one question: when do you stop paying $20–$200 a month for an AI and hire a developer? Real 2026 pricing for Bolt.new, v0, Cursor, Devin, Replit Agent and Claude Code, where each one predictably breaks, the cost crossover, and a five-step decision tree.",
+    "readingTime": "18 min read",
     "keywords": [
       "bolt.new vs hire developer",
-      "bolt.new alternative 2026",
+      "ai coding tools vs hiring a developer",
+      "v0 by vercel vs hire developer",
+      "cursor ai vs hire developer",
+      "devin ai vs hire developer",
+      "replit agent vs hire developer",
+      "claude code vs hire developer",
+      "ai app builder vs engineer",
       "bolt.new production limits",
-      "bolt.new vs developer cost",
-      "when bolt.new breaks",
-      "hire developer fix bolt app",
-      "bolt new mvp cost 2026",
-      "ai app builder vs engineer"
+      "hire developer fix ai generated app",
+      "ai coding tool pricing 2026",
+      "founding engineer vs ai agent"
     ],
     "coverImage": {
       "src": "/images/notes/bolt-new-vs-hire-developer-2026-cover.jpg",
       "alt": "Two abstract glowing pillars on a dark grid illustrating Bolt.new vs hiring a developer cost comparison 2026"
     },
     "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "hire-ai-engineer-india-2026",
-    "title": "Hire AI Engineer India 2026 — Real Cost, Stack, Sprint Alternative",
-    "date": "2026-05-02",
-    "updated": "2026-09-29",
-    "excerpt": "AI engineers in the US cost $180K-$280K all-in. India full-time: $45K-$95K. A 6-week senior contract with a builder who has shipped RAG, MCP, and on-device AI in production: $15K-$25K flat. Here is the honest breakdown.",
-    "readingTime": "13 min read",
-    "keywords": [
-      "hire ai engineer india",
-      "hire ai engineer india 2026",
-      "ai engineer cost india",
-      "rag engineer for hire",
-      "mcp server engineer india",
-      "ai engineer vs founding engineer",
-      "hire llm engineer freelance",
-      "on-device ai developer india"
-    ],
-    "coverImage": {
-      "src": "/images/notes/hire-ai-engineer-india-2026-cover.jpg",
-      "alt": "Abstract editorial cover illustrating Hire AI Engineer India 2026"
-    },
-    "relatedProject": "stellarmind"
   },
   {
     "slug": "hire-technical-cofounder-india-2026",
@@ -2494,94 +2036,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/supabase-rls-production-bugs-need-real-engineer-2026-cover.jpg",
       "alt": "Abstract editorial cover illustrating Your Supabase RLS Just Leaked Production Data"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "6-week-mvp-sprint-week-by-week-breakdown",
-    "title": "6-Week MVP Sprint — Week-by-Week Breakdown of What Actually Ships",
-    "date": "2026-04-25",
-    "updated": "2026-09-29",
-    "excerpt": "Most \"6-week MVP\" promises are 12-week projects with marketing copy. This is what a real 6-week sprint looks like — week one through week six, what gets built, what gets cut, and what production-ready means at day 42.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "6 week mvp",
-      "6 week mvp sprint",
-      "mvp sprint timeline",
-      "mvp week by week",
-      "fixed scope mvp",
-      "mvp production ready 6 weeks",
-      "mvp sprint plan"
-    ],
-    "coverImage": {
-      "src": "/images/notes/6-week-mvp-sprint-week-by-week-breakdown-cover.jpg",
-      "alt": "Abstract editorial cover illustrating 6-Week MVP Sprint"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "6-week-mvp-tech-stack-2026",
-    "title": "6-Week MVP Tech Stack in 2026 — The Boring Choices That Actually Ship",
-    "date": "2026-04-25",
-    "updated": "2026-09-29",
-    "excerpt": "Every \"should I use X or Y\" debate costs you a week of the sprint. Here is the boring, opinionated, time-tested stack that ships a production MVP in 6 weeks — Next.js, Postgres, Vercel, Stripe, and a handful of opinionated picks.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "6 week mvp tech stack",
-      "mvp tech stack 2026",
-      "best stack for mvp",
-      "nextjs mvp stack",
-      "startup tech stack 2026",
-      "mvp postgres supabase",
-      "mvp boring stack"
-    ],
-    "coverImage": {
-      "src": "/images/notes/6-week-mvp-tech-stack-2026-cover.jpg",
-      "alt": "Abstract editorial cover illustrating 6-Week MVP Tech Stack in 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "what-15k-mvp-actually-includes-vs-50k-agency-quote",
-    "title": "What a $15K MVP Actually Includes — vs. the $50K Agency Quote You Just Got",
-    "date": "2026-04-25",
-    "updated": "2026-09-29",
-    "excerpt": "A $15K-$30K fixed-price MVP and a $50K-$100K agency quote ship the same thing 80% of the time. The difference is who absorbs the markup. Here is the line-item breakdown — what is in scope, what is overhead, and where the agency margin actually comes from.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "mvp cost breakdown 2026",
-      "15k mvp vs 50k agency",
-      "mvp pricing",
-      "agency markup mvp",
-      "what does 15k mvp include",
-      "fixed price mvp india",
-      "mvp 50k agency quote"
-    ],
-    "coverImage": {
-      "src": "/images/notes/what-15k-mvp-actually-includes-vs-50k-agency-quote-cover.jpg",
-      "alt": "Abstract editorial cover illustrating What a $15K MVP Actually Includes"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "6-week-mvp-vs-3-month-agency-which-ships-first",
-    "title": "6-Week MVP Sprint vs 3-Month Agency Build — Which One Actually Ships First in 2026?",
-    "date": "2026-04-25",
-    "updated": "2026-09-29",
-    "excerpt": "Most \"3-month MVP\" agency builds take 5-6 months. Most \"6-week sprints\" take 6 weeks. The difference is not engineer talent — it is the contract structure and the scope discipline. Honest comparison from someone who has seen both fail and succeed.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "6 week mvp vs agency",
-      "mvp sprint vs 3 month build",
-      "agency mvp timeline",
-      "mvp ships fastest",
-      "fixed scope mvp vs agency",
-      "mvp contract structure",
-      "agency mvp delays"
-    ],
-    "coverImage": {
-      "src": "/images/notes/6-week-mvp-vs-3-month-agency-which-ships-first-cover.jpg",
-      "alt": "Abstract editorial cover illustrating 6-Week MVP Sprint vs 3-Month Agency Build"
     },
     "relatedProject": "myfinancial"
   },
@@ -2721,18 +2175,24 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "india-vs-us-mvp-developer-cost-2026",
-    "title": "India vs US MVP Developer Cost in 2026 — $18K or $120K for the Same App?",
+    "title": "Hire an App or MVP Developer in India (2026): Cost vs US, and How to Hire iOS, Flutter and React Native Developers",
     "date": "2026-04-22",
-    "updated": "2026-09-29",
-    "excerpt": "The real 2026 breakdown of MVP cost in India vs the US — why the agency-vs-Silicon-Valley binary is a trap, and how independent senior engineers with AI tools now win on both axes.",
-    "readingTime": "11 min read",
+    "updated": "2026-12-13",
+    "excerpt": "The same MVP costs $15K–$30K with an India team and $60K–$150K with a US team. Here is where that gap comes from, why the India senior independent tier beats the agency tier, what iOS, Flutter and React Native hires actually cost in India, and the vetting checklist to use before you sign.",
+    "readingTime": "17 min read",
     "keywords": [
       "india vs us mvp cost",
       "offshore mvp cost 2026",
       "cost to build mvp india",
       "india developer cost 2026",
       "us vs india developer hourly rate",
-      "mvp cost breakdown"
+      "mvp cost breakdown",
+      "hire mvp developer india",
+      "hire app developer india",
+      "hire ios developer india",
+      "hire flutter developer india",
+      "hire react native developer india",
+      "mobile app developer cost india 2026"
     ],
     "coverImage": {
       "src": "/images/notes/india-vs-us-mvp-developer-cost-2026-cover.jpg",
@@ -3041,25 +2501,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "clinicai"
   },
   {
-    "slug": "hire-freelance-developer-vs-agency-india",
-    "title": "Freelance Developer vs Agency in India: An Honest Comparison from the Developer Side",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "When should you hire a freelancer? When does an agency make sense? A working developer breaks down the real trade-offs — cost, quality, communication, and delivery.",
-    "readingTime": "15 min read",
-    "keywords": [
-      "freelance developer vs agency India",
-      "hire software developer India",
-      "freelance vs agency cost",
-      "hire developer for startup",
-      "software development India"
-    ],
-    "coverImage": {
-      "src": "/images/notes/hire-freelance-developer-vs-agency-india-cover.jpg",
-      "alt": "Abstract editorial cover illustrating Freelance Developer vs Agency in India: An Honest Comparison from the Developer "
-    }
-  },
-  {
     "slug": "spring-boot-vs-nodejs-startup-backend-2026",
     "title": "Spring Boot vs Node.js for Your Startup Backend (2026)",
     "date": "2026-04-05",
@@ -3079,15 +2520,21 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "how-to-build-saas-mvp-2026",
-    "title": "How to Build a SaaS MVP in 2026 — Complete Tech Stack Guide",
+    "title": "How to Build a SaaS MVP in 2026 — Tech Stack, 6-Week Plan, Real Cost and Who to Hire",
     "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "A practical guide to building your SaaS MVP — tech stack choices, cost breakdown, timeline, and the mistakes that kill most first-time founders.",
-    "readingTime": "9 min read",
+    "updated": "2026-12-13",
+    "excerpt": "The complete guide to building a SaaS MVP: the boring stack that ships, a week-by-week 6-week plan, what an MVP budget actually covers ($5K to $30K vs a $50K+ agency quote), and when a freelancer beats an agency.",
+    "readingTime": "18 min read",
     "keywords": [
-      "build saas mvp",
-      "saas tech stack 2026",
+      "how to build saas mvp",
+      "saas mvp tech stack",
+      "6 week mvp",
+      "6 week mvp sprint",
+      "mvp cost",
       "mvp development cost",
+      "mvp vs agency",
+      "freelancer vs agency mvp",
+      "saas tech stack 2026",
       "startup mvp guide"
     ],
     "coverImage": {
@@ -3204,24 +2651,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/build-app-like-uber-zomato-architecture-cost-cover.jpg",
       "alt": "Abstract editorial cover illustrating How to Build an App Like Uber or Zomato"
-    }
-  },
-  {
-    "slug": "why-your-mvp-should-cost-under-10k",
-    "title": "Why Your MVP Should Cost Under $10,000 — And How to Make It Happen",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "Most MVPs are overbuilt and overpriced. Here is how to scope, build, and launch a real product for under $10K — with examples from projects I have shipped.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "mvp cost",
-      "cheap mvp development",
-      "build mvp budget",
-      "startup mvp under 10k"
-    ],
-    "coverImage": {
-      "src": "/images/notes/why-your-mvp-should-cost-under-10k-cover.jpg",
-      "alt": "Abstract editorial cover illustrating Why Your MVP Should Cost Under $10,000"
     }
   },
   {

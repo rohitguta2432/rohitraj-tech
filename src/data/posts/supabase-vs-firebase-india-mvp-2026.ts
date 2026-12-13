@@ -161,7 +161,7 @@ CREATE POLICY "staff read clinic patients"
 
 If you already have a Firebase MVP hitting the cost wall and want it migrated to Supabase without breaking the product, [hire me as a founding engineer](/services/hire-founding-engineer-india) on a sprint or retainer. I have done four of these migrations in the last six months — the playbook is dialled, the RLS pitfalls are documented, and the typical timeline is 6-8 weeks for a 25K-MAU app with full schema redesign and OAuth migration.
 
-Or read [my comparison of $15K MVPs vs $50K agency quotes](/notes/what-15k-mvp-actually-includes-vs-50k-agency-quote) to understand what the sprint actually includes before booking a call.`,
+Or read [my comparison of $15K MVPs vs $50K agency quotes](/notes/how-to-build-saas-mvp-2026#mvp-cost) to understand what the sprint actually includes before booking a call.`,
     },
   ],
   cta: {

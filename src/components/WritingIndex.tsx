@@ -18,18 +18,22 @@ import Reveal from "@/components/Reveal";
  * whatever the daily pipeline shipped that morning. Keep it short, since the
  * signal to each page dilutes as the list grows.
  *
+ * 2026-12-13: the six tool-vs-hire notes were merged into one page; each bout now
+ * links to its tool's section of that page (`anchor`), so the card keeps its shape.
+ *
  * It used to be a thirteen-row index. Now the seven "tool vs a hire" notes are a
  * fight card in the poster face (seven challengers, one outlined VS), with the
  * explainer and the money questions beside it: every link kept, about half the
  * scroll.
  */
-const BOUTS: { slug: string; tool: string; against?: string }[] = [
-    { slug: "bolt-new-vs-hire-developer-2026", tool: "Bolt.new" },
-    { slug: "cursor-ai-vs-hire-developer-2026", tool: "Cursor" },
-    { slug: "v0-by-vercel-vs-hire-developer-2026", tool: "v0" },
-    { slug: "devin-ai-vs-hire-developer-2026", tool: "Devin" },
-    { slug: "replit-agent-vs-hire-developer-2026", tool: "Replit Agent" },
-    { slug: "claude-code-vs-hire-developer-2026", tool: "Claude Code" },
+const TOOLS_VS_HIRE = "bolt-new-vs-hire-developer-2026";
+const BOUTS: { slug: string; tool: string; against?: string; anchor?: string }[] = [
+    { slug: TOOLS_VS_HIRE, tool: "Bolt.new", anchor: "bolt-new" },
+    { slug: TOOLS_VS_HIRE, tool: "Cursor", anchor: "cursor" },
+    { slug: TOOLS_VS_HIRE, tool: "v0", anchor: "v0-by-vercel" },
+    { slug: TOOLS_VS_HIRE, tool: "Devin", anchor: "devin" },
+    { slug: TOOLS_VS_HIRE, tool: "Replit Agent", anchor: "replit-agent" },
+    { slug: TOOLS_VS_HIRE, tool: "Claude Code", anchor: "claude-code" },
     { slug: "founding-engineer-vs-lovable-when-to-hire-2026", tool: "Lovable", against: "a founding engineer" },
 ];
 
@@ -37,11 +41,11 @@ const BOUTS: { slug: string; tool: string; against?: string }[] = [
 const LEAD = "what-does-a-forward-deployed-engineer-do-2026";
 
 // Short, descriptive anchors, without the price figures some of the titles carry.
-const MONEY: { slug: string; label: string }[] = [
+const MONEY: { slug: string; label: string; anchor?: string }[] = [
     { slug: "founding-engineer-equity-percentage-2026", label: "Founding engineer equity: how much to negotiate" },
     { slug: "india-vs-us-mvp-developer-cost-2026", label: "India vs US: what an MVP developer costs" },
-    { slug: "what-15k-mvp-actually-includes-vs-50k-agency-quote", label: "What a fixed-price MVP includes, vs an agency quote" },
-    { slug: "hire-freelance-developer-vs-agency-india", label: "Freelance developer vs agency, in India" },
+    { slug: "how-to-build-saas-mvp-2026", label: "What a fixed-price MVP includes, vs an agency quote", anchor: "mvp-cost" },
+    { slug: "how-to-build-saas-mvp-2026", label: "Freelancer vs agency for an MVP", anchor: "freelancer-vs-agency" },
     { slug: "founding-engineer-india-vs-toptal-arc-uplers-2026", label: "Founding engineer in India: direct vs Toptal, Arc, Uplers" },
 ];
 
@@ -62,6 +66,7 @@ export function splitTitle(title: string): [string, string] {
 const bySlug = new Map(blogPosts.map((p) => [p.slug, p]));
 // "12 min read" → "12 min"
 const minutes = (post: BlogPost) => post.readingTime.replace(/\s*read$/, "");
+const noteHref = (slug: string, anchor?: string) => `/notes/${slug}${anchor ? `#${anchor}` : ""}`;
 
 const bouts = BOUTS.flatMap((b) => {
     const post = bySlug.get(b.slug);
@@ -96,8 +101,8 @@ export default function WritingIndex() {
                         </span>
                         <Reveal as="ol" className="args-list" move="rows" items=".args-bout">
                             {bouts.map((b) => (
-                                <li key={b.slug} className="args-bout">
-                                    <Link href={`/notes/${b.slug}`}>
+                                <li key={b.tool} className="args-bout">
+                                    <Link href={noteHref(b.slug, b.anchor)}>
                                         <span className="args-tool">{b.tool}</span>
                                         <span className="args-meta">
                                             vs {b.against ?? "hiring a developer"} · {minutes(b.post)}
@@ -127,8 +132,8 @@ export default function WritingIndex() {
                             </p>
                             <ol className="args-money-list">
                                 {money.map((m) => (
-                                    <li key={m.slug}>
-                                        <Link href={`/notes/${m.slug}`}>
+                                    <li key={m.label}>
+                                        <Link href={noteHref(m.slug, m.anchor)}>
                                             <span>{m.label}</span>
                                             <span className="args-meta">{minutes(m.post)}</span>
                                         </Link>

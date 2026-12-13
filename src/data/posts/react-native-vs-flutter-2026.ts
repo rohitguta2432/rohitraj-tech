@@ -99,7 +99,7 @@ When I built SanatanApp, the Expo ecosystem saved me weeks — over-the-air upda
 
 If you want this shipped end-to-end without the team-of-five overhead, the [mobile app development](/services/mobile-app-development) and [6-week MVP sprint](/services/6-week-mvp) options are the routes I take on.
 
-Adjacent reads: [Bolt.new vs Hire Developer 2026](/notes/bolt-new-vs-hire-developer-2026) for the stack-level decision, [Claude Code vs Hiring a Developer in 2026: $20 CLI or $80K Engineer?](/notes/claude-code-vs-hire-developer-2026) for the hiring-level one.`
+Adjacent reads: [Bolt.new vs Hire Developer 2026](/notes/bolt-new-vs-hire-developer-2026) for the stack-level decision, [Claude Code vs Hiring a Developer in 2026: $20 CLI or $80K Engineer?](/notes/bolt-new-vs-hire-developer-2026#claude-code) for the hiring-level one.`
     },
     {
       heading: 'Frequently Asked Questions',

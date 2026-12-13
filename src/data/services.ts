@@ -534,6 +534,7 @@ export const services: Service[] = [
  title: "Plan your FDE pilot and team handover",
  links: [
  { label: "When to hire an FDE", href: "#engagement-scope" },
+ { label: "Why pilots stall before production", href: "#pilot-stalls" },
  { label: "Pilot plan", href: "#pilot-plan" },
  { label: "Acceptance and release decision", href: "#acceptance" },
  { label: "Limited rollout and cutover", href: "#rollout-plan" },
@@ -612,6 +613,14 @@ export const services: Service[] = [
  question: "What happens to integrations and data if we stop the pilot?",
  answer: "A stopped pilot needs a closure record as well as a code handover. With your system owners, stop new work, disable scheduled jobs and incoming triggers, and reconcile queued or unresolved actions before retiring their access. Record which connectors, credentials and resources are removed, and which remain under a named owner with an agreed running cost and purpose. Apply the agreed data-retention plan to test data, indexes, caches and provider copies; list pending deletion or expiry with an owner and review date. Your account owner confirms the final state. Preserve required audit evidence and resolve incomplete actions through the agreed recovery procedure; switching off the interface alone does not close the integration.",
  },
+ {
+ question: "Why do AI pilots fail to reach production?",
+ answer: "Usually because the pilot proved that a model handles selected examples but left ownership, data access, evaluation and operations unresolved. A release needs evidence that the whole workflow is useful and supportable within a defined boundary: representative cases including exceptions, permission checks enforced in the application, rehearsed failure and manual paths, and a named receiving owner. An FDE pilot is scoped around that evidence from the start, and begins with limited exposure before access or actions are broadened.",
+ },
+ {
+ question: "When should we stop an AI pilot instead of shipping it?",
+ answer: "When the next stage cannot answer a worthwhile question. If required data is unavailable, resolve access before expanding the interface. If the process is unclear, map and simplify it before automating more steps. If a deterministic rule solves the same task, compare that simpler implementation. If repeated evaluations miss the agreed standard, revisit feasibility or stop. Not every successful demo should become a product, and a pilot that rules out an unsuitable approach has still done its job.",
+ },
  ],
  sections: [
  {
@@ -629,6 +638,21 @@ export const services: Service[] = [
  links: [
  { href: "/examples/ai-project-scoping-brief.md", label: "Use the sample pilot brief to name the operator and decision owner" },
  { href: "/services/fractional-ai-engineer", label: "Already have review rules? Scope a freelance AI engineering build" },
+ ],
+ },
+ {
+ heading: "Why AI pilots stall before production, and how an FDE pilot avoids it",
+ id: "pilot-stalls",
+ paragraphs: [
+ "A pilot can prove that a model handles selected examples while leaving the operating questions open: who owns the outcome, which data each user may access, what counts as an acceptable answer and how work continues when the system fails. Before expanding the prototype, write a one-page release brief with a business owner who judges the result and a technical owner who will operate it. Ask what decision the pilot should let you make that you could not make before.",
+ ],
+ bullets: [
+ "Baseline first: measure the current workflow, including checking and correcting work, and compare the assisted path on the same definition. Faster generation is an incomplete result if review takes longer",
+ "Real data and permissions: test with a restricted user and messy records, such as an old record, a missing field, a changed status and two similar names. Permissions are enforced in the application before content reaches the model; a prompt asking the model to respect them is not access control",
+ "Smallest workable design: a fixed retrieve, draft, validate and review path may not need an agent. Add model-chosen steps only when the task warrants it, and be able to trace one successful and one failed request",
+ "Failure rehearsed before rollout: disconnect a source, repeat a request and interrupt work after a save. The manual path must be practised, and a named person must be able to pause the feature",
+ "Four checkpoints, each with written evidence: problem and baseline, a restricted working slice, an operator rehearsal and limited live use. Each ends in a decision to continue, narrow or stop",
+ "A credible stop condition, written while enthusiasm is high. A stopped pilot leaves a short record of the assumption tested, the evidence gathered, why it stopped and what would justify reopening it",
  ],
  },
  {
@@ -829,7 +853,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-12-12",
+ updated: "2026-12-13",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -850,11 +874,6 @@ export const services: Service[] = [
  href: "/notes/rag-evaluation-harness-retrieval-permissions",
  label: "Runnable RAG acceptance example",
  description: "Run the full-recall example that still fails citation selection; use the missing and unexpected source IDs in operator review.",
- },
- {
- href: "/notes/freelance-ai-engineer-project-scope-2026",
- label: "AI project scope and acceptance checklist",
- description: "Prepare the workflow, test cases, access boundaries and receiving owner for a pilot.",
  },
  {
  href: "/services/fractional-forward-deployed-engineer",
@@ -1067,6 +1086,21 @@ export const services: Service[] = [
  ],
  },
  {
+ heading: "Write a scope that both sides can test",
+ id: "scope-brief",
+ paragraphs: [
+ "A proposal can describe an impressive system while the buyer expects a feature colleagues use every day and the engineer expects to deliver a notebook. Close that gap in the brief, before comparing proposals.",
+ ],
+ bullets: [
+ "Describe the trigger, input, output and final human decision. For a document-triage feature: a reviewer uploads a request, the system prepares a draft record with source-page references, and the reviewer approves what enters the purchasing system",
+ "List excluded actions explicitly. The first release drafts a record; it does not approve purchases, contact suppliers or invent a missing detail. Exclusions keep a small extraction task from growing into an autonomous system",
+ "Name the source of truth for each output field and the person who grants access to it. If an integration is unavailable, record the limitation before accepting the build",
+ "Put each unresolved question on a discovery list with a decision maker and a deadline. An unknown document format is a dependency to investigate, not something to hide inside a confident estimate",
+ "Plan milestones that retire uncertainty rather than a universal week count: workflow, examples and feasibility baseline first; then one complete path through the real application; then access, failure handling and evaluation; then handover to the receiving team",
+ "Compare every proposal against the same brief. One may include deployment while another assumes your team does it; resolve that difference before comparing engagement shapes",
+ ],
+ },
+ {
  heading: "What you receive and how we check it",
  id: "acceptance",
  paragraphs: [
@@ -1146,6 +1180,22 @@ export const services: Service[] = [
  ],
  },
  {
+ heading: "How to evaluate an AI engineer before hiring",
+ id: "hiring-checks",
+ paragraphs: [
+ "Interview for production judgment rather than model trivia. Use your draft scope in the screening call and ask the candidate to name its least clear part and how they would test it. Useful prompts: which sample would change the proposed approach, what happens when a required field is missing, how another user is prevented from reading an upload, and what your team receives at handover.",
+ "Ask for a production example the candidate is permitted to discuss, including their role and a failure they handled; an anonymized architecture walkthrough is fine when work is confidential. A clear explanation of the smallest useful release is stronger evidence than a long list of tools.",
+ ],
+ bullets: [
+ "Evaluation first: they can walk through the test set and evaluation harness of a system they shipped. A working demo is not a release signal",
+ "Cost and latency at design time: they estimate per-request cost and response time before writing code, rather than discovering them from the first provider bill",
+ "Fallbacks: they can describe what happens on a model timeout, a rate limit or unusable output, such as a cached response, a rule-based path, another approved model or a human handoff",
+ "Tool integration: they expose your APIs to agents through scoped tools, for example an MCP server, instead of an unreviewed custom bridge",
+ "Deployment trade-offs: they know when on-device inference fits privacy, offline or latency needs, and when to stay with a hosted model",
+ "Caution signs: guaranteed accuracy before anyone has seen representative inputs, proposals that omit evaluation, a final service running on personal accounts, a delivery that is only a video, or a portfolio of toy fine-tunes with no shipped system",
+ ],
+ },
+ {
  heading: "Review the engineering before a scoping call",
  id: "project-evidence",
  paragraphs: [
@@ -1184,6 +1234,19 @@ export const services: Service[] = [
  ],
  },
  ],
+ comparison: {
+ heading: "Independent AI engineer vs agency vs talent marketplace vs full-time hire",
+ intro: "Neither option is universally better, and terms vary by provider. Use the comparison to check who writes the code, how feedback reaches them and who carries continuity risk.",
+ columns: ["Decision", "Independent engineer (scoped or fractional)", "Agency", "Talent marketplace", "Full-time hire"],
+ rows: [
+ ["Useful when", "The scope is well defined and you want direct contact with the person writing the code", "The work needs several developers in parallel, formal compliance processes or contractual support guarantees", "You cannot vet engineers yourself and want screening and replacement handled", "The validated workload needs continuing full-time ownership"],
+ ["How feedback reaches the code", "Directly to the engineer", "Usually through a project manager, sometimes an account manager as well", "Through the placed engineer, under marketplace terms", "Inside your own team"],
+ ["Continuity risk", "One person's capacity; reduce it with repository access from day one and a documented handover", "Team redundancy, though members may rotate", "The marketplace handles replacement", "You recruit, manage and replace the role"],
+ ["How to vet", "Live projects, public commit history and an architecture walkthrough", "Confirm who actually writes the code and who reviews it", "Marketplace screening; still check shipped work and judgment", "Your interview process and onboarding"],
+ ["Code ownership", "Agree it in the terms; work happens in your repository", "Check for retained frameworks or libraries and when ownership transfers", "Confirm when ownership transfers", "Your organization's repositories and accounts"],
+ ["Your time", "Define requirements, review deliverables and make decisions", "The same decisions, plus status meetings and clarifications through intermediaries", "The same decisions as working directly", "Management and onboarding"],
+ ],
+ },
  faqs: [
  {
  question: "What exactly does 'fractional' mean here?",
@@ -1241,9 +1304,25 @@ export const services: Service[] = [
  question: "When should I hire full-time instead of fractional?",
  answer: "Consider a full-time hire when the workload consistently needs a full week, the engineer must own a continuing part of your product roadmap, or your operating needs exceed the agreed delivery schedule. A scoped or fractional engagement can include a documented handover to that person. Define incident coverage separately whichever hiring model you choose.",
  },
+ {
+ question: "Do I need an AI engineer, or a full-stack developer?",
+ answer: "If the feature is a single model call behind a button (a user asks, the model answers, the response is shown), a full-stack developer who can integrate an API is usually the better fit. An AI engineer earns their place when the architecture needs retrieval, agents, evaluation, fine-tuning or on-device inference. Validate the workflow with users first, for example through a no-code or single-API-call prototype; AI engineering adds leverage to a validated workflow but does not replace product validation.",
+ },
+ {
+ question: "Should I hire a freelance AI engineer or an agency?",
+ answer: "An independent engineer fits a well-defined scope where you want direct contact with the person writing the code, without a project-management layer between your feedback and the change. An agency fits work that needs several developers in parallel, formal compliance processes and audit documentation, contractual support guarantees, or technical leadership you do not have in-house. Either way, you still define requirements, review deliverables and make decisions. A common sequence is to validate the first version with an independent engineer, then bring in a larger team when the scope needs parallel workstreams; a documented handover gives that team a starting point.",
+ },
+ {
+ question: "Should I hire directly or through a talent marketplace?",
+ answer: "A marketplace adds screening and usually a replacement process, and its fee is part of your cost. If you can review an engineer's public code, shipped systems and architecture reasoning yourself, hiring directly removes that intermediary. If you cannot, the screening may be worth paying for. In both cases, compare candidates against the same written scope.",
+ },
+ {
+ question: "How do I limit the risk of relying on one independent engineer?",
+ answer: "Check evidence before hiring: live projects, consistent commit history and an architecture walkthrough that explains trade-offs rather than listing tools. Ask for a written estimate broken into milestones, not a one-line quote. Tie each milestone to a deliverable you have reviewed, keep the work in your repository from day one, and agree in the terms how ownership of completed work transfers and how either side can end the engagement. Put change requests in writing with their effect on scope and dates. For a larger commitment, a small paid trial on one feature shows communication and handling of ambiguity before you agree the full scope.",
+ },
  ],
  cta: "Start the Conversation",
- updated: "2026-12-12",
+ updated: "2026-12-13",
  related: [
  {
  href: "/examples/record-acceptance/README.md",
@@ -1269,11 +1348,6 @@ export const services: Service[] = [
  href: "/notes/rag-implementation-cost-worked-budget",
  label: "RAG implementation budget worksheet",
  description: "Separate implementation work, usage and maintenance with editable hypothetical inputs.",
- },
- {
- href: "/notes/freelance-ai-engineer-project-scope-2026",
- label: "Freelance AI engineer project scope",
- description: "Use the project brief, acceptance matrix and handover checklist to prepare a concrete delivery scope.",
  },
  {
  href: "/services/fractional-forward-deployed-engineer",
@@ -1461,7 +1535,7 @@ export const services: Service[] = [
  description: "Multi-agent workflows: when to fan out, when to pipeline, when not to bother.",
  },
  {
- href: "/notes/claude-code-vs-hire-developer-2026",
+ href: "/notes/bolt-new-vs-hire-developer-2026#claude-code",
  label: "Claude Code vs hiring a developer",
  description: "The honest line between a developer multiplier and a developer replacement.",
  },

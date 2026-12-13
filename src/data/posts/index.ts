@@ -4,7 +4,6 @@ import { aiProjectDeliveryRoadmap } from './ai-project-delivery-roadmap';
 import { ragEvaluationHarness } from './rag-evaluation-harness-retrieval-permissions';
 import { ragImplementationCost } from './rag-implementation-cost-worked-budget';
 
-import { freelanceAiEngineerProjectScope2026 } from './freelance-ai-engineer-project-scope-2026';
 
 import { ragForSql } from './rag-for-sql';
 import { springBootMcp } from './spring-boot-mcp';
@@ -15,7 +14,6 @@ import { expoAvAudioStreamingReactNative } from './expo-av-audio-streaming-react
 import { ideaToPlayStoreSanatanappArchitecture } from './idea-to-play-store-sanatanapp-architecture';
 import { howMuchDoesItCostToBuildMobileAppIndia2026 } from './how-much-does-it-cost-to-build-mobile-app-india-2026';
 import { buildAiChatbotWhatsappBusinessIndia } from './build-ai-chatbot-whatsapp-business-india';
-import { hireFreelanceDeveloperVsAgencyIndia } from './hire-freelance-developer-vs-agency-india';
 import { springBootVsNodejsStartupBackend2026 } from './spring-boot-vs-nodejs-startup-backend-2026';
 import { howToBuildSaasMvp2026 } from './how-to-build-saas-mvp-2026';
 import { reactNativeVsFlutter2026 } from './react-native-vs-flutter-2026';
@@ -24,7 +22,6 @@ import { postgresqlVsMongodbStartup2026 } from './postgresql-vs-mongodb-startup-
 import { howToIntegrateAiExistingBusinessApp } from './how-to-integrate-ai-existing-business-app';
 import { howToHireDeveloperInterviewQuestions } from './how-to-hire-developer-interview-questions';
 import { buildAppLikeUberZomatoArchitectureCost } from './build-app-like-uber-zomato-architecture-cost';
-import { whyYourMvpShouldCostUnder10k } from './why-your-mvp-should-cost-under-10k';
 import { microservicesVsMonolithStartup } from './microservices-vs-monolith-startup';
 import { buildEnterpriseDealMatchingPlatformSpringBootNextjs } from './build-enterprise-deal-matching-platform-spring-boot-nextjs';
 import { buildAndroidFinanceTrackerKotlinJetpackCompose } from './build-android-finance-tracker-kotlin-jetpack-compose';
@@ -41,23 +38,13 @@ import { vibeCodingVsHiringDeveloperWhenLovableBreaks } from './vibe-coding-vs-h
 import { foundingEngineerVsFractionalCto } from './founding-engineer-vs-fractional-cto';
 import { lovableAlternativeDeveloperWhenAiBuilderBreaks } from './lovable-alternative-developer-when-ai-builder-breaks';
 import { aiNewsApril2026WhatFoundersShouldBuild } from './ai-news-april-2026-what-founders-should-build';
-import { sixWeekMvpSprintWeekByWeekBreakdown } from './6-week-mvp-sprint-week-by-week-breakdown';
-import { sixWeekMvpTechStack2026 } from './6-week-mvp-tech-stack-2026';
-import { what15kMvpActuallyIncludesVs50kAgencyQuote } from './what-15k-mvp-actually-includes-vs-50k-agency-quote';
-import { sixWeekMvpVs3MonthAgencyWhichShipsFirst } from './6-week-mvp-vs-3-month-agency-which-ships-first';
 import { foundingEngineerIndiaVsToptalArcUplers2026 } from './founding-engineer-india-vs-toptal-arc-uplers-2026';
 import { lovableAppProductionBugsNeedRealEngineer2026 } from './lovable-app-production-bugs-need-real-engineer-2026';
 import { supabaseRlsProductionBugsNeedRealEngineer2026 } from './supabase-rls-production-bugs-need-real-engineer-2026';
 import { retoolVsCustomBuildInternalTool2026 } from './retool-vs-custom-build-internal-tool-2026';
 import { foundingEngineerEquityPercentage2026 } from './founding-engineer-equity-percentage-2026';
 import { hireTechnicalCofounderIndia2026 } from './hire-technical-cofounder-india-2026';
-import { hireAiEngineerIndia2026 } from './hire-ai-engineer-india-2026';
 import { boltNewVsHireDeveloper2026 } from './bolt-new-vs-hire-developer-2026';
-import { cursorAiVsHireDeveloper2026 } from './cursor-ai-vs-hire-developer-2026';
-import { devinAiVsHireDeveloper2026 } from './devin-ai-vs-hire-developer-2026';
-import { replitAgentVsHireDeveloper2026 } from './replit-agent-vs-hire-developer-2026';
-import { v0ByVercelVsHireDeveloper2026 } from './v0-by-vercel-vs-hire-developer-2026';
-import { claudeCodeVsHireDeveloper2026 } from './claude-code-vs-hire-developer-2026';
 import { razorpayVsStripeIndiaMvp2026 } from './razorpay-vs-stripe-india-mvp-2026';
 import { selfHostN8nVsZapierCostIndia2026 } from './self-host-n8n-vs-zapier-cost-india-2026';
 import { supabaseVsFirebaseIndiaMvp2026 } from './supabase-vs-firebase-india-mvp-2026';
@@ -67,15 +54,11 @@ import { pineconeVsQdrantVsPgvectorIndiaRagMvp2026 } from './pinecone-vs-qdrant-
 import { openaiVsClaudeVsGeminiApiCostIndiaMvp2026 } from './openai-vs-claude-vs-gemini-api-cost-india-mvp-2026';
 import { drizzleVsPrismaVsTypeormIndiaMvp2026 } from './drizzle-vs-prisma-vs-typeorm-india-mvp-2026';
 import { langgraphVsCrewaiVsAutogenIndiaMvp2026 } from './langgraph-vs-crewai-vs-autogen-india-mvp-2026';
-import { hireReactNativeDeveloperIndia2026 } from './hire-react-native-developer-india-2026';
-import { hireFlutterDeveloperIndia2026 } from './hire-flutter-developer-india-2026';
 import { resendVsSendgridVsAwsSesIndiaMvp2026 } from './resend-vs-sendgrid-vs-aws-ses-india-mvp-2026';
-import { hireIosDeveloperIndiaMvp2026 } from './hire-ios-developer-india-mvp-2026';
 import { posthogVsMixpanelVsAmplitudeIndiaMvp2026 } from './posthog-vs-mixpanel-vs-amplitude-india-mvp-2026';
 import { claudeCodePluginsContextEngineering2026 } from './claude-code-plugins-context-engineering-2026';
 import { deepseekVsClaudeVsGptIndiaMvpCost2026 } from './deepseek-vs-claude-vs-gpt-india-mvp-cost-2026';
 import { geminiCliToAntigravityMigrationAlternatives2026 } from './gemini-cli-to-antigravity-migration-alternatives-2026';
-import { aiDevWeek2026W23 } from './ai-dev-week-2026-23';
 import { secureMcpServerTypescript2026 } from './secure-mcp-server-typescript-2026';
 import { claudeOpus48Vs47Developers2026 } from './claude-opus-4-8-vs-4-7-developers-2026';
 import { aiGeneratedCodeAntiPatternsFixes2026 } from './ai-generated-code-anti-patterns-fixes-2026';
@@ -87,7 +70,6 @@ import { openSourceAiAgentMemoryMem0VsZepLetta2026 } from './open-source-ai-agen
 import { openNotebookVsKhojVsSurfsenseNotebooklm2026 } from './open-notebook-vs-khoj-vs-surfsense-notebooklm-2026';
 import { nvidiaRtxSparkWindowsAiAgents2026 } from './nvidia-rtx-spark-windows-ai-agents-2026';
 import { whatIsHarnessEngineeringCodex2026 } from './what-is-harness-engineering-codex-2026';
-import { aiDevWeek2026W24 } from './ai-dev-week-2026-24';
 import { claudeFable5DeveloperGuide2026 } from './claude-fable-5-developer-guide-2026';
 import { diffusionGemmaTextDiffusionLlmGuide2026 } from './diffusiongemma-text-diffusion-llm-guide-2026';
 import { runDiffusionGemmaLocallyVllm2026 } from './run-diffusiongemma-locally-vllm-rtx5090-2026';
@@ -98,9 +80,7 @@ import { aiAgentMemoryVsContextWindow2026 } from './ai-agent-memory-vs-context-w
 import { bestLocalLlmForCodingReplaceCloud2026 } from './best-local-llm-for-coding-replace-cloud-2026';
 import { webmcpGuideBrowserAgentTools2026 } from './webmcp-guide-browser-agent-tools-2026';
 import { mcpServerAuthenticationOauthGuide2026 } from './mcp-server-authentication-oauth-guide-2026';
-import { deepseekV4VisionCheapestMultimodalApi2026 } from './deepseek-v4-vision-cheapest-multimodal-api-2026';
 import { vibethinker3bTinyReasoningModelGuide2026 } from './vibethinker-3b-tiny-reasoning-model-guide-2026';
-import { aiDevWeek2026W26 } from './ai-dev-week-2026-26';
 import { sakanaFuguOrchestrationModelGuide2026 } from './sakana-fugu-orchestration-model-guide-2026';
 import { mistralOcr4VsTextractGoogleDocumentAi2026 } from './mistral-ocr-4-vs-textract-google-document-ai-2026';
 import { geminiInteractionsApiMigrationGuide2026 } from './gemini-interactions-api-migration-guide-2026';
@@ -128,14 +108,11 @@ import { omnirouteAiGatewayReview2026 } from './omniroute-ai-gateway-review-2026
 import { gemini36FlashVs35FlashLiteGuide2026 } from './gemini-3-6-flash-vs-3-5-flash-lite-guide-2026';
 import { blockBuzzAgentCollaborationPlatformGuide2026 } from './block-buzz-agent-collaboration-platform-guide-2026';
 import { codexSecurityVsSnykSemgrepCodeql2026 } from './codex-security-vs-snyk-semgrep-codeql-2026';
-import { aiDevWeek2026W31 } from './ai-dev-week-2026-31';
 import { deepseekDsparkSpeculativeDecodingLlamacpp2026 } from './deepseek-dspark-speculative-decoding-llamacpp-2026';
-import { aiDevWeek2026W32 } from './ai-dev-week-2026-32';
 import { shieldstralVsLlamaGuardOpenaiModeration2026 } from './shieldstral-vs-llama-guard-openai-moderation-2026';
 import { tencentdbAgentMemoryTeamHubReview2026 } from './tencentdb-agent-memory-team-hub-review-2026';
 import { cloudflareComputerVsSandboxAgentGuide2026 } from './cloudflare-computer-vs-sandbox-agent-guide-2026';
 import { primeAgentRlmContinualHarnessGuide2026 } from './prime-agent-rlm-continual-harness-guide-2026';
-import { aiDevWeek2026W33 } from './ai-dev-week-2026-33';
 import { deepseekHarnessVsClaudeCodeCodexCli2026 } from './deepseek-harness-vs-claude-code-codex-cli-2026';
 import { deepseekV4FlashVisionExpApiGuide2026 } from './deepseek-v4-flash-vision-exp-api-guide-2026';
 import { qwen3827bLocalCodingAgentClaudeCode2026 } from './qwen3-8-27b-local-coding-agent-claude-code-2026';
@@ -143,28 +120,22 @@ import { qwen38FlashNextVs27bLocalMemory2026 } from './qwen3-8-flash-next-vs-27b
 import { deepseekV41FlashHardwareRequirements2026 } from './deepseek-v4-1-flash-hardware-requirements-2026';
 import { rtxPro5500Blackwell84gbLocalLlm2026 } from './rtx-pro-5500-blackwell-84gb-local-llm-2026';
 import { auditAgentSkillsSecurityClaudeCode2026 } from './audit-agent-skills-security-claude-code-2026';
-import { aiDevWeek2026W35 } from './ai-dev-week-2026-35';
 import { whatDoesAForwardDeployedEngineerDo2026 } from './what-does-a-forward-deployed-engineer-do-2026';
-import { forwardDeployedEngineerHiringProcess2026 } from './forward-deployed-engineer-hiring-process-2026';
 import { fractionalAiEngineerVsHiring2026 } from './fractional-ai-engineer-vs-hiring-2026';
 import { qwenImage21CommercialLicenseAlternatives2026 } from './qwen-image-2-1-commercial-license-alternatives-2026';
 import { fdeVsSolutionsEngineerVsConsultant2026 } from './fde-vs-solutions-engineer-vs-consultant-2026';
 import { jevAlternativesOpenWeightsDecisionModels2026 } from './jev-alternatives-open-weights-decision-models-2026';
-import { aiDevWeek202639 } from './ai-dev-week-2026-39';
 import { claudeCodeAgentsMdVsClaudeMdPrecedence2026 } from './claude-code-agents-md-vs-claude-md-precedence-2026';
 import { fractionalForwardDeployedEngineerEngagementModel2026 } from './fractional-forward-deployed-engineer-engagement-model-2026';
 
 import { freelanceFdeVsFractionalEngineer2026 } from './freelance-fde-vs-fractional-engineer-2026';
 import { gpt61SolVsClaudeSonnet55CodingAgents2026 } from './gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026';
 
-import { whyAiPilotsFailProduction2026 } from './why-ai-pilots-fail-production-2026';
 
 const allPosts: BlogPost[] = [
   aiProjectDeliveryRoadmap,
   ragEvaluationHarness,
   ragImplementationCost,
-  freelanceAiEngineerProjectScope2026,
-  whyAiPilotsFailProduction2026,
   freelanceFdeVsFractionalEngineer2026,
   ragForSql,
   springBootMcp,
@@ -175,7 +146,6 @@ const allPosts: BlogPost[] = [
   ideaToPlayStoreSanatanappArchitecture,
   howMuchDoesItCostToBuildMobileAppIndia2026,
   buildAiChatbotWhatsappBusinessIndia,
-  hireFreelanceDeveloperVsAgencyIndia,
   springBootVsNodejsStartupBackend2026,
   howToBuildSaasMvp2026,
   reactNativeVsFlutter2026,
@@ -184,7 +154,6 @@ const allPosts: BlogPost[] = [
   howToIntegrateAiExistingBusinessApp,
   howToHireDeveloperInterviewQuestions,
   buildAppLikeUberZomatoArchitectureCost,
-  whyYourMvpShouldCostUnder10k,
   microservicesVsMonolithStartup,
   buildEnterpriseDealMatchingPlatformSpringBootNextjs,
   buildAndroidFinanceTrackerKotlinJetpackCompose,
@@ -201,23 +170,13 @@ const allPosts: BlogPost[] = [
   foundingEngineerVsFractionalCto,
   lovableAlternativeDeveloperWhenAiBuilderBreaks,
   aiNewsApril2026WhatFoundersShouldBuild,
-  sixWeekMvpSprintWeekByWeekBreakdown,
-  sixWeekMvpTechStack2026,
-  what15kMvpActuallyIncludesVs50kAgencyQuote,
-  sixWeekMvpVs3MonthAgencyWhichShipsFirst,
   foundingEngineerIndiaVsToptalArcUplers2026,
   lovableAppProductionBugsNeedRealEngineer2026,
   supabaseRlsProductionBugsNeedRealEngineer2026,
   retoolVsCustomBuildInternalTool2026,
   foundingEngineerEquityPercentage2026,
   hireTechnicalCofounderIndia2026,
-  hireAiEngineerIndia2026,
   boltNewVsHireDeveloper2026,
-  cursorAiVsHireDeveloper2026,
-  devinAiVsHireDeveloper2026,
-  replitAgentVsHireDeveloper2026,
-  v0ByVercelVsHireDeveloper2026,
-  claudeCodeVsHireDeveloper2026,
   razorpayVsStripeIndiaMvp2026,
   selfHostN8nVsZapierCostIndia2026,
   supabaseVsFirebaseIndiaMvp2026,
@@ -227,10 +186,7 @@ const allPosts: BlogPost[] = [
   openaiVsClaudeVsGeminiApiCostIndiaMvp2026,
   drizzleVsPrismaVsTypeormIndiaMvp2026,
   langgraphVsCrewaiVsAutogenIndiaMvp2026,
-  hireReactNativeDeveloperIndia2026,
-  hireFlutterDeveloperIndia2026,
   resendVsSendgridVsAwsSesIndiaMvp2026,
-  hireIosDeveloperIndiaMvp2026,
   posthogVsMixpanelVsAmplitudeIndiaMvp2026,
   claudeCodePluginsContextEngineering2026,
   deepseekVsClaudeVsGptIndiaMvpCost2026,
@@ -240,14 +196,12 @@ const allPosts: BlogPost[] = [
   aiGeneratedCodeAntiPatternsFixes2026,
   openrouterVsLitellmVsPortkeyIndiaMvp2026,
   claudeCodeDynamicWorkflowsGuide2026,
-  aiDevWeek2026W23,
   llmContextCompressionCutTokenCosts2026,
   claudeAiVulnerabilityScanner2026,
   openSourceAiAgentMemoryMem0VsZepLetta2026,
   openNotebookVsKhojVsSurfsenseNotebooklm2026,
   nvidiaRtxSparkWindowsAiAgents2026,
   whatIsHarnessEngineeringCodex2026,
-  aiDevWeek2026W24,
   claudeFable5DeveloperGuide2026,
   diffusionGemmaTextDiffusionLlmGuide2026,
   runDiffusionGemmaLocallyVllm2026,
@@ -258,9 +212,7 @@ const allPosts: BlogPost[] = [
   bestLocalLlmForCodingReplaceCloud2026,
   webmcpGuideBrowserAgentTools2026,
   mcpServerAuthenticationOauthGuide2026,
-  deepseekV4VisionCheapestMultimodalApi2026,
   vibethinker3bTinyReasoningModelGuide2026,
-  aiDevWeek2026W26,
   sakanaFuguOrchestrationModelGuide2026,
   mistralOcr4VsTextractGoogleDocumentAi2026,
   geminiInteractionsApiMigrationGuide2026,
@@ -288,14 +240,11 @@ const allPosts: BlogPost[] = [
   gemini36FlashVs35FlashLiteGuide2026,
   blockBuzzAgentCollaborationPlatformGuide2026,
   codexSecurityVsSnykSemgrepCodeql2026,
-  aiDevWeek2026W31,
   deepseekDsparkSpeculativeDecodingLlamacpp2026,
-  aiDevWeek2026W32,
   shieldstralVsLlamaGuardOpenaiModeration2026,
   tencentdbAgentMemoryTeamHubReview2026,
   cloudflareComputerVsSandboxAgentGuide2026,
   primeAgentRlmContinualHarnessGuide2026,
-  aiDevWeek2026W33,
   deepseekHarnessVsClaudeCodeCodexCli2026,
   deepseekV4FlashVisionExpApiGuide2026,
   qwen3827bLocalCodingAgentClaudeCode2026,
@@ -303,14 +252,11 @@ const allPosts: BlogPost[] = [
   deepseekV41FlashHardwareRequirements2026,
   rtxPro5500Blackwell84gbLocalLlm2026,
   auditAgentSkillsSecurityClaudeCode2026,
-  aiDevWeek2026W35,
   whatDoesAForwardDeployedEngineerDo2026,
-  forwardDeployedEngineerHiringProcess2026,
   fractionalAiEngineerVsHiring2026,
   qwenImage21CommercialLicenseAlternatives2026,
   fdeVsSolutionsEngineerVsConsultant2026,
   jevAlternativesOpenWeightsDecisionModels2026,
-  aiDevWeek202639,
   claudeCodeAgentsMdVsClaudeMdPrecedence2026,
   fractionalForwardDeployedEngineerEngagementModel2026,
   gpt61SolVsClaudeSonnet55CodingAgents2026,

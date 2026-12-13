@@ -143,7 +143,7 @@ Most of the clients I work with through the [hire-founding-engineer-india](/serv
       heading: 'When You Still Pay Claude or GPT (Honest Edge Cases)',
       content: `DeepSeek isn't the right call for every workload. Here is when the price-per-token math actually loses:
 
-**Agentic coding assistants.** If you're building Cursor / Lovable / Bolt / v0 — a tool where the LLM writes code across files in a loop — Claude Opus 4.7 or GPT-5.5 wins. The 15-point Terminal-Bench gap is the difference between "users finish a session" and "users rage-quit." We compare this tradeoff for indie devs in [V0 by Vercel vs Hire Developer 2026](/notes/v0-by-vercel-vs-hire-developer-2026).
+**Agentic coding assistants.** If you're building Cursor / Lovable / Bolt / v0 — a tool where the LLM writes code across files in a loop — Claude Opus 4.7 or GPT-5.5 wins. The 15-point Terminal-Bench gap is the difference between "users finish a session" and "users rage-quit." We compare this tradeoff for indie devs in [V0 by Vercel vs Hire Developer 2026](/notes/bolt-new-vs-hire-developer-2026#v0-by-vercel).
 
 **Compliance-sensitive Western customers.** DeepSeek is China-hosted by default. EU/US enterprise buyers will refuse on data-residency grounds. The OpenRouter / Fireworks / Together proxies solve this for some companies, but add 30-40% margin back on top — which often closes the cost gap with Claude.
 
@@ -201,7 +201,7 @@ That's the production wiring. Total integration time on the last MVP we shipped:
 
 **Long-running agentic loops with >20 tool calls.** The accumulated JSON-mode degradation across 20+ calls compounds. By call 12-15 you start seeing schema misses, which the loop interprets as task failures and retries — driving cost up 3-4× from the predicted budget. Claude Opus 4.7 or GPT-5.5 stays robust here.
 
-**Anything with PII flowing to China.** Even with a US-region proxy, the policy story for enterprise buyers gets harder. Sales cycles on India PSUs are easier; sales cycles on European enterprise are 4× longer. If your sales pipeline tilts EU, build on Claude or [Mistral Large 2](/notes/v0-by-vercel-vs-hire-developer-2026) from day one.
+**Anything with PII flowing to China.** Even with a US-region proxy, the policy story for enterprise buyers gets harder. Sales cycles on India PSUs are easier; sales cycles on European enterprise are 4× longer. If your sales pipeline tilts EU, build on Claude or [Mistral Large 2](/notes/bolt-new-vs-hire-developer-2026#v0-by-vercel) from day one.
 
 Wait on these decisions if you're in this position. Re-evaluate in 60 days — DeepSeek has signaled US-region inference is on the 2026 roadmap, and the JSON-mode improvements coming in V4-Pro-1.5 (rumored Q3 2026 per HN comment chain) close the structured-output gap further.`,
     },

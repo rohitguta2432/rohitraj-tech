@@ -100,7 +100,7 @@ If you're a startup founder reading this, stop agonizing over the framework and 
 
 On most of my client engagements this comes up as either a [startup MVP build](/services/startup-mvp-development) or a [full-stack development](/services/full-stack-development) — either path leads to a working production build inside a quarter.
 
-Two posts that pick up where this one ends: [6-Week MVP Tech Stack in 2026](/notes/6-week-mvp-tech-stack-2026) and [PostgreSQL vs MongoDB: Which Database for Your Startup? (2026)](/notes/postgresql-vs-mongodb-startup-2026).`
+Two posts that pick up where this one ends: [6-Week MVP Tech Stack in 2026](/notes/how-to-build-saas-mvp-2026#saas-mvp-tech-stack) and [PostgreSQL vs MongoDB: Which Database for Your Startup? (2026)](/notes/postgresql-vs-mongodb-startup-2026).`
     },
     {
       heading: 'Frequently Asked Questions',

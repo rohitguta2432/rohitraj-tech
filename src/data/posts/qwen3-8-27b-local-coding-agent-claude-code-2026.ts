@@ -51,7 +51,7 @@ That second question is the one this post answers end to end. The setup guides p
 - **Native vision** with a separate ~0.93GB projector file — optional for a coding agent, useful if you want it reading screenshots of broken UI.
 - **Benchmarks**: 61.7 SWE-bench Pro, 73.0 Terminal-Bench 2.1, 90.3 LiveCodeBench v6, 89.2 GPQA Diamond, 84.3 OSWorld.
 
-Two honest caveats on those numbers. First, they are the Qwen team's own runs at full precision with tuned harnesses — your Q4 quant driving a generic agent will land lower. Second, Terminal-Bench 73.0 is impressive *for the weight class*; frontier cloud models score in the high 80s, as I covered in the [Week 33 roundup](/notes/ai-dev-week-2026-33). The claim worth testing is not "frontier at home." It is "good enough that the marginal token is free."`,
+Two honest caveats on those numbers. First, they are the Qwen team's own runs at full precision with tuned harnesses — your Q4 quant driving a generic agent will land lower. Second, Terminal-Bench 73.0 is impressive *for the weight class*; frontier cloud models score in the high 80s, as I covered in the Week 33 roundup. The claim worth testing is not "frontier at home." It is "good enough that the marginal token is free."`,
     },
     {
       heading: 'Which Qwen3.8-27B GGUF Should You Actually Download?',

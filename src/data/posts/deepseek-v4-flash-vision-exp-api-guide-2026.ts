@@ -2,15 +2,15 @@ import type { BlogPost } from '@/types/blog';
 
 export const deepseekV4FlashVisionExpApiGuide2026: BlogPost = {
   slug: 'deepseek-v4-flash-vision-exp-api-guide-2026',
-  updated: "2026-09-29",
-  seoTitle: "DeepSeek V4 Flash Vision: API Limits and Cost",
-  seoDescription: "Explore DeepSeek V4 Flash Vision API input formats, pricing and image resolution limits, with guidance for routing OCR and screenshot tasks.",
+  updated: "2026-12-13",
+  seoTitle: "DeepSeek V4 Vision API: Cheapest Multimodal API",
+  seoDescription: "DeepSeek V4 Flash Vision API guide: image limits, the 800px trap, and per-image cost vs GPT, Claude and Gemini for the cheapest multimodal API.",
   title:
     'DeepSeek-V4-Flash-Vision-Exp API Guide: Limits, Pricing, and the 800px Trap (2026)',
   date: '2026-08-23',
   excerpt:
-    'DeepSeek put image input on its V4-Flash API on August 21, 2026 as deepseek-v4-flash-vision-exp: 284B/13B-active MoE, 1M context, every image capped at 384 tokens at plain V4-Flash rates. Here is the working-developer read — the three ways to send an image, the limits that return 400, the 800×800 downscale that quietly breaks dense OCR, a cost table against Gemini 3.7 Flash and Qwen3.8-Max, and how I would wire it behind a router so the cheap path never becomes the only path.',
-  readingTime: '13 min read',
+    'DeepSeek V4 vision went from a June chat.deepseek.com switch-on to a named API model on August 21, 2026: deepseek-v4-flash-vision-exp, 284B/13B-active MoE, 1M context, every image capped at 384 tokens at plain V4-Flash rates. This is the working-developer guide and the cost case in one place — why it is the cheapest multimodal API (≈90 KV-cache entries per image vs ~870 for Claude and ~1,100 for Gemini), the three ways to send an image, the limits that return 400, the 800×800 downscale that breaks dense OCR, cost tables against GPT, Claude, Gemini 3.7 Flash and Qwen3.8-Max, and how to wire it behind a validating router so the cheap path never becomes the only path.',
+  readingTime: '15 min read',
   keywords: [
     'deepseek-v4-flash-vision-exp',
     'deepseek v4 flash vision api',
@@ -19,6 +19,10 @@ export const deepseekV4FlashVisionExpApiGuide2026: BlogPost = {
     'deepseek vision api limits',
     'deepseek vision vs gemini 3.7 flash',
     'cheapest vision api for agents 2026',
+    'deepseek v4 vision',
+    'cheapest multimodal api 2026',
+    'deepseek vision vs gpt claude gemini',
+    'how to use deepseek vision api',
   ],
 
   coverImage: {
@@ -28,7 +32,7 @@ export const deepseekV4FlashVisionExpApiGuide2026: BlogPost = {
   sections: [
     {
       heading: 'TL;DR',
-      content: `Every image sent to **\`deepseek-v4-flash-vision-exp\`** costs **at most 384 input tokens** — at the off-peak V4-Flash rate of **$0.22 per 1M**, roughly **$0.000085 per image**, or **11,800 images per dollar**. Live on the API since **August 21, 2026**, it is an experimental vision version of V4-Flash-0731 (**284B / 13B active** MoE, **1M context**) that DeepSeek says matches V4-Flash on text and lands "close to Opus 4.8" on multimodal agent benchmarks. Use it for high-volume screenshot, chart, and document triage inside agents. Skip it — or tile first — for small text, because images are downscaled to about **800×800** before tokenization.`,
+      content: `Every image sent to **\`deepseek-v4-flash-vision-exp\`** costs **at most 384 input tokens** — at the off-peak V4-Flash rate of **$0.22 per 1M**, roughly **$0.000085 per image**, or **11,800 images per dollar**. Live on the API since **August 21, 2026**, it is an experimental vision version of V4-Flash-0731 (**284B / 13B active** MoE, **1M context**) that DeepSeek says matches V4-Flash on text and lands "close to Opus 4.8" on multimodal agent benchmarks. That cap is why DeepSeek V4 vision is the cheapest multimodal API you can ship today: DeepSeek encodes an ~800×800 image into roughly **90 KV-cache entries** versus **~870 for Claude** and **~1,100 for Gemini**. Use it for high-volume screenshot, chart, and document triage inside agents. Skip it — or tile first — for small text, because images are downscaled to about **800×800** before tokenization — and answer the data-residency question first, because the API is operated from China.`,
     },
     {
       heading:
@@ -39,7 +43,9 @@ On **August 21, 2026**, DeepSeek published a short [release note](https://api-do
 
 The reason developers care is the price shape, not the model card. DeepSeek bills an image at **up to 384 tokens**, full stop, at ordinary V4-Flash text rates. There is no separate image price, no per-image fee, no tile multiplier. For anyone running an agent that looks at a lot of screenshots — browser agents, QA bots, document intake, support tools that receive WhatsApp photos — that changes the unit economics enough to redesign the pipeline around it.
 
-I covered the [first V4 vision launch in June](/notes/deepseek-v4-vision-cheapest-multimodal-api-2026), when image understanding appeared in chat.deepseek.com and the API in a looser form. This post is about the August release specifically: the named model, the documented limits, what the HN crowd found when they actually tested it, and the one resolution constraint that decides whether it works for your use case.`,
+**How we got here.** When DeepSeek V4 shipped on April 24, 2026, it was a text and coding model — the [public V4 spec sheets](https://www.morphllm.com/deepseek-v4) listed a 1M-token context window, DeepSeek Sparse Attention, and SWE-bench numbers, with zero vision benchmarks. In June, vision switched on inside [chat.deepseek.com](https://chat.deepseek.com/) and, in a looser form, through the existing \`deepseek-v4-flash\` and \`deepseek-v4-pro\` API ids; that [Hacker News thread](https://news.ycombinator.com/item?id=48581458) pulled 490 points and 200 comments on June 18. The August release turns that into a named, documented model with published limits.
+
+This guide covers both questions people actually search for: **how to use the DeepSeek V4 vision API** (the named model, the transports, the limits, what the HN crowd found when they tested it, and the one resolution constraint that decides whether it works for you) and **whether it really is the cheapest multimodal API** (per-image cost against GPT, Claude, Gemini and Qwen, and where cheap stops being the right optimization).`,
     },
     {
       heading: "What's New in the August 21 Release?",
@@ -54,6 +60,7 @@ I covered the [first V4 vision launch in June](/notes/deepseek-v4-vision-cheapes
 - **Token cost:** images are resized to roughly **800×800** and tokenized at **up to 384 tokens each**; very small images (below about 384×384) are scaled up.
 - **Benchmarks:** DeepSeek's chart shows gains over V4-Flash across MMMU, OCRBench, DocVQA, ChartQA and MathVista, and positions the model "close to Opus 4.8" on multimodal **agent** tasks. The official note does not print the numbers; third-party transcriptions of the launch chart cite **Terminal-Bench 2.1 at 83.9**. Treat those as unofficial until DeepSeek publishes a table.
 - **Harness support:** [DeepSeek Harness](/notes/deepseek-harness-vs-claude-code-codex-cli-2026) **0.1.1** shipped the same day with native support, so \`dsh\` can now look at screenshots mid-task.
+- **Vision is only on this id:** in June, images rode along on \`deepseek-v4-flash\` and \`deepseek-v4-pro\`. As of this release, the docs say **only the \`-vision-exp\` model accepts images** — update any June-era code that sends images to the plain ids.
 - **Pricing:** identical to V4-Flash after the **August 16, 2026** rate update — **$0.007** cache-hit input, **$0.22** cache-miss input, **$0.66** output per 1M tokens off-peak; **double** (**$0.014 / $0.44 / $1.32**) during peak windows **01:00–04:00 and 06:00–10:00 UTC**.
 
 What is **not** in the release: open weights. DeepSeek has released weights for every major V4 model so far and the HN thread assumes this one follows, but as of August 23 nothing has appeared on Hugging Face. If your architecture depends on self-hosting, that is still a bet.`,
@@ -90,6 +97,8 @@ The other two transports swap only the image block:
 
 - **Public URL:** \`{"type": "image_url", "image_url": {"url": "https://example.com/chart.png"}}\`. The URL must be under **8,192 characters**, the file under **32 MiB**, and DeepSeek's fetch must finish inside **60 seconds** — so do not point it at a slow presigned S3 link from a cold region.
 - **Files API:** upload once with the files endpoint, then reference \`{"type": "file", "file_id": "file-api-…"}\`. This lifts the per-image cap to **64 MiB** and the per-request total to **200 MiB**, and it is the right choice when the same image is reused across turns — a multi-step agent re-reading a dashboard screenshot, for example.
+
+Prefer a hosted URL or a \`file_id\` over base64 when you can: base64 inflates the request body by ~33%, counts against the 48 MiB inline cap, and a URL from your own storage tier gives you an audit trail of exactly what the model saw. Whatever transport you use, ask for structured output explicitly — vision models drift into prose, and pinning a JSON shape (or using \`response_format\`) is what turns a demo into a pipeline.
 
 The \`detail\` field matters more here than on other providers. \`low\` downsizes to **512×512**, \`high\` and \`original\` keep the source dimensions through the resize pipeline, \`auto\` lets the server pick. Because the token cap is 384 regardless, \`low\` does not save much money — it mostly saves latency. For anything with text in it, send \`high\`.
 
@@ -134,7 +143,7 @@ The raw bytes do not — the **tokenized** image does, at up to 384 tokens. A re
 
 **2. Chart and dashboard reading inside a text agent.** Grafana panels, Metabase charts, Stripe dashboards, a CFO's Excel chart pasted into Slack — these are low-text, high-shape images where the 800×800 downscale loses nothing. ChartQA is one of the benchmarks DeepSeek highlights, and in practice "what is the trend in this chart and which series crossed in Q2" is a task it handles at a fraction of the frontier-model price.
 
-**3. First-pass triage of inbound photos.** This is the one I care about. At [Vaani](/agents), the WhatsApp agent I build for Indian SMEs, a large share of inbound messages are photos — a product shelf, a handwritten order, a scanned invoice, a screenshot of a competitor's price list. Today those route to a frontier vision model for everything, which is the single biggest line item. With this model, the first pass — **what kind of image is this, is it legible, does it need the expensive model** — costs effectively nothing, and only the subset that needs dense OCR escalates. That routing alone can cut vision spend by an order of magnitude without touching accuracy on the hard cases.
+**3. First-pass triage of inbound photos.** This is the one I care about. At [Vaani](/agents), the WhatsApp agent I build for Indian SMEs, a large share of inbound messages are photos — a product shelf, a handwritten order, a scanned invoice, a screenshot of a competitor's price list. Today those route to a frontier vision model for everything, which is the single biggest line item. With this model, the first pass — **what kind of image is this, is it legible, does it need the expensive model** — costs effectively nothing, and only the subset that needs dense OCR escalates. That routing alone can cut vision spend by an order of magnitude without touching accuracy on the hard cases. The same logic applies to [MyFinancial](/projects), where users upload bank and brokerage statements: at a fraction of the per-image price you can extract eagerly on upload and pass every page instead of caching aggressively and heuristically picking "the important ones" — as long as a totals-reconcile check catches silent errors on low-quality phone photos, because a wrong number in a finance app is worse than a slow one.
 
 The common thread: the model is best where you need **many cheap looks**, not **one perfect look**.`,
     },
@@ -157,7 +166,26 @@ The common thread: the model is best where you need **many cheap looks**, not **
 
 Two things the table hides. First, Gemini's image price is a **separate** meter, and its image tokenization is not capped the way DeepSeek's is, so a high-resolution page costs several times more than 384 tokens. Second, Qwen3.8 is the only one of the four where you can take the weights home, which is the right answer if your constraint is data residency rather than cost — the [Qwen3.8-27B dense release](https://blog.roboflow.com/qwen3-8-max/) runs on a single workstation GPU and is currently the strongest open VLM at object detection.
 
-If you want the full price-per-task rather than price-per-token, the [June post](/notes/deepseek-v4-vision-cheapest-multimodal-api-2026) has the KV-cache comparison (roughly **90 entries per image for DeepSeek vs ~870 for Claude and ~1,100 for Gemini**); the 384-token cap is the August version of the same idea.`,
+The 384-token cap is the August version of the idea that made the June launch interesting in the first place. The next section has the per-image comparison against GPT and Claude.`,
+    },
+    {
+      heading: 'Is DeepSeek V4 Vision Really the Cheapest Multimodal API?',
+      content: `Yes, on per-image cost — by roughly an order of magnitude. Vision cost is dominated by how many tokens an image becomes, and DeepSeek's encoder is unusually frugal. Per [MindStudio's teardown](https://www.mindstudio.ai/blog/deepseek-v4-vision-cheaper-multimodal-ai-workflows), an ~800×800 image becomes about **90 KV-cache entries**, against **~870 for Claude** and **~1,100 for Gemini**. DeepSeek frames the extreme version of this as an OCR-compression result: **100 vision tokens can reconstruct the original text of a page at about 97% accuracy**. That lineage — DeepSeek-VL and DeepSeek-OCR, [documented by Roboflow](https://blog.roboflow.com/deepseek-vision-models/) — is why text-in-image is its home turf.
+
+These are the June-launch figures, using the most commonly cited numbers; image token counts and prices fluctuate by resolution and promo, so treat them as orders of magnitude, not quotes:
+
+| | **DeepSeek V4 Vision** | **GPT-4o / GPT-5.x Vision** | **Claude (Sonnet/Opus) Vision** | **Gemini Flash 3** |
+|---|---|---|---|---|
+| KV-cache per ~800×800 image | **~90 tokens** | ~765 tokens | ~870 tokens | ~1,100 tokens |
+| Relative per-image cost | **~1x (baseline)** | ~14–79x | ~120–170x | ~14x |
+| Context window | 1M tokens | 128K–400K | 200K | 1M |
+| API style | OpenAI- and Anthropic-compatible | native OpenAI | Anthropic SDK | Google SDK |
+| Frontier visual reasoning | good, not best | **best-in-class** | excellent | very good |
+| Data residency outside China | no | yes | yes | yes |
+
+At June's rates (**V4-Flash $0.14 / $0.28**, **V4-Pro $0.435 / $0.87** per 1M input/output, per the [morphllm spec sheet](https://www.morphllm.com/deepseek-v4)), MindStudio pegged V4-Flash at roughly **1/170th the per-image cost of Claude Opus** and V4-Pro at about **14x cheaper than GPT-4o** for the same image-understanding task. Flash rates rose on August 16, but with each image capped at 384 tokens the gap is still an order of magnitude. On capability, DeepSeek's own numbers are selective but real: **67% on a topological maze-navigation benchmark versus 50% for GPT-5.4 and 49% for Gemini Flash 3**, plus strong OCRBench results. It does not claim to beat the frontier across the board.
+
+Read it this way: DeepSeek wins decisively on **cost and image-token efficiency** and ties on context window. GPT and Claude win on **top-end visual reasoning** and ecosystem trust. If your workload is "lots of documents, good-enough accuracy, tight budget," DeepSeek is the obvious pick. If it is "few images, must be exactly right, regulated data," stay on a frontier provider. For the text side of the same buy decision, see my [DeepSeek vs Claude vs GPT cost breakdown for India MVPs](/notes/deepseek-vs-claude-vs-gpt-india-mvp-cost-2026) and [OpenAI vs Claude vs Gemini API cost for an India MVP](/notes/openai-vs-claude-vs-gemini-api-cost-india-mvp-2026).`,
     },
     {
       heading: 'When Should You Skip It? The 800×800 Trap',
@@ -174,8 +202,9 @@ So skip it, or keep a fallback, when:
 1. **You need small text.** Anything under roughly 10 pt on a full-page scan. Either tile the page (see below) or send it to Gemini 3.7 Flash, which is still only $0.375 per 1M image tokens.
 2. **You need stability guarantees.** It is \`-exp\`. DeepSeek has renamed and retired experimental ids before. Pin the id in config, not in code, and monitor for deprecation notices on the [change log](https://api-docs.deepseek.com/updates/).
 3. **You need images in tool results.** Not supported yet. If your agent framework hands screenshots back as tool output, you need a shim that re-emits them as a user turn.
-4. **You need open weights or non-Chinese data residency today.** Neither is available for this model right now. Qwen3.8 covers the first; a hyperscaler-hosted model covers the second.
-5. **You are on peak-hour traffic from Europe.** The 06:00–10:00 UTC doubling hits the European morning. It is still cheap, but your cost model should use $0.44, not $0.22, for that window.`,
+4. **You need open weights or non-Chinese data residency today.** Neither is available for this model right now. DeepSeek's API is operated from China, so for healthcare, finance, or EU-resident data under GDPR or sectoral residency rules it may be a non-starter regardless of price — a legal question to answer before you wire anything. Qwen3.8 covers open weights; a hyperscaler-hosted model covers residency.
+5. **A wrong read has real consequences.** DeepSeek does not claim to beat GPT-5.4 across the board. For medical imaging, safety-critical inspection, or anything where a misread costs more than the inference, the cheapest model is the wrong optimization.
+6. **You are on peak-hour traffic from Europe.** The 06:00–10:00 UTC doubling hits the European morning. It is still cheap, but your cost model should use $0.44, not $0.22, for that window.`,
     },
     {
       heading: 'How I Would Ship This in Production',
@@ -191,7 +220,7 @@ So skip it, or keep a fallback, when:
 
 **5. Handle the 400s explicitly.** Wrap the call with a pre-flight that rejects images in non-user roles, checks byte size against the 32 MiB / 48 MiB caps, counts images (≤ 600) and checks pixel dimensions (≤ 8,192, or ≤ 4,096 when sending 15 or more). A validation error on your side is a log line; a 400 from the API is a retry storm if your queue does not distinguish it from a transient failure.
 
-**6. Pin, meter, and watch.** Put the model id in config with a feature flag to swap to the text model plus a vision fallback if DeepSeek retires \`-exp\`. Meter image tokens separately from text tokens so you can see the cost split. Log the peak/off-peak window on every call — a 2× swing that depends on UTC hour will otherwise look like a bug in your billing dashboard.
+**6. Pin, meter, and watch.** Put the model id in config with a feature flag to swap to the text model plus a vision fallback if DeepSeek retires \`-exp\`. Meter image tokens separately from text tokens so you can see the cost split, and log the model id and token counts per request so an A/B against your incumbent gives you the cost and accuracy delta in your own data, not a vendor's blog. Set per-tenant budgets and rate limits too — cheap-per-call plus a bug still equals a large bill, fast. Log the peak/off-peak window on every call — a 2× swing that depends on UTC hour will otherwise look like a bug in your billing dashboard.
 
 The failure mode I would worry about most is not the model being wrong. It is the model being **confidently** right about a downscaled image — reading a "7" that was an "1" in the footer — and the pipeline having no signal that resolution was lost. That is why the classifier's \`legible\` field is the most important byte in the whole design: it is the one place the system admits it could not see.`,
     },
