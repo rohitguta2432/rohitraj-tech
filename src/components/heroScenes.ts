@@ -14,8 +14,9 @@ import awakeTall from "../../public/images/hero/awake-tall.webp";
  * The hero's backgrounds, one per visit to the home page.
  *
  * Scene 0 is Megacity Awakening, the live WebGL film whose story the rest of the
- * home page tells. A first visit starts at a random scene and every later one
- * moves on to the next, so a visitor sees all five before any comes back. The
+ * home page tells. Every first visit opens on the Rain District video and every
+ * later one moves on to the next, so a visitor sees all five before any comes
+ * back. The
  * others are looping videos rendered from two companion three.js scenes (the
  * Orbit rain district and the Synthetic City), with no text in the picture so the
  * hero copy sits over them, and a second of crossfade at the end so the loop has
@@ -54,20 +55,25 @@ export const TALL_QUERY = "(max-aspect-ratio: 4/5)";
 const KEY = "rr-hero-scene";
 
 /**
+ * Where everyone starts: the Rain District video (Orbit's N-07), the owner's pick
+ * for the first impression (2026-12-13).
+ */
+export const FIRST_SCENE = VIDEO_SCENES.findIndex((v) => v.id === "orbit") + 1;
+
+/**
  * The scene after the one stored last time. With nothing usable stored (a first
  * visit, or a browser that forgets, such as a private window or an app's
- * built-in browser) it picks one at random, so those visitors don't all land on
- * the same scene.
+ * built-in browser) it is the first scene.
  */
-export function sceneAfter(last: string | null, random: () => number = Math.random): number {
+export function sceneAfter(last: string | null): number {
     const n = last === null ? NaN : Number(last);
-    return Number.isInteger(n) && n >= 0 ? (n + 1) % SCENE_COUNT : Math.floor(random() * SCENE_COUNT);
+    return Number.isInteger(n) && n >= 0 ? (n + 1) % SCENE_COUNT : FIRST_SCENE;
 }
 
 /**
  * Pick this visit's scene and remember it, so the next visit (a reload, or coming
  * back through a link) moves on to the next one. Where storage is blocked every
- * visit is a random scene.
+ * visit is the first scene.
  */
 export function pickScene(): number {
     try {
@@ -75,6 +81,6 @@ export function pickScene(): number {
         window.localStorage.setItem(KEY, String(next));
         return next;
     } catch {
-        return sceneAfter(null);
+        return FIRST_SCENE;
     }
 }

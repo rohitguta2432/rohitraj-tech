@@ -73,8 +73,9 @@ function videoPlayer(
 }
 
 /**
- * The hero's moving background: on a first visit Megacity Awakening, drawn live
- * behind the copy, and on each visit after that the next scene in `heroScenes`.
+ * The hero's moving background: on a first visit the Rain District video, and on
+ * each visit after that the next scene in `heroScenes`, Megacity Awakening (drawn
+ * live behind the copy) among them.
  *
  * The hero text stays server-rendered on top, so the headline is still the first
  * thing to paint and the page reads the same with the film off. Underneath sits a

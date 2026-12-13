@@ -1,13 +1,17 @@
-import { pickScene, sceneAfter, SCENE_COUNT, VIDEO_SCENES } from '../heroScenes';
+import { FIRST_SCENE, pickScene, sceneAfter, SCENE_COUNT, VIDEO_SCENES } from '../heroScenes';
 
 describe('hero scene rotation', () => {
   beforeEach(() => window.localStorage.clear());
   afterEach(() => jest.restoreAllMocks());
 
-  it('opens on a random scene, then moves through every other one before coming back', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+  it('opens on Rain District for everyone', () => {
+    expect(VIDEO_SCENES[FIRST_SCENE - 1].id).toBe('orbit');
+    expect(pickScene()).toBe(FIRST_SCENE);
+  });
+
+  it('then moves through every other scene before coming back', () => {
     const visits = Array.from({ length: SCENE_COUNT + 1 }, () => pickScene());
-    expect(visits).toEqual([2, 3, 4, 0, 1, 2]);
+    expect(visits).toEqual([1, 2, 3, 4, 0, 1]);
     expect(SCENE_COUNT).toBe(VIDEO_SCENES.length + 1);
   });
 
@@ -17,26 +21,18 @@ describe('hero scene rotation', () => {
     }
   });
 
-  it('can open on any scene, the film included', () => {
-    const firsts = Array.from({ length: SCENE_COUNT }, (_, i) => sceneAfter(null, () => i / SCENE_COUNT));
-    expect(firsts).toEqual([0, 1, 2, 3, 4]);
-    expect(sceneAfter(null, () => 0.9999)).toBe(SCENE_COUNT - 1);
-  });
-
-  it('picks at random for anything it did not store', () => {
-    const random = () => 0.25;
+  it('starts over at the first scene for anything it did not store', () => {
     for (const junk of [null, 'banana', '-1', '1.5']) {
-      expect(sceneAfter(junk, random)).toBe(1);
+      expect(sceneAfter(junk)).toBe(FIRST_SCENE);
     }
     expect(sceneAfter(String(SCENE_COUNT - 1))).toBe(0);
   });
 
-  it('still varies the scene when storage is blocked', () => {
+  it('shows the first scene when storage is blocked', () => {
     jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('blocked');
     });
-    jest.spyOn(Math, 'random').mockReturnValue(0.7);
-    expect(pickScene()).toBe(3);
+    expect(pickScene()).toBe(FIRST_SCENE);
   });
 
   it('gives every video a wide and a tall cut', () => {
