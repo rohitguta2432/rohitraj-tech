@@ -134,7 +134,7 @@ Three things hold across all three stacks:
 - **Every quote silently assumes a backend exists.** If it does not, agencies add ₹8–12L (RN), ₹9–13L (Flutter) or ₹10–14L (iOS) for "backend integration support." A founding engineer who can ship the [Spring Boot or Node backend](/notes/spring-boot-vs-nodejs-startup-backend-2026) absorbs it, which is why 55–60% of my mobile engagements are quoted as "app + backend + deploy" in one fixed scope.
 - **CVs overstate experience.** Most "5–10 years" mobile CVs belong to someone who maintained one screen of one app for most of that time. Ask how many production apps they took end-to-end.
 
-For the framework decision itself, read [react-native-vs-flutter-2026](/notes/react-native-vs-flutter-2026) before you post a job.`,
+For the framework decision itself, use the iOS vs Flutter vs React Native comparison above before you post a job.`,
     },
     {
       heading: 'Hire a React Native Developer in India',

@@ -166,7 +166,7 @@ When a debt is marked as paid, the app celebrates with a confetti animation and 
 
 For founders reading this and wondering about delivery, the two ways I work are a [mobile app development](/services/mobile-app-development) and a [fintech app build](/services/fintech-app-development).
 
-If this thread is useful, [Building an Android Finance Tracker with SMS Auto-Import](/notes/build-android-finance-tracker-kotlin-jetpack-compose) and [How to Build an App Like Uber or Zomato](/notes/build-app-like-uber-zomato-architecture-cost) are the next two posts to read.`
+If this thread is useful, [Building an Android Finance Tracker with SMS Auto-Import](/notes/build-android-finance-tracker-kotlin-jetpack-compose) and [How to Build an App Like Uber or Zomato](/notes/india-vs-us-mvp-developer-cost-2026) are the next two posts to read.`
     },
     {
       heading: 'Frequently Asked Questions',

@@ -115,13 +115,13 @@ The honest number — the one entelligence.ai measured with prompt caching on �
 | Best at | routine agent work, cost-sensitive fleets | hardest long-horizon tasks | open coding alt |
 | Drops into Claude Code | yes (Anthropic-compat) | native | via router |
 
-The short version: Opus 4.8 is still the most *capable* and the most *token-efficient* — it wins the hardest tasks and gets there with fewer tokens. GLM-5.2 wins on ownership and on cost-per-outcome for the routine majority of work. If you want the broader open-model landscape, I put GLM's nearest open rival head-to-head with Opus in [Kimi K2.7 vs Claude Opus / GPT](/notes/kimi-k2-7-code-vs-claude-opus-gpt-2026) — the open field has gotten genuinely crowded in 2026.`,
+The short version: Opus 4.8 is still the most *capable* and the most *token-efficient* — it wins the hardest tasks and gets there with fewer tokens. GLM-5.2 wins on ownership and on cost-per-outcome for the routine majority of work. If you want the broader open-model landscape, I put GLM's nearest open rival head-to-head with Opus in Kimi K2.7 vs Claude Opus / GPT — the open field has gotten genuinely crowded in 2026.`,
         },
         {
             heading: 'When should you stay on Claude Opus 4.8?',
             content: `An honest comparison has to say when *not* to switch. GLM-5.2 is excellent, but there are real cases where Opus 4.8 is the right call and the "just use the cheap one" advice will cost you more than it saves.
 
-**Stay on Opus for the hardest 20%.** On multi-hour software-engineering tasks and the deepest tool-use chains, Opus's margin is widest and most consistent. When a single agent run is doing a large refactor across dozens of files, the token-efficiency gap compounds — GLM's 3.3× token-work means a long autonomous run can actually erode the price advantage *and* take longer wall-clock. For the 20% of tasks where correctness on the first pass is worth more than the model bill, Opus is still the pick. (I went deep on what changed in [Claude Opus 4.8 vs 4.7 for developers](/notes/claude-opus-4-8-vs-4-7-developers-2026).)
+**Stay on Opus for the hardest 20%.** On multi-hour software-engineering tasks and the deepest tool-use chains, Opus's margin is widest and most consistent. When a single agent run is doing a large refactor across dozens of files, the token-efficiency gap compounds — GLM's 3.3× token-work means a long autonomous run can actually erode the price advantage *and* take longer wall-clock. For the 20% of tasks where correctness on the first pass is worth more than the model bill, Opus is still the pick. (I went deep on what changed in Claude Opus 4.8 vs 4.7 for developers.)
 
 **Stay if latency matters more than cost.** More token-work means more wall-clock time per task. For an interactive coding session where you're waiting on the agent, Opus finishing in fewer tokens often *feels* better even when GLM is cheaper on paper.
 

@@ -140,7 +140,7 @@ The service worker's \`sync\` event fires automatically when connectivity is res
 
 For founders reading this and wondering about delivery, the two ways I work are a [6-week MVP sprint](/services/6-week-mvp) and a [founding engineer in India](/services/hire-founding-engineer-india).
 
-Related reading: [₹805 Crore Lost to UPI Fraud This Year. I Built an Offline Scam Detector…](/notes/upi-fraud-805-crore-why-i-built-offline-scam-detector) and [I Built a 12-Module Multi-Tenant SaaS Platform Alone. Here\](/notes/i-built-multi-tenant-saas-alone-12-module-spring-boot) cover the adjacent tradeoffs in more depth.`
+Related reading: [₹805 Crore Lost to UPI Fraud This Year. I Built an Offline Scam Detector…](/projects/scamrakshak) and [I Built a 12-Module Multi-Tenant SaaS Platform Alone. Here\](/notes/i-built-multi-tenant-saas-alone-12-module-spring-boot) cover the adjacent tradeoffs in more depth.`
     },
     {
       heading: 'Frequently Asked Questions',

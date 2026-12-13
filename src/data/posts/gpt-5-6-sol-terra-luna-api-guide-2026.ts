@@ -37,7 +37,7 @@ export const gpt56SolTerraLunaApiGuide2026: BlogPost = {
 
 The model IDs matter more than they look, because one of them is a trap. \`gpt-5.6\` is an **alias that resolves to Sol** — so if you copy an old snippet and just bump the version string, you have silently pinned yourself to the most expensive tier. The explicit IDs are \`gpt-5.6-sol\`, \`gpt-5.6-terra\`, and \`gpt-5.6-luna\`. My first rule below is simply: never ship the bare alias.
 
-Why did OpenAI split one model into three? The same reason Anthropic ships Opus/Sonnet/Haiku and the reason I keep writing tier-comparison guides like [Claude Opus 4.8 vs 4.7 for developers](/notes/claude-opus-4-8-vs-4-7-developers-2026): a frontier model priced for agentic coding is wildly overpriced for classification, autocomplete, and chat. Naming the tiers just forces the decision you were already supposed to be making. This post is that decision, made explicit.`,
+Why did OpenAI split one model into three? The same reason Anthropic ships Opus/Sonnet/Haiku and the reason I keep writing tier-comparison guides like Claude Opus 4.8 vs 4.7 for developers: a frontier model priced for agentic coding is wildly overpriced for classification, autocomplete, and chat. Naming the tiers just forces the decision you were already supposed to be making. This post is that decision, made explicit.`,
     },
     {
       heading: 'What Do Sol, Terra, and Luna Cost?',
@@ -66,7 +66,7 @@ Two pricing mechanics change the math further. **Prompt caching** got more aggre
 | GDPval-AA v2 (Elo) | 1747.8 | — | Fable 5 ahead at 1759.6 |
 | ExploitBench (cyber) | 73.5% | 47.9% | +25.6 pts |
 
-Read the table honestly and two things fall out. First, **Sol's gains are concentrated in agentic/computer-use/cyber work** (OSWorld +15, ExploitBench +25.6) — the exact workloads where a wrong step is expensive and correctness beats cost. Second, **on raw coding SWE-Bench Pro, Sol (64.6%) still trails Claude Mythos 5 (80.3%)**, and on the GDPval economic-task Elo it trails Fable 5. If your bottleneck is pure code generation, GPT-5.6 is not automatically the answer — I compared the Claude side in the [Claude Fable 5 developer guide](/notes/claude-fable-5-developer-guide-2026), and the broader model-cost trade-off in [DeepSeek vs Claude vs GPT for an India MVP](/notes/deepseek-vs-claude-vs-gpt-india-mvp-cost-2026).
+Read the table honestly and two things fall out. First, **Sol's gains are concentrated in agentic/computer-use/cyber work** (OSWorld +15, ExploitBench +25.6) — the exact workloads where a wrong step is expensive and correctness beats cost. Second, **on raw coding SWE-Bench Pro, Sol (64.6%) still trails Claude Mythos 5 (80.3%)**, and on the GDPval economic-task Elo it trails Fable 5. If your bottleneck is pure code generation, GPT-5.6 is not automatically the answer — I compared the Claude side in the Claude Fable 5 developer guide, and the broader model-cost trade-off in [DeepSeek vs Claude vs GPT for an India MVP](/notes/deepseek-vs-claude-vs-gpt-india-mvp-cost-2026).
 
 The practical takeaway: Sol earns its 5x-over-Luna price **only** on multi-step agentic tasks. For everything else, the benchmark delta between tiers is far smaller than the price delta — which is what makes the tier decision, not the upgrade decision, the one that saves money.`,
     },

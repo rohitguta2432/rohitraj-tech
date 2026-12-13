@@ -105,7 +105,7 @@ That split is the whole point. The agent loop — the prompt scaffolding, tool c
 | Price | Free tool; pay tokens (or $0) | ~$17–20/mo; Max from $100/mo | $20 / $60 / $200 per mo |
 | Standout | Open, swappable, free | Managed: Agent View, /ultrareview, Routines, computer use | GUI-first IDE, deep editor integration |
 
-Sources: [Morph LLM benchmark + pricing](https://www.morphllm.com/ai-coding-agent), [AI Builder Club feature comparison](https://www.aibuilderclub.com/blog/opencode-vs-claude-code-2026), [sst/opencode](https://github.com/sst/opencode). If you are weighing model choice rather than tool choice, I broke down [Claude Fable 5 vs Opus 4.8 for developers](/notes/claude-fable-5-developer-guide-2026) separately — that decision lives one layer below the harness.`,
+Sources: [Morph LLM benchmark + pricing](https://www.morphllm.com/ai-coding-agent), [AI Builder Club feature comparison](https://www.aibuilderclub.com/blog/opencode-vs-claude-code-2026), [sst/opencode](https://github.com/sst/opencode). If you are weighing model choice rather than tool choice, I broke down Claude Fable 5 vs Opus 4.8 for developers separately — that decision lives one layer below the harness.`,
     },
     {
       heading: 'When should you skip OpenCode?',
@@ -125,7 +125,7 @@ Sources: [Morph LLM benchmark + pricing](https://www.morphllm.com/ai-coding-agen
 
 **Sandbox the build agent.** An open agent with shell access and write permissions is a real attack surface, especially once it is pulling context from issues, PRs, or web pages an attacker can influence. I would run the build agent in a container or a disposable worktree, scope its filesystem and network, and never let it touch production credentials. The failure mode the README never warns about is not a bad diff — it is a prompt-injected agent running a command you did not write.
 
-**Cap spend per environment.** BYOK with 75 providers makes it trivially easy to point an overnight agent at a $50/M-output model and wake up to a four-figure bill. Set a hard monthly token ceiling per key and alert on drift, exactly as I argued for routing around the [Claude Fable 5 fallback and retention rules](/notes/claude-fable-5-developer-guide-2026).
+**Cap spend per environment.** BYOK with 75 providers makes it trivially easy to point an overnight agent at a $50/M-output model and wake up to a four-figure bill. Set a hard monthly token ceiling per key and alert on drift, exactly as I argued for routing around the Claude Fable 5 fallback and retention rules.
 
 This is the routing-cost-and-sandbox layer I wire in from commit one when I [build an MVP in 6 weeks](/services/6-week-mvp) — agent choice behind a clean interface, cost caps, and a sandbox, so swapping models or locking the agent down is a config change, not a rewrite.`,
     },

@@ -567,27 +567,6 @@ export const blogSummaries: BlogPostSummary[] = [
     }
   },
   {
-    "slug": "gemini-3-6-flash-vs-3-5-flash-lite-guide-2026",
-    "title": "Gemini 3.6 Flash vs 3.5 Flash-Lite: Which One to Ship — and the Price Hike Nobody Leads With (2026)",
-    "date": "2026-07-23",
-    "updated": "2026-09-29",
-    "excerpt": "Google's July 21 drop is an efficiency release, not an intelligence release: Gemini 3.6 Flash scores the same Intelligence Index as 3.5 Flash but finishes tasks in half the time at a lower per-task cost — while Flash-Lite quietly got a 67% output-price increase. Here's the real per-task math, the migration code, and the tier decision I'd actually ship.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "gemini 3.6 flash vs 3.5 flash-lite",
-      "gemini 3.6 flash",
-      "gemini 3.5 flash-lite pricing",
-      "gemini 3.6 flash api migration",
-      "gemini 3.5 flash cyber",
-      "gemini 3.6 flash benchmarks",
-      "gemini flash-lite price increase"
-    ],
-    "coverImage": {
-      "src": "/images/notes/gemini-3-6-flash-vs-3-5-flash-lite-guide-2026-cover.jpg",
-      "alt": "Particle swarm splitting into two divergent glowing streams illustrating Gemini 3.6 Flash vs 3.5 Flash-Lite tier choice"
-    }
-  },
-  {
     "slug": "omniroute-ai-gateway-review-2026",
     "title": "OmniRoute Review (2026): Is the 20k-Star Free AI Gateway Worth It vs OpenRouter & LiteLLM?",
     "date": "2026-07-20",
@@ -1117,28 +1096,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "vibethinker-3b-tiny-reasoning-model-guide-2026",
-    "title": "VibeThinker-3B: A 3B Reasoning Model That Rivals 671B Giants (2026)",
-    "date": "2026-06-21",
-    "updated": "2026-09-29",
-    "excerpt": "Sina Weibo dropped VibeThinker-3B this week — a 3-billion-parameter, MIT-licensed reasoning model that matches DeepSeek V3.2 (671B) on AIME 2026 (94.3 vs 94.2) and runs from a ~6 GB file on a laptop. The catch the headlines skip: it ties on AIME but trails on harder math (HMMT 89.3 vs 90.2, IMO-AnswerBench 76.4 vs 78.3), which is exactly why the AI world is arguing about benchmarks again. This is the builder read — what actually shipped, the Spectrum-to-Signal training trick behind it, the vLLM and Ollama commands to run it (including the temperature setting that breaks it if you get it wrong), an honest comparison table, where a tiny verifiable-reasoning model is worth wiring into an agent, and where it absolutely is not.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "vibethinker-3b",
-      "vibethinker 3b reasoning model",
-      "run vibethinker 3b locally",
-      "small reasoning model 2026",
-      "3b model beats 671b",
-      "vibethinker vs deepseek",
-      "tiny reasoning model ollama"
-    ],
-    "coverImage": {
-      "src": "/images/notes/vibethinker-3b-tiny-reasoning-model-guide-2026-cover.jpg",
-      "alt": "A tiny radiant crystalline core emitting an enormous particle constellation illustrating VibeThinker-3B small reasoning model"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
     "slug": "mcp-server-authentication-oauth-guide-2026",
     "title": "MCP Server Authentication in 2026: OAuth 2.1, Zero-Touch Enterprise OAuth, and What to Actually Ship",
     "date": "2026-06-19",
@@ -1223,28 +1180,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/ai-agent-memory-vs-context-window-2026-cover.jpg",
       "alt": "A crystalline memory core beside a dissolving particle cloud illustrating AI agent memory vs context window"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "kimi-k2-7-code-vs-claude-opus-gpt-2026",
-    "title": "Kimi K2.7-Code vs Claude Opus 4.8 and GPT-5.5: Is the 1T Open Coding Model Worth It? (2026)",
-    "date": "2026-06-14",
-    "updated": "2026-09-29",
-    "excerpt": "Moonshot AI dropped Kimi K2.7-Code on June 12, 2026 — a 1T-parameter open-weight coding model that costs $0.95/$4.00 per million tokens, roughly 5-7x cheaper than Claude Opus 4.8 and GPT-5.5. Here is the developer read: the real benchmark numbers (and why they are all first-party), a verified cost-per-task comparison the hype guides skip, how to run it via API or locally, and when you should still reach for Claude or GPT.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "kimi k2.7 code",
-      "kimi k2.7 code vs claude opus",
-      "kimi k2.7 code review",
-      "kimi k2.7 code api pricing",
-      "kimi k2.7 code benchmarks",
-      "open source coding model 2026",
-      "kimi k2.7 code vs gpt 5.5"
-    ],
-    "coverImage": {
-      "src": "/images/notes/kimi-k2-7-code-vs-claude-opus-gpt-2026-cover.jpg",
-      "alt": "Glowing faceted core radiating energy filaments illustrating Kimi K2.7-Code vs Claude and GPT coding models"
     },
     "relatedProject": "myfinancial"
   },
@@ -1337,28 +1272,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "rohitraj-site"
   },
   {
-    "slug": "claude-fable-5-developer-guide-2026",
-    "title": "Claude Fable 5: Pricing, the API, and When to Use It vs Opus 4.8 (2026)",
-    "date": "2026-06-10",
-    "updated": "2026-09-29",
-    "excerpt": "Anthropic shipped Claude Fable 5 on June 9, 2026 — a Mythos-class model at $10/$50 per million tokens, double the Opus 4.8 rate. Here is the developer read: the claude-fable-5 API, the Opus-4.8 safeguard fallback you must design around, the new 30-day retention rule, Fable vs Mythos, and when to wait.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "claude fable 5",
-      "claude fable 5 pricing",
-      "claude fable 5 vs opus 4.8",
-      "claude fable 5 api",
-      "anthropic claude fable 5",
-      "claude mythos 5",
-      "how to use claude fable 5"
-    ],
-    "coverImage": {
-      "src": "/images/notes/claude-fable-5-developer-guide-2026-cover.jpg",
-      "alt": "Glowing teal-violet crystalline monolith with a molten core on black illustrating the Claude Fable 5 model release"
-    },
-    "relatedProject": "rohitraj-site"
-  },
-  {
     "slug": "what-is-harness-engineering-codex-2026",
     "title": "What Is Harness Engineering? OpenAI’s Agent-First Codex Playbook (2026)",
     "date": "2026-06-08",
@@ -1380,28 +1293,6 @@ export const blogSummaries: BlogPostSummary[] = [
       "alt": "Dark editorial cover with a glowing geometric scaffold cradling a core orb illustrating harness engineering for AI coding agents"
     },
     "relatedProject": "rohitraj-site"
-  },
-  {
-    "slug": "open-notebook-vs-khoj-vs-surfsense-notebooklm-2026",
-    "title": "Open Notebook vs Khoj vs SurfSense: Best Self-Hosted NotebookLM Alternative (2026)",
-    "date": "2026-06-07",
-    "updated": "2026-09-29",
-    "excerpt": "Open Notebook just hit #1 on GitHub Trending — but is it the best self-hosted NotebookLM alternative? Here's how Open Notebook (MIT), Khoj (AGPL-3.0), and SurfSense (Apache-2.0) actually compare on Docker setup, RAG architecture, integrations, and the open-source license trap that can bite a commercial build.",
-    "readingTime": "12 min read",
-    "keywords": [
-      "open source notebooklm alternative",
-      "self-hosted notebooklm",
-      "open notebook vs khoj",
-      "khoj vs surfsense",
-      "notebooklm alternative 2026",
-      "self-hosted ai document research",
-      "open notebook self-host"
-    ],
-    "coverImage": {
-      "src": "/images/notes/open-notebook-vs-khoj-vs-surfsense-notebooklm-2026-cover.jpg",
-      "alt": "Dark editorial cover illustrating self-hosted open-source NotebookLM alternatives Open Notebook, Khoj and SurfSense in 2026"
-    },
-    "relatedProject": "myfinancial"
   },
   {
     "slug": "nvidia-rtx-spark-windows-ai-agents-2026",
@@ -1557,28 +1448,6 @@ export const blogSummaries: BlogPostSummary[] = [
       "alt": "Cracked circuit board trace with one glowing fault line illustrating AI-generated code anti-patterns"
     },
     "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "claude-opus-4-8-vs-4-7-developers-2026",
-    "title": "Claude Opus 4.8 vs 4.7 for Developers: What Changed and Should You Upgrade (2026)",
-    "date": "2026-05-28",
-    "updated": "2026-09-29",
-    "excerpt": "Anthropic shipped Claude Opus 4.8 on May 28, 2026 — agentic coding jumps 64.3% to 69.2%, it is around 4x less likely to let a code flaw pass unremarked, and pricing is unchanged at $5/$25 per million tokens. Here is the developer-only breakdown: the confirmed benchmark deltas, the code changes to make, where it actually beats 4.7, and the one reason you might wait.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "claude opus 4.8 vs 4.7",
-      "claude opus 4.8 for developers",
-      "should i upgrade to claude opus 4.8",
-      "claude opus 4.8 coding benchmarks",
-      "claude opus 4.8 pricing",
-      "claude opus 4.8 migration",
-      "claude opus 4.8 release"
-    ],
-    "coverImage": {
-      "src": "/images/notes/claude-opus-4-8-vs-4-7-developers-2026-cover.jpg",
-      "alt": "Editorial dark cover with glowing hourglass illustrating Claude Opus 4.8 vs 4.7 upgrade decision for developers"
-    },
-    "relatedProject": "rohitraj-site"
   },
   {
     "slug": "secure-mcp-server-typescript-2026",
@@ -1874,28 +1743,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/supabase-vs-firebase-india-mvp-2026-cover.jpg",
       "alt": "Dark editorial render illustrating Supabase versus Firebase backend cost comparison for Indian MVP 2026"
-    },
-    "relatedProject": "myfinancial"
-  },
-  {
-    "slug": "self-host-n8n-vs-zapier-cost-india-2026",
-    "title": "Self-Host n8n vs Zapier for Indian MVPs in 2026 — Real Cost on 50K Operations/Month",
-    "date": "2026-05-11",
-    "updated": "2026-09-29",
-    "excerpt": "Self-hosted n8n costs ₹600/month on a $7 Hetzner VPS for 50K operations; Zapier Professional charges $73/month (~₹6,100) for the same volume. Here is the real Docker setup, ops cost, and break-even math from my multi-platform social automation rig.",
-    "readingTime": "11 min read",
-    "keywords": [
-      "self host n8n",
-      "n8n vs zapier",
-      "n8n cost india",
-      "automation tool india 2026",
-      "self hosted workflow automation",
-      "zapier alternative india",
-      "n8n docker setup"
-    ],
-    "coverImage": {
-      "src": "/images/notes/self-host-n8n-vs-zapier-cost-india-2026-cover.jpg",
-      "alt": "Dark editorial render illustrating self-hosted n8n versus Zapier cloud automation cost comparison India 2026"
     },
     "relatedProject": "myfinancial"
   },
@@ -2222,26 +2069,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "myfinancial"
   },
   {
-    "slug": "build-enterprise-deal-matching-platform-spring-boot-nextjs",
-    "title": "How I Built an Enterprise Deal Matching Platform with Spring Boot + Next.js + GPT-4o",
-    "date": "2026-04-16",
-    "updated": "2026-09-29",
-    "excerpt": "Architecture deep-dive into SynFlow — a full-stack intelligence platform that matches deals to profiles using rule-based scoring and AI-powered profile extraction from LinkedIn text.",
-    "readingTime": "10 min read",
-    "keywords": [
-      "enterprise deal matching platform",
-      "spring boot nextjs full stack",
-      "gpt-4o profile extraction",
-      "deal intelligence software",
-      "java 21 spring boot 3.4"
-    ],
-    "coverImage": {
-      "src": "/images/notes/build-enterprise-deal-matching-platform-spring-boot-nextjs-cover.jpg",
-      "alt": "Abstract editorial cover illustrating How I Built an Enterprise Deal Matching Platform with Spring Boot + Next.js + GP"
-    },
-    "relatedProject": "synflow"
-  },
-  {
     "slug": "cloud-first-ai-is-dead-on-device-android-2026",
     "title": "Cloud-First AI Is Dead. I Built a Fully Offline AI App to Prove It.",
     "date": "2026-04-16",
@@ -2258,26 +2085,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "coverImage": {
       "src": "/images/notes/cloud-first-ai-is-dead-on-device-android-2026-cover.jpg",
       "alt": "Abstract editorial cover illustrating Cloud-First AI Is Dead. I Built a Fully Offline AI App to Prove It."
-    },
-    "relatedProject": "scamrakshak"
-  },
-  {
-    "slug": "upi-fraud-805-crore-why-i-built-offline-scam-detector",
-    "title": "₹805 Crore Lost to UPI Fraud This Year. I Built an Offline Scam Detector That Needs Zero Internet.",
-    "date": "2026-04-16",
-    "updated": "2026-09-29",
-    "excerpt": "1 in 5 Indian families have been hit by UPI fraud. 51% never report it. Cloud-based scam checkers need internet — exactly what victims in Tier 2/3 India don't have. Here's why I built ScamRakshak with zero network permissions.",
-    "readingTime": "9 min read",
-    "keywords": [
-      "UPI fraud India 2026",
-      "scam detector app India",
-      "digital payment fraud protection",
-      "offline scam checker android",
-      "WhatsApp scam detection app"
-    ],
-    "coverImage": {
-      "src": "/images/notes/upi-fraud-805-crore-why-i-built-offline-scam-detector-cover.jpg",
-      "alt": "Abstract editorial cover illustrating ₹805 Crore Lost to UPI Fraud This Year. I Built an Offline Scam Detector That Ne"
     },
     "relatedProject": "scamrakshak"
   },
@@ -2422,26 +2229,6 @@ export const blogSummaries: BlogPostSummary[] = [
     "relatedProject": "sanatanapp"
   },
   {
-    "slug": "expo-av-audio-streaming-react-native",
-    "title": "Streaming Audio in React Native: expo-av with Public Domain Sources",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "A practical guide to building a streaming audio player in React Native with expo-av — background playback, progress tracking, and global player state with zero backend cost.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "expo-av audio streaming",
-      "react native audio player",
-      "expo audio background playback",
-      "react native music player",
-      "expo-av tutorial"
-    ],
-    "coverImage": {
-      "src": "/images/notes/expo-av-audio-streaming-react-native-cover.jpg",
-      "alt": "Abstract editorial cover illustrating Streaming Audio in React Native: expo-av with Public Domain Sources"
-    },
-    "relatedProject": "sanatanapp"
-  },
-  {
     "slug": "idea-to-play-store-sanatanapp-architecture",
     "title": "From Idea to Play Store: Shipping SanatanApp in 4 Weeks",
     "date": "2026-04-05",
@@ -2543,24 +2330,6 @@ export const blogSummaries: BlogPostSummary[] = [
     }
   },
   {
-    "slug": "react-native-vs-flutter-2026",
-    "title": "React Native vs Flutter in 2026: Which One for Your App?",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "A practical comparison of React Native and Flutter in 2026 — performance, ecosystem, hiring, and which one I recommend based on your specific situation.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "react native vs flutter 2026",
-      "cross platform app framework",
-      "mobile app framework comparison"
-    ],
-    "coverImage": {
-      "src": "/images/notes/react-native-vs-flutter-2026-cover.jpg",
-      "alt": "Abstract editorial cover illustrating React Native vs Flutter in 2026: Which One for Your App?"
-    },
-    "relatedProject": "sanatanapp"
-  },
-  {
     "slug": "whatsapp-business-api-integration-guide-india",
     "title": "WhatsApp Business API Integration Guide for Indian Startups",
     "date": "2026-04-05",
@@ -2634,43 +2403,6 @@ export const blogSummaries: BlogPostSummary[] = [
       "src": "/images/notes/how-to-hire-developer-interview-questions-cover.jpg",
       "alt": "Abstract editorial cover illustrating How to Hire a Software Developer: 10 Questions to Ask Before Signing"
     }
-  },
-  {
-    "slug": "build-app-like-uber-zomato-architecture-cost",
-    "title": "How to Build an App Like Uber or Zomato — Architecture & Real Costs",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "The real architecture and costs behind building an on-demand app like Uber or Zomato — what you actually need for an MVP vs what agencies will try to sell you.",
-    "readingTime": "8 min read",
-    "keywords": [
-      "build app like uber cost",
-      "build app like zomato",
-      "on demand app development",
-      "app architecture uber clone"
-    ],
-    "coverImage": {
-      "src": "/images/notes/build-app-like-uber-zomato-architecture-cost-cover.jpg",
-      "alt": "Abstract editorial cover illustrating How to Build an App Like Uber or Zomato"
-    }
-  },
-  {
-    "slug": "microservices-vs-monolith-startup",
-    "title": "Microservices vs Monolith for Startups: Stop Overengineering",
-    "date": "2026-04-05",
-    "updated": "2026-09-29",
-    "excerpt": "Why your startup should start with a monolith, when microservices actually make sense, and how to avoid the architecture astronaut trap.",
-    "readingTime": "7 min read",
-    "keywords": [
-      "microservices vs monolith startup",
-      "startup architecture",
-      "when to use microservices",
-      "monolith first"
-    ],
-    "coverImage": {
-      "src": "/images/notes/microservices-vs-monolith-startup-cover.jpg",
-      "alt": "Abstract editorial cover illustrating Microservices vs Monolith for Startups: Stop Overengineering"
-    },
-    "relatedProject": "clinicai"
   },
   {
     "slug": "aws-bedrock-vs-openai",

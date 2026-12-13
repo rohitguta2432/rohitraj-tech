@@ -182,7 +182,7 @@ async function routeLLM({ user, task, prompt }) {
 
 **2. Cache-warming on system prompts.** DeepSeek's cache is prefix-based. Stuff your system prompt, RAG retrievals, and few-shot examples in a stable order at the top of every message. The first request is $0.435/M; everything for the next ~1 hour is $0.003625/M. Sloppy prompt construction costs you 100× on input.
 
-**3. Rate-limit budget with circuit breaker.** DeepSeek's published rate limits are tighter than Claude's during peak China hours (8-11pm IST = 11pm-2am China). Set a per-user concurrency cap of 3 and a circuit breaker that auto-routes to Claude after 5 consecutive 429s. We learned this the hard way during a [demo for a UPI fraud detection client](/notes/upi-fraud-805-crore-why-i-built-offline-scam-detector).
+**3. Rate-limit budget with circuit breaker.** DeepSeek's published rate limits are tighter than Claude's during peak China hours (8-11pm IST = 11pm-2am China). Set a per-user concurrency cap of 3 and a circuit breaker that auto-routes to Claude after 5 consecutive 429s. We learned this the hard way during a [demo for a UPI fraud detection client](/projects/scamrakshak).
 
 **4. Observability you actually need.** Track three numbers per request:
 - \`prompt_cache_hit_ratio\` — should trend toward 0.7+ within the first day of production. If it stays at 0.2, your prompt construction is broken.

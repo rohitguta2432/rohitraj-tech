@@ -160,7 +160,7 @@ services:
 
 If you want this shipped end-to-end without the team-of-five overhead, the [fractional CTO engagement](/services/hire-fractional-cto-india) and [founding engineer in India](/services/hire-founding-engineer-india) options are the routes I take on. If you already have a technical lead and need the product built — Spring Boot API, React or Next.js front end, AI features wired in — that is the [full-stack development](/services/full-stack-development) engagement.
 
-Two posts that pick up where this one ends: [How I Built an Enterprise Deal Matching Platform with Spring Boot +…](/notes/build-enterprise-deal-matching-platform-spring-boot-nextjs) and [I Built a 12-Module Multi-Tenant SaaS Platform Alone. Here\](/notes/i-built-multi-tenant-saas-alone-12-module-spring-boot).`
+Two posts that pick up where this one ends: [How I Built an Enterprise Deal Matching Platform with Spring Boot +…](/projects/synflow) and [I Built a 12-Module Multi-Tenant SaaS Platform Alone. Here\](/notes/i-built-multi-tenant-saas-alone-12-module-spring-boot).`
     },
     {
       heading: 'Frequently Asked Questions',

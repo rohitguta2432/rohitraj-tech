@@ -182,7 +182,7 @@ The app is live on [Google Play](https://play.google.com/store/apps/details?id=c
 
 For founders reading this and wondering about delivery, the two ways I work are a [mobile app development](/services/mobile-app-development) and a [6-week MVP sprint](/services/6-week-mvp).
 
-I've written the deeper version of this argument in [Streaming Audio in React Native: expo-av with Public Domain Sources](/notes/expo-av-audio-streaming-react-native) and the contrarian counter-take in [Building an Offline-First Trip Planner with React Native + WatermelonDB +…](/notes/build-offline-first-trip-planner-react-native-watermelondb).`
+I've written the deeper version of this argument in [Streaming Audio in React Native: expo-av with Public Domain Sources](/projects/sanatanapp) and the contrarian counter-take in [Building an Offline-First Trip Planner with React Native + WatermelonDB +…](/notes/build-offline-first-trip-planner-react-native-watermelondb).`
     },
     {
       heading: 'Frequently Asked Questions',
