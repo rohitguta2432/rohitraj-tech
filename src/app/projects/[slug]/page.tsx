@@ -43,8 +43,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     const project = projects.find((p) => p.slug === slug);
     if (!project) notFound();
 
-    const relatedAiServices = services.filter((service) =>
-        ["forward-deployed-engineer", "fractional-ai-engineer"].includes(service.slug)
+    const relatedServices = services.filter((service) =>
+        service.projectPitch
         && service.portfolioSlugs.includes(project.slug)
     );
 
@@ -217,22 +217,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             </ul>
                         </div>
                         {project.slug === "agent-autopsy" && <AgentAutopsyEvidence />}
-                        {relatedAiServices.length > 0 && (
+                        {relatedServices.length > 0 && (
                             <div className="project-detail-section">
-                                <h2>Work with me on an AI system</h2>
-                                <p>
-                                    If you need help building or integrating a system like {project.name},
-                                    choose the scope that fits your team:
-                                </p>
+                                <h2>Related engineering services</h2>
                                 <ul>
-                                    {relatedAiServices.map((service) => (
+                                    {relatedServices.map((service) => (
                                         <li key={service.slug}>
                                             <Link href={`/services/${service.slug}`}>
                                                 {service.title}
-                                            </Link>{" "}
-                                            — {service.slug === "forward-deployed-engineer"
-                                                ? "Work embedded with your users and engineers, from workflow discovery through integration, evaluation and rollout."
-                                                : "Scope an AI feature or reserve ongoing engineering time for architecture, implementation, evaluation and handover."}
+                                            </Link>
+                                            <p>{service.projectPitch}</p>
                                         </li>
                                     ))}
                                 </ul>

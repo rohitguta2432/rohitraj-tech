@@ -2,14 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const tencentdbAgentMemoryTeamHubReview2026: BlogPost = {
   slug: 'tencentdb-agent-memory-team-hub-review-2026',
-  updated: "2026-10-20",
-  seoTitle: "TencentDB Agent Memory: Self-Hosted Hub Review",
-  seoDescription: "Review TencentDB Agent Memory as a self-hosted memory hub for teams. Examine shared context, deployment and tradeoffs for AI agent workflows.",
-  title:
-    'TencentDB Agent Memory v2.0 Review: A Self-Hosted Team Memory Hub for AI Agents (2026)',
+  updated: "2026-12-13",
+  seoTitle: "TencentDB Agent Memory vs Mem0, Zep and Letta",
+  seoDescription: "Compare TencentDB Agent Memory with Mem0, Zep and Letta. Test who can retrieve shared context, update stale answers and revoke access.",
+  title: "TencentDB Agent Memory Review: Shared Context vs Mem0, Zep and Letta",
   date: '2026-08-06',
-  excerpt:
-    "Tencent's Agent Memory hit #1 on GitHub trending this week at 15.3k stars — a self-hosted hub that turns chats, docs, and code into four governed memory assets shared across Claude Code, OpenClaw, and Hermes. I hand-roll this exact stack daily, so here's what the productized version gets right, the vs-Mem0/Zep/Letta comparison nobody else wrote, and the governance wiring you need before your team touches it.",
+  excerpt: "TencentDB Agent Memory gives teams a way to share conversations, skills, documentation and code context across agents. This review looks at the v2.0 team workflow and how to test it before sharing a real repository.",
   readingTime: '13 min read',
   keywords: [
     'tencentdb agent memory',
@@ -27,16 +25,16 @@ export const tencentdbAgentMemoryTeamHubReview2026: BlogPost = {
   },
   sections: [
     {
-      heading: 'TL;DR',
-      content: `**TencentDB Agent Memory v2.0.0** (August 2026, MIT, [15.3k GitHub stars](https://github.com/TencentCloud/TencentDB-Agent-Memory)) is a self-hosted, team-level memory hub that turns conversations, docs, and code into four governed assets — Chat Memory, Skills, Wiki, and CodeGraph — shared across Claude Code, OpenClaw, Hermes, and CodeBuddy via a proxy layer. Tencent reports PersonaMem accuracy jumping **48% → 76%** and token usage dropping **61.38%** on WideSearch. One-command Docker deploy; panel on :8125. Skip it if you're a solo dev (Mem0 or plain memory files are lighter) or if you can't invest in memory-review governance — stale team memory scales mistakes as fast as knowledge.`,
+      heading: "Should you use a shared memory hub?",
+      content: "Use a team hub when several agents need the same maintained knowledge. For one user’s preferences, a smaller per-user store may be enough. The [TencentDB Agent Memory repository](https://github.com/TencentCloud/TencentDB-Agent-Memory) describes how it organises shared assets.\n\n**Run a three-step trial with a fictional project.** Give one team a release note saying deployments happen on Tuesday. Ask an authorised teammate and someone outside the team about the schedule in separate sessions. Only the teammate should see it.\n\nChange Tuesday to Thursday and start a fresh conversation. Check which version the answer cites. Finally revoke the teammate’s access and repeat from a new session. Record any stale results, including cached summaries, before connecting private documents.",
     },
     {
-      heading: 'Tencent Just Productized the Memory Stack I Hand-Roll Every Day',
+      heading: 'Where the team memory layer fits',
       content: `By [Rohit Raj](/about) — AI Consultant · [Forward Deployed Engineer](/notes/what-does-a-forward-deployed-engineer-do-2026) · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
 
 For the past year my daily setup has been a hand-rolled version of exactly this product: a tree-sitter code graph served over MCP for structural code questions, a Karpathy-style LLM wiki for project knowledge, a skills directory for reusable workflows, and per-project memory files for preferences and decisions. It works — and every part of it is duct tape. Nothing syncs across machines, nothing has access control, and when a memory goes stale I find out the hard way, mid-task.
 
-So when **[TencentDB Agent Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory)** hit **#1 on GitHub trending** this week — **15.3k stars, 1.4k forks, MIT license** — with the exact same four-asset decomposition (chat memory, skills, wiki, code graph) packaged as a governed, self-hosted team hub, I paid attention. This is not another vector database with a memory API stapled on. It is an opinionated answer to the question every team running coding agents hits around month three: **why does every developer's agent relearn the same things, and why does nothing one agent learns transfer to the next?**
+The useful part of the team edition is the decision about who can publish a memory and who can reuse it.
 
 The v2.0.0 release (August 2026, the first non-beta packaging) is what pushed it onto the trending page, adding the team layer: a Memory Hub control panel, ACL-scoped sharing, and framework loadouts for **OpenClaw, Hermes, Claude Code, and CodeBuddy**. Third-party coverage landed within days — [explainx.ai's v2 walkthrough](https://www.explainx.ai/blog/tencentdb-agent-memory-v2-team-hub-august-2026) (August 3) and a sharp [dev.to governance critique](https://dev.to/dennis_pilarinos/team-memory-hubs-for-ai-agents-what-tencentdb-agent-memory-solves-and-what-it-misses-16ja) (August 4). What none of that coverage does is compare it against the tools you're probably already evaluating — Mem0, Zep, Letta — or tell you how to wire it up without poisoning your whole team's context. That's this post.`,
     },
@@ -84,7 +82,7 @@ The pattern across all three: the hub wins where memory needs to **outlive one p
     },
     {
       heading: 'How Does It Compare to Mem0, Zep, and Letta?',
-      content: `The comparison none of this week's coverage wrote. These four tools all say "agent memory" and solve four different problems:
+      content: `These four tools solve different memory problems:
 
 | Dimension | TencentDB Agent Memory | Mem0 | Zep | Letta (MemGPT) |
 |---|---|---|---|---|
@@ -96,16 +94,16 @@ The pattern across all three: the hub wins where memory needs to **outlive one p
 | Retrieval | BM25 + vector, RRF, 5-item default | Vector (+ graph) search | Graph traversal w/ time validity | Agent self-pages memory in/out |
 | License | MIT | Apache-2.0 | Apache-2.0 (Graphiti) | Apache-2.0 |
 
-The decision rule I'd give a team evaluating this week: **Mem0** if you're adding "remember this user" to a product you're shipping — it's a library, lowest integration cost. **Zep** if your pain is facts changing over time and you need "what was true in March" — the temporal graph is genuinely differentiated. **Letta** if you want the agent itself to own and edit its memory as a first-class behavior, and you're willing to adopt its framework. **TencentDB Agent Memory** if the pain is *organizational* — multiple developers, multiple agent frameworks, knowledge that should compound instead of evaporating per-session. It's the only one of the four where "who can see this memory" is a designed-in question rather than an afterthought — and the only one that treats your codebase's structure as a memory asset.`,
+The decision rule I'd give a team evaluating these tools: **Mem0** if you're adding "remember this user" to a product you're shipping — it's a library, lowest integration cost. **Zep** if your pain is facts changing over time and you need "what was true in March" — the temporal graph is genuinely differentiated. **Letta** if you want the agent itself to own and edit its memory as a first-class behavior, and you're willing to adopt its framework. **TencentDB Agent Memory** if the pain is *organizational* — multiple developers, multiple agent frameworks, knowledge that should compound instead of evaporating per-session. It's the only one of the four where "who can see this memory" is a designed-in question rather than an afterthought — and the only one that treats your codebase's structure as a memory asset.`,
     },
     {
       heading: 'When Should You Skip It?',
-      content: `Honest counter-position, because a 15.3k-star trending repo generates more FOMO than fit:
+      content: `I would defer a shared deployment in these situations.
 
 - **You're solo.** The hub's entire value is the team layer. Alone, Mem0 or even disciplined markdown memory files give you 80% of the benefit with none of the three-service operational footprint. I say this as the person whose duct-tape stack this product replaces: the duct tape is *fine* at n=1.
 - **You can't staff memory review.** The [dev.to critique](https://dev.to/dennis_pilarinos/team-memory-hubs-for-ai-agents-what-tencentdb-agent-memory-solves-and-what-it-misses-16ja) is right about the trust gap: the system stores and shares; it does not adjudicate whether a memory is *correct*, *current*, or *contradicted* by a newer one. Whatever enters shared memory propagates to every agent with equal authority. A stale "we deploy from the main branch" memory is now a team-wide bug generator. If nobody owns curation, the hub amplifies noise with the same efficiency it amplifies knowledge.
 - **Your stack isn't in the loadout list.** First-class support is OpenClaw, Hermes, Claude Code, CodeBuddy. Anything else means writing proxy glue — doable (it's MIT-licensed Node), but you've left the one-command path and entered maintainer territory.
-- **v2.0.0 is three months from beta.** The core pipeline dates to May 2026; the *team* layer is weeks old. Multi-team ACL edge cases, upgrade paths, and data migration have not been battle-tested. I'd run it for a 2–10 person team today; I would not bet a 200-seat enterprise rollout on it this quarter.
+- **You need a predictable upgrade path.** Test a backup and restore with a sample workspace before migrating several teams. Confirm that permissions survive the move.
 - **Compliance-sensitive shops need a DPA story first.** It's self-hosted (good), but "agent transcripts become searchable team assets" is a sentence your security review needs to sign off on before, not after, adoption.`,
     },
     {
@@ -133,10 +131,6 @@ For help implementing retrieval, memory evaluation and a documented handover, se
 If your agent already exists and the missing piece is access to an approved knowledge source or API, [MCP integration consulting](/services/mcp-integration-consultant) covers that connection and its permission checks. A memory store does not replace those checks: tool authorization still needs to be enforced when the agent reads or acts.
 
 Or start smaller: run \`./start-all.sh\` on a spare box this weekend, import one codebase, and see what your agents stop re-learning. I break down agent memory vs context windows in [this note](/notes/ai-agent-memory-vs-context-window-2026).`,
-    },
-    {
-      heading: 'Connecting team memory to internal tools',
-      content: 'A memory hub becomes useful when agents can retrieve the right context without crossing user or team permissions. For scoped tool access, authentication boundaries and evaluation before rollout, see [MCP integration consulting](/services/mcp-integration-consultant). If you need someone embedded to own the workflow from discovery through deployment, compare the [forward deployed engineer engagement](/services/forward-deployed-engineer).',
     },
   ],
   cta: {

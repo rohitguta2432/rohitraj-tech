@@ -2,14 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const deepseekDsparkSpeculativeDecodingLlamacpp2026: BlogPost = {
   slug: 'deepseek-dspark-speculative-decoding-llamacpp-2026',
-  updated: "2026-09-29",
-  seoTitle: "DeepSeek DSpark: Speculative Decoding Guide",
-  seoDescription: "Learn how DeepSeek DSpark works with llama.cpp. Review speculative decoding, setup requirements and local inference performance tradeoffs.",
-  title:
-    'DeepSeek DSpark in llama.cpp: How to Get 2x Local Inference on V4-Flash-0731 (2026)',
+  updated: "2026-12-13",
+  seoTitle: "DeepSeek DSpark in llama.cpp: Setup and Speed",
+  seoDescription: "Compare DeepSeek DSpark with baseline decoding in llama.cpp. Check memory, draft acceptance and tokens per second before choosing a configuration.",
+  title: "DeepSeek DSpark in llama.cpp: How to Measure a Speedup",
   date: '2026-08-03',
-  excerpt:
-    "llama.cpp merged DeepSeek V4 DSpark support on August 2, 2026 — the docs still say Qwen3-only. Here are the actual flags, the measured 39.95 to 79.93 tokens/sec jump, why the config with the higher acceptance rate is the slower one, and the RAM you need before any of it matters.",
+  excerpt: "DSpark proposes several tokens for the main model to check together. A higher acceptance rate can still mean a slower response if drafting takes too long. Here’s how to compare configurations on your own hardware.",
   readingTime: '12 min read',
   keywords: [
     'deepseek dspark speculative decoding',
@@ -27,11 +25,11 @@ export const deepseekDsparkSpeculativeDecodingLlamacpp2026: BlogPost = {
   },
   sections: [
     {
-      heading: 'TL;DR',
-      content: `**llama.cpp merged DeepSeek V4 DSpark support on August 2, 2026** ([PR #25784](https://github.com/ggml-org/llama.cpp/pull/25784), merge commit \`596a579\`) — three days after DeepSeek shipped [V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) under MIT. On the maintainer's own benchmark, DSpark cut wall time from **102.15s to 55.95s (1.83x)**, and one user measured **39.95 to 79.93 tokens/sec**. The flags are \`--spec-type draft-dspark --spec-draft-n-max 5 --fit off\`. Skip it if you have under ~110 GB of combined RAM plus VRAM — the smallest usable quant is 103 GB before the draft model.`,
+      heading: "How do you compare decoding speeds fairly?",
+      content: "Use the same model file, runtime revision, prompt, context size and output budget. Measure ordinary decoding first. Enable speculative decoding and repeat after a warm-up. Record prompt processing, time to first token, generated tokens per second and peak memory separately.\n\nFor example, generating 400 tokens at 40 tokens per second takes ten seconds. At 80 tokens per second it takes five. With five seconds of prompt processing in both runs, the user waits 15 seconds versus ten. That is a one-third reduction in total time even though decoding doubled.",
     },
     {
-      heading: 'llama.cpp Just Got 2x Faster on DeepSeek V4 — and the Docs Have Not Caught Up',
+      heading: 'What the original DeepSeek V4 benchmark measured',
       content: `By [Rohit Raj](/about) — AI Consultant · [Forward Deployed Engineer](/notes/what-does-a-forward-deployed-engineer-do-2026) · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
 
 On **August 2, 2026**, maintainer \`am17an\` merged [PR #25784, "DeepseekV4 MTP + DSpark"](https://github.com/ggml-org/llama.cpp/pull/25784) into llama.cpp master. It landed exactly two days after DeepSeek released **DeepSeek-V4-Flash-0731** — a 284B-parameter mixture-of-experts model with **13B active parameters per token** and a **1M-token context window**, published under the **MIT license** ([release coverage](https://www.marktechpost.com/2026/07/31/deepseek-upgrades-deepseek-v4-flash-0731-with-major-agentic-and-coding-gains/)).
@@ -219,16 +217,14 @@ Three more things I would wire before calling it production:
 The thing I would genuinely build with this: a **repo-wide refactoring agent** that runs overnight. Terminal Bench 2.1 at 82.7 and DeepSWE at 54.4 mean the model is credible at multi-step tool use, the 1M context means an entire mid-size repo fits in one window, and 384K output tokens at max effort means it can actually write the diffs. At API prices that is a rounding error; the reason to run it locally is that most companies will not send their whole codebase to an inference provider. That is the workload where all three of this model's properties line up at once — and DSpark is what makes an overnight run finish before morning.`,
     },
     {
-      heading: 'Get This Wired Into Your Stack Without the Undocumented Flags',
-      content: `Speculative decoding is a rare free lunch — same weights, same outputs, roughly half the wall time — but the gap between "merged in master" and "running reliably in your stack" is measured in undocumented flags, pinned commits and metrics nobody told you to collect.
+      heading: 'How to decide whether to enable DSpark',
+      content: `Record the model files, runtime revision and launch settings alongside the baseline. Keep the simpler configuration available until the new one completes the same tasks within your memory and latency limits. Repeat the comparison when a model file or runtime changes.
 
-If you are building a product on local or hybrid inference and you would rather not spend two weeks discovering \`--fit off\` yourself, that is the kind of integration work I do. I ship [production MVPs in 6 weeks](/services/6-week-mvp), including the AI-integration layer — routing, fallbacks, cost controls and the observability that tells you when your speculation path quietly turned itself off.
-
-For teams that need that capability in-house rather than as a one-off build, I also work as a [founding engineer](/services/hire-founding-engineer-india) — same work, embedded in your team, with the runbooks left behind. I break down why on-device AI is eating cloud-first inference in [this note](/notes/cloud-first-ai-is-dead-on-device-android-2026).`,
+For a [local inference evaluation](/services/fractional-ai-engineer), share the hardware, expected request volume and a representative task using synthetic inputs. For a mobile deployment, see [on-device inference on Android](/notes/cloud-first-ai-is-dead-on-device-android-2026).`,
     },
   ],
   cta: {
-    text: 'Ship your AI integration in 6 weeks',
-    href: '/services/6-week-mvp',
+    text: 'Scope a local inference evaluation',
+    href: '/services/fractional-ai-engineer',
   },
 };

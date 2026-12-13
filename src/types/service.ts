@@ -12,6 +12,8 @@ export const serviceSchema = z.object({
   techStack: z.array(z.string()),
   timeline: z.string(),
   costRange: z.string(),
+  /** Optional next step on the project pages listed in this portfolio. */
+  projectPitch: z.string().min(1).optional(),
   portfolioSlugs: z.array(z.string()),
   faqs: z.array(z.object({
     question: z.string(),

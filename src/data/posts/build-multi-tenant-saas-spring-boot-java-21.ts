@@ -2,12 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const buildMultiTenantSaasSpringBootJava21: BlogPost = {
   slug: 'build-multi-tenant-saas-spring-boot-java-21',
-  updated: "2026-09-29",
-  seoTitle: "Multi-Tenant SaaS with Spring Boot and Java 21",
-  seoDescription: "Explore a multi-tenant retail SaaS built with Spring Boot and Java 21. Review module boundaries, tenant isolation and backend architecture.",
+  updated: "2026-12-13",
+  seoTitle: "Multi-Tenant SaaS in Spring Boot and Java 21",
+  seoDescription: "See how RetailOS separates tenant data in Spring Boot and Java 21. Trace a sale through billing and inventory and test offline sync for duplicate entries.",
   title: 'Building a Multi-Tenant Retail SaaS with Spring Boot 3.4 + Java 21 — 12-Module Architecture',
   date: '2026-04-14',
-  excerpt: 'How I architected RetailOS — an India-first multi-tenant retail platform with billing, inventory, GST invoicing, khata ledger, and offline sync in a 12-module Maven monorepo.',
+  excerpt: "RetailOS is a retail SaaS built with Spring Boot and Java 21. Its 12 Maven modules share a practical constraint. Each store must see the right stock balance even if a till goes offline and submits a sale twice.",
   readingTime: '11 min read',
   keywords: ['multi-tenant saas spring boot', 'java 21 spring boot 3.4', 'retail saas india', 'maven multi-module architecture', 'gst invoice generation java'],
   coverImage: {
@@ -17,8 +17,8 @@ export const buildMultiTenantSaasSpringBootJava21: BlogPost = {
   relatedProject: 'retailos',
   sections: [
         {
-      heading: 'TL;DR',
-      content: `How I architected RetailOS — an India-first multi-tenant retail platform with billing, inventory, GST invoicing, khata ledger, and offline sync in a 12-module Maven monorepo. I built RetailOS, a multi-tenant retail SaaS platform using Spring Boot 3.4 and Java 21 with 12 Maven modules covering billing, inventory, GST-compliant invoicing, khata credit ledger, and offline sync with conflict resolution — designed specifically for India's unorganized retail sector where 90% of shops still run on paper registers and enterprise POS systems cost more than small shop owners can afford.`,
+      heading: "How would you test a sale across modules?",
+      content: "Create two sample stores that sell the same item. Put five units in each store. Record one sale at the first store while the till is offline, then sync the same event twice. The first store should show four units and one invoice. The second should still show five.\n\nCheck the invoice, stock movements and customer ledger together. A correct screen total can hide duplicate entries in the database. The [RetailOS project](/projects/retailos) shows how the modules fit together.",
     },
 {
       heading: 'India\'s Retail Problem: 90% Unorganized',

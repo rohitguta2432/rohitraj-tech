@@ -2,9 +2,9 @@ import type { BlogPost } from '@/types/blog';
 
 export const freelanceFdeVsFractionalEngineer2026: BlogPost = {
   slug: "freelance-fde-vs-fractional-engineer-2026",
-  updated: "2026-09-29",
-  seoTitle: "Freelance FDE vs Fractional Engineer (2026)",
-  seoDescription: "Compare project-based freelance FDE work with a fractional engineer retainer. Choose an engagement by scope, ownership, budget and delivery needs.",
+  updated: "2026-12-13",
+  seoTitle: "Freelance FDE vs Fractional Engineer: How to Hire",
+  seoDescription: "Choose a project, a fractional forward deployed engineer or a full-time hire. Compare weekly availability, acceptance tests and who handles incidents.",
   title: "Freelance FDE vs Fractional Engineer: A Buyer Decision Guide (2026)",
   date: "2026-09-29",
   excerpt: "Choose between a bounded FDE project, ongoing fractional ownership and an internal hire using acceptance evidence, availability needs and a one-page decision brief.",
@@ -23,8 +23,8 @@ export const freelanceFdeVsFractionalEngineer2026: BlogPost = {
   },
   sections: [
     {
-      heading: "TL;DR",
-      content: "Choose a project-based freelance FDE when you can define an accepted result and name the person who will run it afterwards. Choose a fractional forward deployed engineer when the same workflow needs repeated decisions, integration work and feedback from users. Hire internally when that ownership fills a permanent role. These are engagement choices, not different levels of engineering skill. Before selecting one, write down the deliverable, the decisions still open, the required response time and the receiving owner. If nobody can receive the work, fix that gap first."
+      heading: "How much ongoing coverage do you need?",
+      content: "A [freelance FDE pilot](/services/forward-deployed-engineer) fits a deliverable with a finish line. For example, connect the order feed, review mismatches with a buyer and hand the integration to a named engineer.\n\nA [fractional forward deployed engineer](/services/fractional-forward-deployed-engineer) fits an ongoing queue of supplier changes and operator feedback. Agree on the days, who handles urgent issues between them and what gets reviewed each week. If work needs immediate decisions every day, compare a permanent hire.",
     },
     {
       heading: "What are you actually buying?",

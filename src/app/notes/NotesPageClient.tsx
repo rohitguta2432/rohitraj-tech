@@ -40,7 +40,7 @@ export default function NotesPageClient({ commonDict }: NotesPageClientProps) {
                         AI engineering notes & guides
                     </h1>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.6 }}>
-                        Forward deployed engineering, AI consulting and RAG — with practical examples, project decisions and implementation notes.
+                        Learn how to evaluate a RAG system, estimate model costs and deploy an AI agent. Compare the work of a forward deployed engineer with a freelance AI engineer.
                     </p>
                 </header>
 

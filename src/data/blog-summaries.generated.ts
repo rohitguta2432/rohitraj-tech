@@ -81,7 +81,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "freelance-fde-vs-fractional-engineer-2026",
     "title": "Freelance FDE vs Fractional Engineer: A Buyer Decision Guide (2026)",
     "date": "2026-09-29",
-    "updated": "2026-09-29",
+    "updated": "2026-12-13",
     "excerpt": "Choose between a bounded FDE project, ongoing fractional ownership and an internal hire using acceptance evidence, availability needs and a one-page decision brief.",
     "readingTime": "12 min read",
     "keywords": [
@@ -186,10 +186,10 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "qwen-image-2-1-commercial-license-alternatives-2026",
-    "title": "Qwen-Image-2.1 Commercial Use: The License Problem and What to Ship Instead (2026)",
+    "title": "Qwen-Image-2.1 Commercial Use: License Terms and Alternatives",
     "date": "2026-09-21",
-    "updated": "2026-10-24",
-    "excerpt": "Qwen-Image-2.1 shipped on 20 September 2026 with 7B parameters, native 2K output and a real alpha channel — under a research-only license that forbids commercial use. Here is exactly what the license prohibits, which open image models you can actually ship, and how to catch a license downgrade in CI before it reaches production.",
+    "updated": "2026-12-13",
+    "excerpt": "The published Qwen Research License requires a separate agreement for commercial use of Qwen-Image-2.1. Check the exact weights your application loads, including any fallback model.",
     "readingTime": "13 min read",
     "keywords": [
       "qwen image 2.1 commercial use",
@@ -209,8 +209,8 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "fractional-ai-engineer-vs-hiring-2026",
     "title": "Fractional AI Engineer vs Full-Time Hire: How to Decide (2026)",
     "date": "2026-09-20",
-    "updated": "2026-10-17",
-    "excerpt": "Every comparison of a fractional AI engineer against a full-time hire is published by someone selling one side of it. This one is written from the delivery side — the five conditions that make fractional the right call, the four where it is the wrong one, the week-to-week cadence that actually works, and what has to be true on your side before any of it does.",
+    "updated": "2026-12-13",
+    "excerpt": "A fractional AI engineer can build and improve features on reserved days. A full-time hire makes sense when the team needs daily decisions, ongoing support and long-term ownership. Start with the work you expect next month.",
     "readingTime": "15 min read",
     "keywords": [
       "fractional ai engineer vs full-time hire",
@@ -295,7 +295,7 @@ export const blogSummaries: BlogPostSummary[] = [
     "title": "What Is a Forward Deployed Engineer? Role, Skills and When to Hire One",
     "date": "2026-09-05",
     "updated": "2026-12-13",
-    "excerpt": "A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs from software and solutions engineers, how companies interview and hire FDEs, and when an embedded FDE or freelance AI engineer fits the work.",
+    "excerpt": "A forward deployed engineer (FDE) works directly with a customer to build, deploy and support software in their environment. The job combines observing how people work, writing integrations and checking that the result works under real operating conditions.",
     "readingTime": "14 min read",
     "keywords": [
       "forward deployed engineer",
@@ -325,10 +325,10 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "qwen3-8-flash-next-vs-27b-local-memory-2026",
-    "title": "Qwen3.8-Flash-Next vs Qwen3.8-27B: The Local Memory Math Behind the \"12GB VRAM\" Headline (2026)",
+    "title": "Qwen3.8-Flash-Next vs 27B: RAM, VRAM and SSD Requirements",
     "date": "2026-08-29",
-    "updated": "2026-11-07",
-    "excerpt": "Qwen3.8-Flash-Next needs only 6B active parameters per token, so the internet decided it runs on 12GB of VRAM. It does — but only if you also have 75GB of total memory and an SSD willing to stream a 51B n-gram table. Here is the real memory table, the benchmark delta against the 27B you can already run on one 24GB card, and the two conflicting offload recipes reconciled.",
+    "updated": "2026-12-13",
+    "excerpt": "A 12 GB GPU tells you only part of the story. The exact GGUF build determines which weights stay in memory, which can sit on an SSD and how much room remains for context. Here’s how to compare Flash-Next with the smaller 27B.",
     "readingTime": "13 min read",
     "keywords": [
       "qwen3.8 flash next memory requirements",
@@ -458,10 +458,10 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "tencentdb-agent-memory-team-hub-review-2026",
-    "title": "TencentDB Agent Memory v2.0 Review: A Self-Hosted Team Memory Hub for AI Agents (2026)",
+    "title": "TencentDB Agent Memory Review: Shared Context vs Mem0, Zep and Letta",
     "date": "2026-08-06",
-    "updated": "2026-10-20",
-    "excerpt": "Tencent's Agent Memory hit #1 on GitHub trending this week at 15.3k stars — a self-hosted hub that turns chats, docs, and code into four governed memory assets shared across Claude Code, OpenClaw, and Hermes. I hand-roll this exact stack daily, so here's what the productized version gets right, the vs-Mem0/Zep/Letta comparison nobody else wrote, and the governance wiring you need before your team touches it.",
+    "updated": "2026-12-13",
+    "excerpt": "TencentDB Agent Memory gives teams a way to share conversations, skills, documentation and code context across agents. This review looks at the v2.0 team workflow and how to test it before sharing a real repository.",
     "readingTime": "13 min read",
     "keywords": [
       "tencentdb agent memory",
@@ -502,10 +502,10 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "deepseek-dspark-speculative-decoding-llamacpp-2026",
-    "title": "DeepSeek DSpark in llama.cpp: How to Get 2x Local Inference on V4-Flash-0731 (2026)",
+    "title": "DeepSeek DSpark in llama.cpp: How to Measure a Speedup",
     "date": "2026-08-03",
-    "updated": "2026-09-29",
-    "excerpt": "llama.cpp merged DeepSeek V4 DSpark support on August 2, 2026 — the docs still say Qwen3-only. Here are the actual flags, the measured 39.95 to 79.93 tokens/sec jump, why the config with the higher acceptance rate is the slower one, and the RAM you need before any of it matters.",
+    "updated": "2026-12-13",
+    "excerpt": "DSpark proposes several tokens for the main model to check together. A higher acceptance rate can still mean a slower response if drafting takes too long. Here’s how to compare configurations on your own hardware.",
     "readingTime": "12 min read",
     "keywords": [
       "deepseek dspark speculative decoding",
@@ -568,11 +568,11 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "omniroute-ai-gateway-review-2026",
-    "title": "OmniRoute Review (2026): Is the 20k-Star Free AI Gateway Worth It vs OpenRouter & LiteLLM?",
+    "title": "OmniRoute vs OpenRouter vs LiteLLM: Which AI Gateway Fits Your Stack?",
     "date": "2026-07-20",
-    "updated": "2026-11-07",
-    "excerpt": "OmniRoute is the AI gateway that shot past 20,000 GitHub stars in days: one local, MIT-licensed, OpenAI-compatible endpoint that fans out to 268 providers and 500+ models, with an 18-strategy fallback engine and 15-95% token compression. The best part is real — it runs 100% on your machine with your own keys and never phones home. But the \"1.4 billion free tokens\" headline, the TLS-fingerprint stealth, and the Cursor-intercepting MITM proxy are exactly the features a careful engineer should treat with suspicion. This is the honest review: what OmniRoute genuinely does well, where it beats OpenRouter, LiteLLM, and Portkey, the failure modes the promo posts skip, and precisely when I would — and would not — put it in a workflow.",
-    "readingTime": "11 min read",
+    "updated": "2026-12-13",
+    "excerpt": "OmniRoute lets you run a router on your machine. OpenRouter runs the gateway for you. LiteLLM Proxy lets your team manage virtual keys and budgets on its own infrastructure. The choice comes down to who runs the gateway and where requests can go.",
+    "readingTime": "6 min read",
     "keywords": [
       "omniroute review",
       "omniroute ai gateway",
@@ -988,8 +988,8 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "gemini-computer-use-vs-claude-openai-2026",
     "title": "Gemini Computer Use vs Claude vs OpenAI: Best Browser Agent 2026",
     "date": "2026-06-27",
-    "updated": "2026-09-29",
-    "excerpt": "Google baked computer use into Gemini 3.5 Flash on June 24, 2026 — a vision-based agent that clicks, types, and scrolls across browser, mobile, and desktop. This is the builder's read: what actually shipped, the real interactions.create agent-loop code, honest OSWorld numbers (Gemini 78.4 vs GPT-5.5 78.7 vs Claude Opus 4.8 83.4), a side-by-side against Claude computer use and OpenAI, when to skip it, and exactly how I'd wire one into production without it draining a credit card or running a prompt injection.",
+    "updated": "2026-12-13",
+    "excerpt": "A browser agent can finish a task quickly and still choose the wrong record. Compare Gemini, Claude and OpenAI on the same workflow, then check the resulting application state and the number of human corrections.",
     "readingTime": "12 min read",
     "keywords": [
       "gemini computer use",
@@ -1121,8 +1121,8 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "webmcp-guide-browser-agent-tools-2026",
     "title": "WebMCP Guide 2026: Turn Your Website Into Tools for Browser AI Agents",
     "date": "2026-06-18",
-    "updated": "2026-09-29",
-    "excerpt": "Google's WebMCP hit a public Chrome 149 origin trial this month, and it quietly changes how AI agents use your site: instead of scraping the DOM, your page hands the agent a typed list of things it can do. Here is the builder read — what WebMCP actually is, the exact document.modelContext API with copy-paste code, how it differs from MCP, the prompt-injection failure mode the tutorials skip, and whether you should ship it today (honest answer: register the API, gate the writes, wait on the trial).",
+    "updated": "2026-12-13",
+    "excerpt": "WebMCP lets a web page describe actions a browser agent can use. A Model Context Protocol server makes tools available to compatible clients beyond that page. A booking flow illustrates where each belongs.",
     "readingTime": "11 min read",
     "keywords": [
       "what is webmcp",
@@ -2049,10 +2049,10 @@ export const blogSummaries: BlogPostSummary[] = [
   },
   {
     "slug": "vibe-coding-vs-hiring-developer-when-lovable-breaks",
-    "title": "Vibe Coding vs Hiring a Developer — When Lovable, Bolt, and Cursor Stop Being Enough",
+    "title": "When to Hire a Developer to Fix a Vibe-Coded App",
     "date": "2026-04-22",
-    "updated": "2026-09-29",
-    "excerpt": "Vibe coding ships prototypes in 2.4 days. Then the 500-user wall hits — auth bugs, payment edges, DB drift. The honest handoff playbook from AI tool to human engineer.",
+    "updated": "2026-12-13",
+    "excerpt": "Keep iterating in Lovable or Bolt while you can test each change and undo it safely. Bring in an engineer when a bug keeps returning, a payment goes missing or you can no longer explain how a release affects existing users.",
     "readingTime": "11 min read",
     "keywords": [
       "vibe coding vs traditional development",
@@ -2112,8 +2112,8 @@ export const blogSummaries: BlogPostSummary[] = [
     "slug": "build-multi-tenant-saas-spring-boot-java-21",
     "title": "Building a Multi-Tenant Retail SaaS with Spring Boot 3.4 + Java 21 — 12-Module Architecture",
     "date": "2026-04-14",
-    "updated": "2026-09-29",
-    "excerpt": "How I architected RetailOS — an India-first multi-tenant retail platform with billing, inventory, GST invoicing, khata ledger, and offline sync in a 12-module Maven monorepo.",
+    "updated": "2026-12-13",
+    "excerpt": "RetailOS is a retail SaaS built with Spring Boot and Java 21. Its 12 Maven modules share a practical constraint. Each store must see the right stock balance even if a till goes offline and submits a sale twice.",
     "readingTime": "11 min read",
     "keywords": [
       "multi-tenant saas spring boot",

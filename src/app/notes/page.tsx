@@ -7,8 +7,8 @@ import NotesPageClient from "./NotesPageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
     return createPageMetadata(
-        'FDE, AI Engineering, AI Consulting & RAG Guides',
-        'Practical guides to forward deployed engineering, AI consulting and RAG: implementation, evaluation, project scope and operating costs.',
+        'AI Engineering Guides: FDE, RAG and AI Agents',
+        'Explore worked examples of AI agent deployment, RAG evaluation and model costs. Compare hiring a forward deployed engineer with a freelance AI engineer.',
         '/notes'
             );
 }

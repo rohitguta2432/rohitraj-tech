@@ -4,20 +4,20 @@ export type { Service } from '@/types/service';
 export const services: Service[] = [
  {
  slug: "mobile-app-development",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  title: "Mobile App Development",
  metaTitle: "React Native Mobile App Developer in India",
  metaDescription:
  "Hire a React Native and Expo developer in India. Build mobile apps with offline support, production architecture and Play Store deployment.",
- headline: "Ship Your Mobile App to the Play Store — Fast",
+ headline: "React Native app development for Android and iOS",
  subheadline:
- "React Native + Expo apps that run on Android and iOS from a single codebase. Offline-first, lightweight (~15MB), and production-ready.",
+ "I build Expo apps with local storage, background sync and release builds for both app stores. We start with the task your users need to finish offline.",
  problem:
- "You have a mobile app idea but building native apps for both platforms doubles your cost and timeline. You need a developer who can ship a real, production-quality app — not a prototype that breaks on real devices. Most freelancers deliver bloated 80MB+ apps that users uninstall within a day.",
+ "A traveller edits an itinerary on a train while a friend changes the same stop at home. When the phone reconnects, which edit wins? I map those choices with you before we build the sync rules.",
  whatYouGet: [
  "Cross-platform app (Android + iOS) from a single React Native codebase",
  "Offline-first architecture — works without internet, syncs when back online",
- "Lightweight builds (~15MB) optimized for Indian network conditions",
+ "Tested release builds with an agreed download size and offline behaviour",
  "Play Store and App Store submission with listing optimization",
  "Push notifications, deep linking, and analytics integration",
  "CI/CD pipeline for automated builds and OTA updates via Expo",
@@ -34,7 +34,16 @@ export const services: Service[] = [
  ],
  timeline: "3-16 weeks",
  costRange: "Custom scope",
- portfolioSlugs: ["sanatanapp", "myfinancial"],
+ projectPitch: "Build a React Native app that keeps edits offline and syncs them when the connection returns.",
+ portfolioSlugs: ["triphive", "sanatanapp", "myfinancial"],
+ sections: [
+ {
+ heading: "How to test an offline workflow",
+ paragraphs: [
+ "In a trip planner, save a stop in airplane mode, close the app and reopen it. Edit the same trip on another phone, then reconnect both devices. Check that the saved stop survives, retries create no duplicates and the user can resolve conflicting changes. TripHive in the portfolio shows the kind of app this test is for.",
+ ],
+ },
+ ],
  faqs: [
  {
  question: "Why React Native instead of Flutter?",
@@ -94,16 +103,16 @@ export const services: Service[] = [
  },
  {
  slug: "full-stack-development",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  title: "Full-Stack Development & AI Integration",
  metaTitle: "Full Stack Developer: Spring Boot and React",
  metaDescription:
  "Hire a full-stack developer for Spring Boot, React and Next.js. Build an MVP, integrate AI and take your startup's application to production.",
- headline: "From MVP to Production — Full-Stack Engineering for Startups",
+ headline: "Hire a full-stack developer for Spring Boot and React",
  subheadline:
- "Spring Boot + React/Next.js applications with AI integration baked in. Think of it as hiring a CTO who also writes the code.",
+ "I build web applications across the React interface, Spring Boot API and PostgreSQL database. We agree on one user journey and ship it through all three layers first.",
  problem:
- "You're a startup founder who needs a technical co-founder but can't afford one. Agencies deliver cookie-cutter solutions and lock you into long timelines. Junior freelancers build things that break at 100 users. You need someone who can make architecture decisions, write production code, and ship — all without a 6-month timeline.",
+ "An order can look complete in the browser while the warehouse still sees stale stock. I trace the request through the API and database, agree which system owns each record and design the recovery path for interrupted updates.",
  whatYouGet: [
  "Full-stack web application with Spring Boot backend and React/Next.js frontend",
  "AI feature integration: chatbots, content generation, search, recommendations",
@@ -126,13 +135,23 @@ export const services: Service[] = [
  ],
  timeline: "4-16 weeks",
  costRange: "Custom scope",
+ projectPitch: "Connect a React interface to a Spring Boot API, with database migrations and release checks.",
  portfolioSlugs: [
+ "retailos",
  "clinicai",
  "microitinerary",
  "stellarmind",
  "myfinancial",
  "sanatanapp",
  "rohitraj-site",
+ ],
+ sections: [
+ {
+ heading: "A first release for a multi-tenant app",
+ paragraphs: [
+ "For a retail product, start with a single stock adjustment. A store manager records a correction, sees the new balance and can trace who changed it. A second store must see only its own records. The review includes a repeated submission, a failed save and a fresh deployment against sample data. See RetailOS below for the wider architecture.",
+ ],
+ },
  ],
  faqs: [
  {
@@ -152,22 +171,22 @@ export const services: Service[] = [
  },
  {
  slug: "fintech-app-development",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  title: "Fintech & Financial App Development",
  metaTitle: "Fintech App Developer in India",
  metaDescription:
- "Build fintech apps with payment integrations, tax calculators and investment dashboards. Work directly with an engineer with live fintech projects.",
- headline: "Fintech Apps That Handle Real Money",
+ "Hire a fintech app developer in India for payment integration, settlement matching and exception review. See a worked payout example and LedgerMatch.",
+ headline: "Fintech app development for payments and reconciliation",
  subheadline:
- "Secure, accurate, and compliant financial software — from tax calculators to investment dashboards. Built by a developer with live fintech projects in production.",
+ "I build payment integrations, reconciliation tools and financial dashboards. Start with one transaction path and a sample of the exceptions your team resolves manually.",
  problem:
- "Financial apps need bulletproof security, accurate calculations, and regulatory compliance. Most agencies treat fintech like any other CRUD app — and that's how bugs that lose money happen.",
+ "A payout can cover several orders, fees and partial refunds. The useful question for the person closing the books is which records explain the difference and which transactions still need review.",
  whatYouGet: [
  "Tax regime comparison calculators with real-time rule updates",
  "Payment gateway integration (Razorpay, Stripe, UPI)",
  "Investment portfolio dashboards with live market data",
  "Offline-first architecture for financial data access anywhere",
- "Bank-grade security: encryption at rest, secure API design, audit logs",
+ "Encryption at rest, access controls and transaction audit logs",
  "Automated financial report generation (PDF/Excel)",
  "Multi-currency support and GST-compliant invoicing",
  ],
@@ -182,7 +201,16 @@ export const services: Service[] = [
  ],
  timeline: "6-16 weeks",
  costRange: "Custom scope",
- portfolioSlugs: ["myfinancial"],
+ projectPitch: "Reconcile payment exports with orders and surface exceptions for a finance reviewer.",
+ portfolioSlugs: ["ledgermatch", "myfinancial"],
+ sections: [
+ {
+ heading: "What a reconciliation review looks like",
+ paragraphs: [
+ "Take a fictional pair of payments for ₹600 and ₹400, a ₹100 refund and a ₹20 fee. The expected payout is ₹880. If the bank export shows ₹870, the screen should flag the ₹10 gap, preserve the source rows and let a reviewer investigate. Reimporting the same file should leave the balance unchanged. LedgerMatch is a public example to inspect.",
+ ],
+ },
+ ],
  faqs: [
  {
  question: "Do you handle RBI compliance and payment regulations?",
@@ -548,10 +576,10 @@ export const services: Service[] = [
  title: "Hire a Forward Deployed Engineer (AI)",
  metaTitle: "Hire a Forward Deployed Engineer (AI FDE)",
  metaDescription:
- "Hire Rohit Raj as a forward deployed AI engineer to build a pilot with your operators, test it in your systems and hand over the code and runbook.",
- headline: "Hire a Forward Deployed Engineer Who Gets AI to Production — Not Another Stalled Pilot",
+ "Hire a forward deployed engineer for an AI pilot in your systems. Review sample scopes, acceptance tests, rollout decisions and handover with Rohit Raj.",
+ headline: "Hire a forward deployed engineer for an AI pilot",
  subheadline:
- "A forward deployed engineer embeds inside your company, learns your workflows, and builds AI systems through to production. Not advice from the sidelines — working software in your repo.",
+ "I work alongside your operators and engineers to deploy one workflow in your systems. We agree on a rollout test, review failures together and leave your team with the code and a runbook.",
  problem:
  "An AI pilot can work in a demo while the route to production is still unclear: who grants data access, how permissions are enforced, what happens when the model fails, and who supports the feature after launch. I work with your operators and engineers to turn those questions into a scoped build in your environment. The engagement covers workflow discovery, implementation, evaluation, and an agreed rollout and handover.",
  whatYouGet: [
@@ -575,6 +603,7 @@ export const services: Service[] = [
  ],
  timeline: "Fractional: ongoing, 2 days/week. Pilot: fixed scope.",
  costRange: "Scoped per engagement",
+ projectPitch: "Work with operators to pilot one workflow in your systems and hand it over to your team.",
  portfolioSlugs: ["stellarmind", "agent-autopsy", "claude-autodev", "orderpilot", "agentgrade"],
  faqs: [
  {
@@ -902,12 +931,12 @@ export const services: Service[] = [
  title: "MCP Integration Consultant",
  metaTitle: "MCP Integration Consultant: Custom Servers",
  metaDescription:
- "Connect AI agents to your APIs, data and internal tools. Hire an MCP consultant for production servers with security boundaries and evals.",
- headline: "MCP Integration Consultant — Connect Your AI Agents to the Systems That Run Your Business",
+ "Hire an MCP integration consultant to build a custom server for your APIs or database. See a Spring Boot example and tests for permissions and failures.",
+ headline: "MCP integration consulting for internal tools and APIs",
  subheadline:
- "Model Context Protocol (MCP) is how AI agents reach your APIs, databases, and internal tools. I design, build, and deploy production MCP servers — securely, with evals, inside your stack.",
+ "I build Model Context Protocol servers that connect an existing agent to your systems. Start with one tool, a named user role and a clear list of fields the agent may return.",
  problem:
- "Your team wants Claude, ChatGPT, or internal agents to actually use your systems — read the CRM, file the ticket, query the warehouse. MCP is the open standard that makes this possible, but most MCP servers stop at 'works on my machine': no auth model, no permission boundaries, no tests, no observability. Wiring an LLM to production systems without those is how companies end up in incident reviews. You need someone who has shipped MCP servers with real guardrails, not a first-timer learning on your infrastructure.",
+ "A support agent needs order status but has no reason to read billing details. We define what a support rep can see, which system enforces that decision and what the agent should say if the order cannot be found.",
  whatYouGet: [
  "Custom MCP servers connecting your agents to internal APIs, databases, and third-party tools",
  "Security design first: authentication, scoped permissions, input validation, audit logging",
@@ -928,6 +957,7 @@ export const services: Service[] = [
  ],
  timeline: "First production MCP server: 1-4 weeks",
  costRange: "Scoped per engagement",
+ projectPitch: "Give an agent scoped access to an approved API or database through an MCP server.",
  portfolioSlugs: ["stellarmind", "agent-autopsy"],
  sections: [
  {
@@ -976,7 +1006,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Discuss Your Integration",
- updated: "2026-10-20",
+ updated: "2026-12-13",
  related: [
  {
  href: "/notes/tencentdb-agent-memory-team-hub-review-2026",
@@ -1033,12 +1063,12 @@ export const services: Service[] = [
  ],
  },
  title: "Freelance AI Engineer & AI Architect",
- metaTitle: "Freelance AI Engineer and AI Architect for Hire",
+ metaTitle: "Freelance AI Engineer in India for Agents and RAG",
  metaDescription:
- "Hire a freelance AI engineer to design and ship agents, RAG and LLM features. Fractional availability, hands-on delivery and remote work worldwide.",
- headline: "Freelance AI Engineer & AI Architect — Build, Evaluate and Ship Your AI System",
+ "Hire Rohit Raj, a freelance AI engineer in India, for a scoped RAG or AI agent project. Review examples, evaluation criteria and fractional options.",
+ headline: "Hire a freelance AI engineer for agents and retrieval",
  subheadline:
- "Work directly with an independent AI engineer to scope, build, evaluate and deploy agents, retrieval and LLM features. Start with a defined deliverable or use a fractional engagement for an evolving product backlog.",
+ "I’m Rohit Raj, an independent AI engineer in Bengaluru, India. I build RAG search, document workflows and agents in your codebase. Choose one feature with a handover or reserve recurring days for your backlog.",
  problem:
  "You may have one AI feature to deliver, a prototype that needs evaluation, or a backlog that needs consistent engineering attention. The practical questions are similar: which data the system can use, what the model may do, how quality is measured, and who runs it after release. I handle the architecture and implementation with you. We can agree a scoped project with a defined handover, or reserve regular days for an evolving backlog.",
  whatYouGet: [
@@ -1063,6 +1093,7 @@ export const services: Service[] = [
  ],
  timeline: "Scoped delivery or an ongoing fractional retainer",
  costRange: "Scoped per engagement",
+ projectPitch: "Add a feature to your product and test its answers, latency and cost before release.",
  portfolioSlugs: ["orderpilot", "stellarmind", "agent-autopsy", "agentgrade"],
  sections: [
  {
@@ -1367,11 +1398,11 @@ export const services: Service[] = [
  metaTitle: "AI Engineering Foundations: Team Training",
  metaDescription:
  "Train your team in AI engineering: Spec Kit, Kiro, model selection, effort levels, repository instructions and token costs, using your own codebase.",
- headline: "AI Engineering Foundations — Teach Your Team to Actually Use the AI Tools You Already Pay For",
+ headline: "AI engineering training for development and QA teams",
  subheadline:
- "A two-week, hands-on programme on your own codebase: spec-driven development from zero, which model and effort level for which task in Claude Code and GitHub Copilot, the folder structure that gives every tool project context, and the token maths behind the bill.",
+ "Bring a backlog item to a half-day demo or a two-week programme. Your team practises writing a spec, choosing a model and checking the generated change in its own repository.",
  problem:
- "Your engineers have Copilot, Claude, Kiro, maybe OpenAI too. Leadership has seen a dozen proofs of concept. Yet nobody can say how much faster the team actually ships, because day-to-day usage is shallow: prompts typed straight into chat with no spec, the most expensive model on every task or the cheapest one on the hard ones, effort left on the default, no repository instructions, so every tool guesses at your conventions. Measuring productivity at this stage only measures the gap in basics. Close the fundamentals first — specs, model and effort choice, context files, review habits — and the gains become real enough to measure.",
+ "An engineer can generate a patch quickly and still leave QA guessing what should happen. We use one shared example to connect the request, implementation and review.",
  whatYouGet: [
  "Spec-driven development from zero: why specs beat ad-hoc prompting, and the full Spec Kit flow — constitution, specify, clarify, plan, checklist, tasks, analyze, implement, converge — run on a real feature from your backlog",
  "Kiro specs side by side with Spec Kit: requirements in EARS notation, design, tasks, and steering files — so teams on either tool follow one process",
@@ -1396,7 +1427,16 @@ export const services: Service[] = [
  ],
  timeline: "Half-day demo, or a 2-week team programme",
  costRange: "Scoped per team size",
+ projectPitch: "Train engineers and reviewers on one real backlog item, from a written spec to an accepted change.",
  portfolioSlugs: ["claude-autodev", "agentic-os"],
+ sections: [
+ {
+ heading: "A sample workshop exercise",
+ paragraphs: [
+ "Take a request to export filtered orders. Product defines which rows belong in the file. Engineering adds the export with a coding assistant. QA checks an empty result, a date boundary and a user with limited access. A second engineer then repeats the task from the written instructions. Any missing steps go back into the team guide.",
+ ],
+ },
+ ],
  faqs: [
  {
  question: "What is spec-driven development, in one paragraph?",
@@ -1408,7 +1448,7 @@ export const services: Service[] = [
  },
  {
  question: "How do you decide which model and effort level to use?",
- answer: "By task, not by habit. The biggest model at high effort earns its cost on specs, architecture and hard debugging, where a wrong direction wastes days. Well-specified implementation runs well on a mid-tier model at medium effort. Summaries, small edits and ticket triage belong on the fastest model. The page above has the full table for Claude Code and Copilot; in the programme we tune it on your own tasks.",
+ answer: "By task, not by habit. The biggest model at high effort earns its cost on specs, architecture and hard debugging, where a wrong direction wastes days. Well-specified implementation runs well on a mid-tier model at medium effort. Summaries, small edits and ticket triage belong on the fastest model. We test those choices on your own tasks and record which settings give useful results at a cost the team can sustain.",
  },
  {
  question: "How is this different from vendor training?",
@@ -1424,7 +1464,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Book a Free Half-Day Demo",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  related: [
  {
  href: "/services/claude-code-consultant",
@@ -1453,12 +1493,12 @@ export const services: Service[] = [
  title: "Claude Code Consultant",
  metaTitle: "Claude Code Consultant: Team Rollout and Guardrails",
  metaDescription:
- "Roll out Claude Code across your team with repository instructions, skills, hooks, MCP servers, CI workflows and practical review guardrails.",
- headline: "Claude Code Consultant — Roll Out Agentic Coding Across Your Team Without Lowering the Bar",
+ "Hire a Claude Code consultant to set up CLAUDE.md, permissions, hooks and CI. Compare a single working session with a team rollout using a pilot pull request.",
+ headline: "Claude Code consulting for engineering teams",
  subheadline:
- "Claude Code is the strongest agentic coding tool shipping today, and most teams use about a tenth of it. I set it up the way I run it myself — skills, hooks, MCP servers, subagents, CI pipelines, guardrails — so your engineers ship faster and your review bar stays where it is.",
+ "I help teams roll out Claude Code across repositories. Choose a working session to review one workflow or a two-to-six-week rollout covering instructions, permissions, hooks and CI.",
  problem:
- "Your engineers already have Claude Code. What they do not have is a shared setup: no CLAUDE.md that encodes how your codebase actually works, no custom skills for the tasks you repeat every week, no hooks stopping the agent from touching things it should not, no MCP servers connecting it to your internal tools, and no answer to the question a CTO eventually asks — is AI-written code lowering our quality bar? Individual developers get individual results. The teams pulling ahead in 2026 treat Claude Code as infrastructure: configured, governed, measured, and taught. That takes someone who has run it at scale, not a lunch-and-learn.",
+ "Two engineers can give the same task to Claude Code and get changes that follow different conventions. I start with a recent pull request and identify which rules belong in repository instructions, which need automated checks and which need a reviewer.",
  whatYouGet: [
  "Team-wide Claude Code baseline: CLAUDE.md conventions, permissions model, and settings that encode how your codebase really works",
  "Custom skills and slash commands for your recurring engineering work — migrations, release notes, test scaffolding, incident triage",
@@ -1480,7 +1520,16 @@ export const services: Service[] = [
  ],
  timeline: "Team rollout: 2-6 weeks. Advisory: a single working session.",
  costRange: "Scoped per engagement",
+ projectPitch: "Set up Claude Code instructions, permissions and repeatable review checks for your repository.",
  portfolioSlugs: ["claude-autodev", "agentic-os"],
+ sections: [
+ {
+ heading: "How a rollout pilot works",
+ paragraphs: [
+ "Choose a routine task such as adding tests for a bug fix. Run it on a disposable branch, record the files that changed and have the reviewer mark any edits they had to undo. Repeat with the proposed team settings. Compare test results, review time and model spend before adopting the setup in another repository.",
+ ],
+ },
+ ],
  faqs: [
  {
  question: "What does a Claude Code consultant actually do?",
@@ -1512,7 +1561,7 @@ export const services: Service[] = [
  },
  ],
  cta: "Book a Claude Code Working Session",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  related: [
  {
  href: "/services/fractional-ai-engineer",
@@ -1547,11 +1596,11 @@ export const services: Service[] = [
  metaTitle: "Fractional Forward Deployed Engineer: AI Retainer",
  metaDescription:
  "Hire a fractional forward deployed engineer on fixed days each week. Ship AI agents and MCP integrations with senior ownership and production evals.",
- headline: "Fractional Forward Deployed Engineer — Senior AI Delivery on a Two-Day-a-Week Retainer",
+ headline: "Hire a fractional forward deployed engineer",
  subheadline:
- "The forward deployed engineer model — embedded in your environment, accountable for production — without the full-time salary or the six-month search. Fixed days each week, your repo, your Slack, your outcomes.",
+ "I work with your operations and engineering teams on fixed days each week, typically two. We review real exceptions, ship one change at a time and agree who covers issues between sessions.",
  problem:
- "Forward deployed engineer became the fastest-growing title in tech because companies learned the hard way that AI value lives in the last mile: integration, data, permissions, evals, and someone who owns the system after launch. But hiring an FDE full-time means competing with model vendors for a scarce profile, waiting months, and paying for five days a week when most companies' AI workload fills two. Agencies rent you a rotating team that never learns your context. A fractional forward deployed engineer is the middle path: one senior engineer, fixed days, inside your operations, until the workload justifies a permanent hire — and then a clean handoff.",
+ "A pilot may pass its first review and still need weekly decisions. For instance, a new supplier format can change how an order is read, which fields an operator must check and which cases need to go back to manual entry.",
  whatYouGet: [
  "A senior forward deployed engineer on fixed days each week — typically two — on a monthly retainer, not ad-hoc hours",
  "Embedded ways of working: your Slack, your standups, your repo, your compliance rules, your data",
@@ -1574,6 +1623,7 @@ export const services: Service[] = [
  ],
  timeline: "Ongoing retainer, 2 fixed days/week. Minimum 3 months.",
  costRange: "Scoped per engagement",
+ projectPitch: "Reserve recurring days for operator feedback, integrations and rollout decisions.",
  portfolioSlugs: ["agent-autopsy", "claude-autodev", "marginchef"],
  faqs: [
  {
@@ -1602,6 +1652,12 @@ export const services: Service[] = [
  },
  ],
  sections: [
+ {
+ heading: "Who handles a failure between booked days?",
+ paragraphs: [
+ "For a Tuesday and Thursday engagement, agree on an internal owner who can pause the workflow on Wednesday. That person keeps a redacted example and routes urgent work through the existing manual process. On Thursday we reproduce the failure, add a regression case and agree whether to resume. If the work needs continuous cover, plan that separately.",
+ ],
+ },
  {
  heading: "How the retainer works, week to week",
  paragraphs: [
@@ -1672,7 +1728,7 @@ export const services: Service[] = [
  ],
  },
  cta: "Discuss Your Project",
- updated: "2026-10-07",
+ updated: "2026-12-13",
  related: [
  {
  href: "/services/forward-deployed-engineer",

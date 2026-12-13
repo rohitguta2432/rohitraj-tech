@@ -3,12 +3,11 @@ import type { BlogPost } from '@/types/blog';
 export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   slug: 'what-does-a-forward-deployed-engineer-do-2026',
   updated: "2026-12-13",
-  seoTitle: "What Is a Forward Deployed Engineer (FDE)? Role, Skills",
-  seoDescription: "What is a forward deployed engineer (FDE)? A plain definition, day-to-day work, FDE vs software and solutions engineers, skills, and how FDEs are hired.",
+  seoTitle: "What Is a Forward Deployed Engineer? FDE Role",
+  seoDescription: "A forward deployed engineer builds software with customers. See an example workflow, compare roles and learn when to hire an FDE.",
   title: 'What Is a Forward Deployed Engineer? Role, Skills and When to Hire One',
   date: '2026-09-05',
-  excerpt:
-    'A forward deployed engineer works with customers to turn a business problem into deployed software. This guide explains the day-to-day responsibilities, relevant skills, how the role differs from software and solutions engineers, how companies interview and hire FDEs, and when an embedded FDE or freelance AI engineer fits the work.',
+  excerpt: "A forward deployed engineer (FDE) works directly with a customer to build, deploy and support software in their environment. The job combines observing how people work, writing integrations and checking that the result works under real operating conditions.",
   readingTime: '14 min read',
   keywords: [
     'forward deployed engineer',
@@ -37,20 +36,14 @@ export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   },
   sections: [
     {
-      heading: 'TL;DR',
-      content: `A **forward deployed engineer (FDE)** is a software engineer who works directly with a customer to turn that customer's specific problem into working, deployed software. Instead of building one capability for many customers, an FDE learns the customer's workflow, connects their data and systems, ships the solution into their environment and stays responsible for it after launch. If you need that embedded ownership, [hire a forward deployed engineer](/services/forward-deployed-engineer); for hands-on AI delivery against an existing product backlog, compare the [freelance AI engineer engagement](/services/fractional-ai-engineer).`,
+      heading: "What does an FDE do on a typical project?",
+      content: "Suppose a distributor receives orders by email. An FDE watches a buyer match a PDF to the catalogue, learns when a substitution needs approval and connects a draft order to the inventory system. During the pilot, the buyer checks any mismatches. The engineer tracks corrections and tests how to resume manual entry if the integration fails.\n\nIf you need someone to own that rollout, see the [forward deployed engineer pilot](/services/forward-deployed-engineer). If your product team already has a clear specification for extracting line items, a [freelance AI engineer](/services/fractional-ai-engineer) can deliver that feature separately.",
     },
     {
       heading: 'What is a forward deployed engineer?',
       content: `By [Rohit Raj](/about) — AI Consultant · Forward Deployed Engineer · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
 
-**Definition:** a forward deployed engineer is a software engineer who builds, deploys and supports software for one specific customer, inside that customer's systems, rather than building a general product feature for many customers.
-
-In plain terms, a **forward deployed engineer** is a software engineer who works from inside the customer's organisation rather than from inside the vendor's product team. The "forward deployed" phrase is borrowed from the military: forward deployed units operate at the front, close to where things actually happen, instead of at headquarters.
-
-Applied to software, that means the FDE sits with the customer — in their meetings, their data, their compliance rules, their half-documented legacy systems — and builds the thing that makes a product work for that customer specifically. They are not writing a ticket for someone else to pick up in two sprints. They are the person who ships it, deploys it into the customer's environment, and answers for it when it breaks.
-
-Palantir made the role famous. Its engineers were split into product developers who built the platform and forward deployed engineers who lived at customer sites making the platform useful against real data. The insight was blunt: enterprise software fails at the last mile, and the last mile is different at every customer.
+The word **deployed** describes where the engineer works in the delivery process. An FDE can join remotely and still spend most of the week working directly with a customer’s users, data and engineering team. A good job description names the users, the systems involved and who supports the deployment after launch.
 
 The title is strongly associated with Palantir. Its [description of software engineering and forward deployed engineering](https://www.palantir.com/careers/students-and-early-talent/) distinguishes engineers building a capability for many customers from engineers combining capabilities to solve a particular customer's problem. That is a useful starting point; read an actual job or engagement description to understand the scope, travel, customer contact and production responsibilities.`,
     },

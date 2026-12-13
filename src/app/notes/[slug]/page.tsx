@@ -362,7 +362,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     }}>
                         {post.excerpt}
                     </p>
-                    <div style={{
+                    <div data-nosnippet="" style={{
                         marginTop: '1rem',
                         display: 'flex',
                         gap: '0.5rem',

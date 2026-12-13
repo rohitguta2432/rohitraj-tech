@@ -2,13 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const geminiComputerUseVsClaudeOpenai2026: BlogPost = {
     slug: 'gemini-computer-use-vs-claude-openai-2026',
-  updated: "2026-09-29",
-    seoTitle: "Gemini vs Claude vs OpenAI Computer Use",
-    seoDescription: "Compare Gemini, Claude and OpenAI for browser agents. Review computer-use capabilities and the tradeoffs of automating interactive workflows.",
+  updated: "2026-12-13",
+    seoTitle: "Gemini vs Claude vs OpenAI for Computer Use",
+    seoDescription: "Compare browser agents on the same task. Measure completed actions, corrections, cost and safe stops across Gemini, Claude and OpenAI computer use.",
     title: 'Gemini Computer Use vs Claude vs OpenAI: Best Browser Agent 2026',
     date: '2026-06-27',
-    excerpt:
-        'Google baked computer use into Gemini 3.5 Flash on June 24, 2026 — a vision-based agent that clicks, types, and scrolls across browser, mobile, and desktop. This is the builder\'s read: what actually shipped, the real interactions.create agent-loop code, honest OSWorld numbers (Gemini 78.4 vs GPT-5.5 78.7 vs Claude Opus 4.8 83.4), a side-by-side against Claude computer use and OpenAI, when to skip it, and exactly how I\'d wire one into production without it draining a credit card or running a prompt injection.',
+    excerpt: "A browser agent can finish a task quickly and still choose the wrong record. Compare Gemini, Claude and OpenAI on the same workflow, then check the resulting application state and the number of human corrections.",
     readingTime: '12 min read',
     keywords: [
         'gemini computer use',
@@ -26,8 +25,8 @@ export const geminiComputerUseVsClaudeOpenai2026: BlogPost = {
     },
     sections: [
         {
-            heading: 'TL;DR',
-            content: `**Google made computer use a built-in tool inside [Gemini 3.5 Flash on June 24, 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-computer-use-gemini-3-5-flash/)** — a vision-based agent that sees a screenshot and returns \`click\`, \`type\`, and \`scroll\` actions across **browser, mobile, and desktop**. You call it through \`client.interactions.create()\` with a \`computer_use\` tool, then run the action loop yourself with Playwright. On [OSWorld-Verified](https://benchlm.ai/benchmarks/osWorldVerified) it scores **78.4** — dead even with GPT-5.5 (78.7), behind Claude Opus 4.8 (83.4). Pick Gemini when the work lives in a **browser** and cost matters; reach for Claude when you need cross-OS desktop reliability. Skip all three for anything you can do with a real API.`,
+            heading: "What makes a fair browser agent comparison?",
+            content: "Use a test workspace with two similarly named customers. Ask each agent to find the right record and prepare a draft address change for review. Give each run the same starting state, time limit and approval rule.\n\nScore the selected customer, the draft fields and whether the agent stopped before submission. Repeat with the customer ID missing. A request for clarification is the right result in that case. Track cost per correct outcome alongside elapsed time.",
         },
         {
             heading: 'Gemini Computer Use vs Claude vs OpenAI: Best Browser Agent 2026',
@@ -151,14 +150,14 @@ A few reads from this table. The **OSWorld spread is real but small at the top**
 That's a weekend of plumbing on top of the 30-line loop above — and it's exactly the plumbing that separates a demo from something that survives contact with a real web page.`,
         },
         {
-            heading: 'Building a browser agent and hitting the walls the README skips?',
-            content: `Computer use is one of those capabilities that demos in five minutes and takes a fortnight to make safe — the sandbox, the injection gating, the approval loop, the budget caps. That's the gap between "it worked in the notebook" and "I let it run unattended against a real dashboard."
+            heading: 'How to scope a browser agent pilot',
+            content: `Pick one workflow with a clear stopping point. A useful first brief names the person who approves the action, the records the agent can see, the mistakes that require a manual review and the fallback when the page changes.
 
-If you want one shipped properly — sandboxed, audited, and wired into your actual workflow instead of a toy — that's the kind of thing I build. I run [6-week MVP sprints](/services/6-week-mvp) for teams that need an AI feature in production without the five bugs the README doesn't warn about, and you can [hire me as a founding engineer](/services/hire-founding-engineer-india) if it's a longer build. Either way, the goal is the same: the working version, not the demo.`,
+For an existing product, a [freelance AI engineer](/services/fractional-ai-engineer) can build the browser interaction and its evaluation cases. When several teams need to agree on permissions and rollout, a [forward deployed engineer](/services/forward-deployed-engineer) can work with the operators and test the handover.`,
         },
     ],
     cta: {
-        text: 'Get your AI agent shipped in 6 weeks',
-        href: '/services/6-week-mvp',
+        text: 'Plan a browser agent pilot',
+        href: '/services/forward-deployed-engineer',
     },
 };

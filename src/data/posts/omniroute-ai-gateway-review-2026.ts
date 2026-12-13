@@ -2,14 +2,13 @@ import type { BlogPost } from '@/types/blog';
 
 export const omnirouteAiGatewayReview2026: BlogPost = {
     slug: 'omniroute-ai-gateway-review-2026',
-    updated: "2026-11-07",
+    updated: "2026-12-13",
     seoTitle: "OmniRoute vs OpenRouter vs LiteLLM: Which to Use?",
-    seoDescription: "OmniRoute is a free, self-hosted gateway on your own keys; OpenRouter is zero-ops SaaS; LiteLLM is the proven Python proxy. When to pick each, and the risks.",
-    title: 'OmniRoute Review (2026): Is the 20k-Star Free AI Gateway Worth It vs OpenRouter & LiteLLM?',
+    seoDescription: "Compare OmniRoute for local routing, OpenRouter for hosted access and LiteLLM for team budgets. See where prompts go and how to test fallback costs.",
+    title: "OmniRoute vs OpenRouter vs LiteLLM: Which AI Gateway Fits Your Stack?",
     date: '2026-07-20',
-    excerpt:
-        'OmniRoute is the AI gateway that shot past 20,000 GitHub stars in days: one local, MIT-licensed, OpenAI-compatible endpoint that fans out to 268 providers and 500+ models, with an 18-strategy fallback engine and 15-95% token compression. The best part is real — it runs 100% on your machine with your own keys and never phones home. But the "1.4 billion free tokens" headline, the TLS-fingerprint stealth, and the Cursor-intercepting MITM proxy are exactly the features a careful engineer should treat with suspicion. This is the honest review: what OmniRoute genuinely does well, where it beats OpenRouter, LiteLLM, and Portkey, the failure modes the promo posts skip, and precisely when I would — and would not — put it in a workflow.',
-    readingTime: '11 min read',
+    excerpt: "OmniRoute lets you run a router on your machine. OpenRouter runs the gateway for you. LiteLLM Proxy lets your team manage virtual keys and budgets on its own infrastructure. The choice comes down to who runs the gateway and where requests can go.",
+    readingTime: '6 min read',
     keywords: [
         'omniroute review',
         'omniroute ai gateway',
@@ -26,61 +25,40 @@ export const omnirouteAiGatewayReview2026: BlogPost = {
     },
     sections: [
         {
-            heading: 'TL;DR',
-            content: `**OmniRoute** is a free, **MIT-licensed** AI gateway that crossed **~20.9k GitHub stars** in days (mid-July 2026). It runs as a **local, self-hosted proxy** — your keys, your machine, "never phones home" — and exposes one **OpenAI-compatible \`/v1\` endpoint** that routes to **268 providers / 500+ models** across **26 coding tools** (Claude Code, Codex, Cursor). Genuinely strong: an **18-strategy** fallback engine, native **MCP + A2A**, AES-256-GCM key storage. Treat with care: the **"1.4B free tokens"** framing invites free-tier terms-of-service abuse, plus **TLS-fingerprint stealth** and a **Cursor-intercepting MITM proxy**. Use it locally to unify your dev tools; for production, keep **OpenRouter / LiteLLM / Portkey**.`,
+            heading: "Which gateway would I choose?",
+            content: "**For several coding tools on one laptop**, I’d start with [OmniRoute](https://github.com/cheaper-inference/OmniRoute). You can configure upstream providers once and point compatible clients at a shared endpoint. A local gateway can still send prompts to remote models.\n\n**For a product testing several models**, I’d start with [OpenRouter](https://openrouter.ai/docs/quickstart). Your application talks to a hosted API. Check which providers may handle a request and what a retry costs before using customer data.\n\n**For a team that needs spending limits**, I’d try [LiteLLM Proxy](https://docs.litellm.ai/docs/). Issue a virtual key per application, set a budget and assign someone to operate the proxy. A proxy outage now belongs to your team.",
         },
         {
-            heading: 'A 20k-star AI gateway appeared overnight — is it real?',
-            content: `By [Rohit Raj](/about) — AI Consultant · [Forward Deployed Engineer](/notes/what-does-a-forward-deployed-engineer-do-2026) · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
+            heading: 'What changes when the first provider times out?',
+            content: `Imagine an assistant that drafts support replies. Provider A takes too long, so the gateway tries B. Both return a draft, but the operator sees only one. The successful response alone tells you very little.
 
-Every few weeks a repository detonates on GitHub Trending, and the honest question for a working developer is never "how many stars?" — it is "does this survive contact with my actual workflow?" [OmniRoute](https://github.com/diegosouzapw/OmniRoute) is this week's detonation: it went from roughly 1,300 stars in a single day to **north of 20,000** as I write this, sitting at the top of the daily trending list. The pitch is seductive — "one endpoint, 268+ providers, 500+ models, free."
+- **Data handling.** Check whether B was approved for the ticket fields. If only A may see the ticket, the safe outcome is a visible failure and a manual queue.
+- **Cost.** In a hypothetical run of 100 tickets, eight retries give you 108 attempts. If every attempt costs $0.01, you spend $1.08. Check the actual provider records because cancelled attempts can be billed differently.
+- **Side effects.** Keep the send action separate from draft generation. A delayed first response must never send a second reply.
 
-Here is the one capability that actually matters underneath the hype: OmniRoute is a **local** gateway. Unlike a hosted router, it runs entirely on your hardware, holds your own upstream API keys, and — per its README — is "a local proxy that never phones home," with credentials "encrypted at rest (AES-256-GCM)" and "zero telemetry by default." That single architectural choice is what separates a tool worth your attention from a data-exfiltration risk wearing a nice dashboard.
-
-But a breakout repo is a claim, not a verdict. Twenty thousand stars in a week tells you a landing page resonated; it tells you nothing about whether the routing logic is sound, whether the "free tokens" story is safe, or whether you should point production traffic at code that is days old. I read the source, the wiki, and the provider reference so you do not have to. This is what OmniRoute genuinely gets right, where it out-features OpenRouter and LiteLLM, and the parts I would not touch — with the numbers to back each call.`,
+I would run this test with synthetic tickets on each shortlisted gateway. A useful trace records the route, attempt count, duration, final status and billed usage without copying the ticket body.`,
         },
         {
-            heading: 'What is OmniRoute, and what actually shipped?',
-            content: `OmniRoute is an **AI gateway** (also called an LLM router): a single service that presents one uniform API and transparently forwards each request to whichever model provider you configure. The value proposition of the category is boring and powerful — write your code against **one** OpenAI-shaped endpoint, and swap or combine Claude, GPT, Gemini, DeepSeek, Qwen, Groq, and others without touching application code.
+            heading: 'What does OmniRoute do?',
+            content: `OmniRoute is an MIT-licensed gateway that offers an OpenAI-compatible endpoint. Clients send requests to that endpoint and the router selects an upstream model using the routes you configure. This is useful when an editor and a command-line tool should share the same provider preferences.
 
-What OmniRoute adds on top of that baseline, drawn straight from its [repository](https://github.com/diegosouzapw/OmniRoute) and [alternatives wiki](https://github.com/diegosouzapw/OmniRoute/wiki/OmniRoute-vs-Alternatives):
-
-- **Breadth: 268 providers, 500+ models.** The catalog spans OpenAI, Anthropic, Gemini, xAI, DeepSeek, Mistral, Qwen, Meta, Groq, and NVIDIA, among others. For comparison, the wiki claims LiteLLM covers ~100 providers and OpenRouter ~50 direct providers.
-- **Local-first, MIT-licensed.** You install via npm, Docker, Electron, Termux, or PWA. It is fully open-source under **MIT**, and it "runs 100% on your hardware (0 cloud hops)."
-- **An 18-strategy routing engine.** Strategies include \`priority\`, \`weighted\`, \`p2c\` (power-of-two-choices), \`cost-optimized\`, \`headroom\`, \`round-robin\`, \`context-relay\`, \`fusion\`, and \`pipeline\`. The "auto-combo" mode scores candidates on **12 factors** — health, quota, cost, latency, success rate, and freshness among them.
-- **26 client integrations over an OpenAI-compatible \`/v1\`.** Claude Code, Codex, Cursor, Cline, Copilot, Continue, Aider, Qwen Code, and more all speak to it as if it were OpenAI.
-- **Native MCP and A2A.** It ships an [MCP](https://modelcontextprotocol.io) server (stdio/HTTP/SSE) exposing 104 tools across 31 scopes, plus an Agent-to-Agent (JSON-RPC 2.0 + SSE) interface. Agents can programmatically steer routing, providers, cache, and compression.
-
-That is a genuinely large surface area for a solo-led open-source project, and the routing design is more sophisticated than most managed gateways expose. The concrete numbers are real; the framing around a couple of them is where you need to slow down.`,
+The [current repository](https://github.com/cheaper-inference/OmniRoute) lists supported providers, clients and deployment options. The catalogue has changed since this review first appeared in July. Check the exact model, streaming mode and tool calls your application relies on. A model appearing in a list tells you little about how a client handles a partial response.`,
         },
         {
             heading: 'How do you actually run it and point a tool at it?',
-            content: `The mechanics are the friendliest part of OmniRoute, precisely because it commits to the OpenAI-compatible contract. You start the local proxy, then override the base URL of any tool that already speaks OpenAI. Consult the [User Guide](https://github.com/diegosouzapw/OmniRoute/blob/main/docs/guides/USER_GUIDE.md) for the exact install command and the host:port it prints on startup — the shape looks like this:
+            content: `Start with the [self-hosting guide](https://github.com/cheaper-inference/OmniRoute/blob/main/docs/getting-started/SELF_HOST_GUIDE.md) for your release. Create one route to a provider you already use and verify the local address shown by the gateway. Keep the upstream credentials in the gateway and give the client its own access key.
 
-\`\`\`bash
-# 1. Start OmniRoute locally (npm / Docker / Electron). On boot it prints the
-#    local OpenAI-compatible endpoint — e.g. http://127.0.0.1:8080/v1
-#    Your real upstream keys live inside OmniRoute, encrypted at rest.
+In a test profile, set the client’s base URL to the compatible endpoint. Send a short synthetic prompt, verify the actual provider in the request log, then test streaming and one read-only tool. Check the client documentation for its protocol and URL format before moving your everyday profile.
 
-# 2. Point an OpenAI-shaped tool (Codex, Cline, Aider) at the local proxy:
-export OPENAI_BASE_URL="http://127.0.0.1:8080/v1"   # the local OmniRoute endpoint
-export OPENAI_API_KEY="omniroute-local"             # placeholder; OmniRoute holds the real keys
-
-# 3. Claude Code reads its own base-URL var — route it the same way:
-export ANTHROPIC_BASE_URL="http://127.0.0.1:8080"
-\`\`\`
-
-From there, OmniRoute's routing config decides where each request lands. Instead of hard-coding a provider, you pick a strategy — say \`cost-optimized\` for bulk work, or \`headroom\` to spread load across accounts that still have quota — and the gateway does the selection per request. If a provider 429s or a key runs dry, the fallback chain cascades to the next candidate without your client noticing.
-
-The reason this feels good in practice is that there is **nothing to rewrite**. Every tool that already targets an OpenAI-compatible endpoint — which in 2026 is nearly all of them — works by changing one environment variable. That is the whole onboarding cost, and it is the strongest argument in OmniRoute's favor.`,
+Add a second route only after you know what the first one does on its own. Test an unavailable provider and a missing credential separately. A retry can help with a temporary outage. An invalid key usually needs attention from the operator.`,
         },
         {
-            heading: 'Where OmniRoute genuinely shines',
+            heading: 'Which local workflows benefit from a gateway?',
             content: `Strip away the marketing and there is a real tool here, best in three specific situations.
 
-**Unifying a messy local toolbox.** If you bounce between Claude Code, Cursor, Codex, and Aider during a day, each has its own key, its own provider config, and its own way of running out of quota at the worst moment. Collapsing all 26 of them behind one local endpoint with shared keys and shared fallback is a legitimate quality-of-life win. You configure providers once; every tool inherits it.
+**Unifying a messy local toolbox.** If you bounce between Claude Code, Cursor, Codex, and Aider during a day, each has its own key, its own provider config, and its own way of running out of quota at the worst moment. Bringing those clients behind one local endpoint with shared keys and shared fallback is a legitimate quality-of-life win. You configure providers once; every tool inherits it.
 
-**Resilience via real fallback.** The 18-strategy engine is not decoration. A \`priority\` chain that fails over from your paid subscription to a cheaper provider to a free tier — scored live on health and latency — means a single provider outage does not stop your work. This is the same resilience pattern I have wired by hand into production [MVP builds](/services/6-week-mvp); having it as a config knob is convenient for local development.
+**Resilience during outages.** A priority route lets you move to an approved backup when your usual provider is unavailable. This is the same resilience pattern I have wired by hand into production [MVP builds](/services/6-week-mvp); having it as a config knob is convenient for local development.
 
 **Agent-native control through MCP.** Because OmniRoute exposes routing as [MCP](https://modelcontextprotocol.io) tools, an agent can inspect quota, switch strategies, or flip compression mid-task. For anyone building agentic systems, a gateway your agent can reason about — rather than a static config file — is a genuinely forward-looking design. It is the one feature here I would actively want to experiment with.
 
@@ -88,39 +66,29 @@ The honest through-line: for **local, single-developer, experimentation** use, O
         },
         {
             heading: 'OmniRoute vs OpenRouter vs LiteLLM vs Portkey: which gateway?',
-            content: `Gateways are not interchangeable — they optimize for different owners. Here is how the four line up on the axes that decide a real choice. (Provider counts are the vendors' own figures and drift weekly.)
+            content: `Gateways are not interchangeable — they optimize for different owners. Here is how the four line up on the axes that decide a real choice.
 
 | Dimension | OmniRoute | OpenRouter | LiteLLM | Portkey |
 |-----------|-----------|------------|---------|---------|
 | Hosting model | Self-hosted, local-first | Managed SaaS | Self-hosted | Self-host (OSS) or SaaS |
 | License | MIT | Proprietary service | MIT (OSS) | Apache-2.0 (OSS since Mar 2026) |
-| Provider breadth | 268 (claimed) | 300+ models, zero-ops | ~100 providers | ~30, guardrail-focused |
-| Your keys vs theirs | Your own keys, local | Their billing relay | Your own keys | Your own keys |
-| Standout feature | 18-strategy routing, compression, MCP/A2A | Simplest setup, one key | Python-native proxy, budgets | PII redaction, jailbreak guards, audit |
+| First test | Switch clients on one route | Check the selected upstream | Enforce a key budget | Review a logged request |
+| What to plan for | Local configuration | Provider and billing policy | Proxy maintenance | Logging and retention |
+| Standout feature | Routing, compression and MCP | Simplest setup, one key | Python-native proxy, budgets | PII redaction, jailbreak guards, audit |
 | Best for | Local dev-tool unification | Instant multi-model, no ops | Python teams self-hosting | Production safety + compliance |
-| Production-ready today | Days old — unproven | Yes | Yes, widely deployed | Yes, enterprise |
+| Who runs the gateway | You | OpenRouter | Your team for the proxy | Depends on deployment |
 
-The pattern is clear. **OpenRouter** wins on zero-ops simplicity — one key, no infrastructure. **LiteLLM** is the self-hosted workhorse for Python-first teams that want budgets and virtual keys. **Portkey** is the adult in the room for production: guardrails, PII redaction, and audit trails, now Apache-2.0 so you can self-host the core. I compared those three in depth for real MVP stacks in [OpenRouter vs LiteLLM vs Portkey](/notes/openrouter-vs-litellm-vs-portkey-india-mvp-2026). **OmniRoute** out-features all of them on paper — but paper features and a battle-tested production gateway are different things, which is the next section.`,
+For a closer look at the other three options, see [OpenRouter vs LiteLLM vs Portkey](/notes/openrouter-vs-litellm-vs-portkey-india-mvp-2026). Include the cost of updates and incident response when comparing a self-hosted gateway with a managed service.`,
         },
         {
-            heading: 'When should you skip OmniRoute? The failure modes promo posts ignore',
-            content: `A fair review has to say what a landing page will not. Four things give me pause, in ascending order of seriousness.
+            heading: 'When should you skip OmniRoute?',
+            content: `I would skip a new gateway if one provider already serves the application well. Adding a router introduces a second place to debug timeouts and another component to keep up to date.
 
-**1. The compression claim is a quality trade, not free lunch.** OmniRoute advertises **15-95% token savings (~89% average)** via "RTK + Caveman stacked compression." Compressing a prompt by 89% is *lossy* — you are dropping tokens the model would otherwise have read. For boilerplate that may be fine; for nuanced reasoning or code with subtle context, aggressive compression silently degrades output. Treat the headline percentage as a vendor claim and benchmark it on *your* tasks before trusting it.
+**Compression can change the answer.** Run the same examples with compression enabled and disabled. Include a long ticket where a single line changes the refund decision. Compare the decision and cited evidence alongside token counts.
 
-**2. The "1.4 billion free tokens" framing invites ToS trouble.** The free-token figure aggregates the documented free tiers of ~39 providers using *your own* accounts — it is not a shared-key pool, which is to OmniRoute's credit. But orchestrating dozens of providers' free tiers at scale to avoid paying is precisely the behavior many providers' terms of service prohibit. The README itself flags this — "15 providers ToS-flagged so you decide" — pushing responsibility onto you. That honesty is welcome; the risk is still yours, and it can mean account bans.
+**Provider quotas belong to individual accounts.** The free allowances advertised across a catalogue may come with different terms, expiry dates and model limits. Price the workflow against the providers you can actually use.
 
-**3. TLS-fingerprint stealth and a MITM proxy are red flags in your critical path.** OmniRoute lists **TLS fingerprint stealth (JA3/JA4)** and a **MITM proxy that intercepts Cursor/Antigravity** among its features. Fingerprint stealth exists to make your traffic look like a browser so provider anti-abuse systems do not flag it — that is evasion, and building your workflow on evasion is fragile the moment a provider updates detection. A MITM proxy intercepting another tool's traffic is powerful but is also a serious security surface; I would not run it against anything handling sensitive code.
-
-**4. Twenty thousand stars is not twenty thousand production hours.** This project is days into its viral moment. Star velocity measures marketing resonance, not reliability, security auditing, or maintenance commitment. Putting a days-old, single-maintainer gateway in the request path of anything that matters is a bet on unproven code. For a weekend project, fine. For your team's production traffic, no.`,
-        },
-        {
-            heading: 'How I would actually use it — and where I would not',
-            content: `Here is the split I would apply on real client work, because "is it good?" is the wrong question — "good *for what?*" is the right one.
-
-**I would use OmniRoute locally, today.** On my own machine, as a unified endpoint for the six coding tools I switch between, with a \`priority\` fallback so a single provider hiccup does not interrupt a session — that is a clean win, and the local-first, zero-telemetry design means I am not shipping my prompts to a third party to get it. The MCP integration is the piece I would genuinely tinker with, because an agent that can re-route itself is a pattern worth learning before it becomes standard.
-
-**I would not put it in production, and here is the failure mode I actually worry about.** The dangerous version of this tool is not the one that breaks loudly — it is the one where \`cost-optimized\` routing quietly sends a customer's request to a free-tier provider whose terms forbid commercial use, or where 89% compression silently trims the context that made an answer correct, and you only discover it three weeks later in a bug report you cannot reproduce. Those are the bugs that survive the demo and die in production. For anything customer-facing I want the boring, audited path: OpenRouter for zero-ops, LiteLLM for self-hosted control, or Portkey for guardrails and PII redaction — the exact trade-offs I walked through in my [gateway comparison](/notes/openrouter-vs-litellm-vs-portkey-india-mvp-2026).
+**A local installation needs maintenance.** Decide who rotates credentials, reviews updates and restores the last working configuration. If nobody owns that work, a managed API may be cheaper even when its per-request price is higher.
 
 For your own rollout, evaluate the gateway against an explicit workload and approved providers. Record what happens when a provider times out, a budget is reached, a credential expires, or a request must stay within a particular data boundary. Keep a rollback path and compare output quality before enabling compression or automatic routing.`,
         },
@@ -131,10 +99,6 @@ For your own rollout, evaluate the gateway against an explicit workload and appr
 If the agent already exists and needs access to an approved API or internal tool, my [MCP integration consulting](/services/mcp-integration-consultant) covers the connector, permission checks, evaluation cases and handover. For model routing, fallback behavior and application integration, see the [freelance AI engineering service](/services/fractional-ai-engineer).
 
 For a broader deployment that needs discovery with operators and ongoing delivery inside your team, the [forward deployed engineer engagement](/services/forward-deployed-engineer) covers that scope. The gateway is one component of the system; the acceptance criteria should describe the workflow it supports.`,
-        },
-        {
-            heading: 'Need an AI gateway integrated into your product?',
-            content: 'A gateway evaluation should end with a tested routing policy: approved providers, bounded retries, cost limits and observable fallbacks. If you need someone to build that layer in an existing product, see the [freelance AI engineer engagement](/services/fractional-ai-engineer). For agents that also need controlled access to internal APIs, compare [MCP integration consulting](/services/mcp-integration-consultant).',
         },
     ],
     cta: {

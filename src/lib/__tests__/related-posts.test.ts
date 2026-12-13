@@ -36,6 +36,16 @@ describe('Topical article discovery', () => {
         expect(getRelatedPosts(current, [old, current, recent], 1)).toEqual([recent]);
     });
 
+    it('connects featured services to published portfolio projects', () => {
+        const projectSlugs = new Set(projects.map(project => project.slug));
+        for (const service of services.filter(item => item.projectPitch)) {
+            expect(service.portfolioSlugs.length).toBeGreaterThan(0);
+            for (const slug of service.portfolioSlugs) {
+                expect(projectSlugs).toContain(slug);
+            }
+        }
+    });
+
     it('links every curated service guide to an existing service and article', () => {
         const priorityServices = services.filter((service) => ['forward-deployed-engineer', 'fractional-ai-engineer', 'mcp-integration-consultant'].includes(service.slug));
         expect(priorityServices).toHaveLength(3);

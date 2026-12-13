@@ -2,14 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const qwen38FlashNextVs27bLocalMemory2026: BlogPost = {
   slug: 'qwen3-8-flash-next-vs-27b-local-memory-2026',
-  updated: "2026-11-07",
-  seoTitle: "Qwen3.8-Flash-Next vs 27B: VRAM, RAM & SSD",
-  seoDescription: "Can Qwen3.8-Flash-Next run on 12GB VRAM? Compare it with Qwen3.8-27B, including total RAM, quantization, SSD offload and workload tradeoffs.",
-  title:
-    'Qwen3.8-Flash-Next vs Qwen3.8-27B: The Local Memory Math Behind the "12GB VRAM" Headline (2026)',
+  updated: "2026-12-13",
+  seoTitle: "Qwen3.8-Flash-Next RAM and VRAM vs 27B",
+  seoDescription: "Can a 12 GB GPU run Qwen3.8-Flash-Next? Compare RAM, VRAM and SSD needs by GGUF build, including a 75.8 GB download with 47 GB of resident weights.",
+  title: "Qwen3.8-Flash-Next vs 27B: RAM, VRAM and SSD Requirements",
   date: '2026-08-29',
-  excerpt:
-    'Qwen3.8-Flash-Next needs only 6B active parameters per token, so the internet decided it runs on 12GB of VRAM. It does — but only if you also have 75GB of total memory and an SSD willing to stream a 51B n-gram table. Here is the real memory table, the benchmark delta against the 27B you can already run on one 24GB card, and the two conflicting offload recipes reconciled.',
+  excerpt: "A 12 GB GPU tells you only part of the story. The exact GGUF build determines which weights stay in memory, which can sit on an SSD and how much room remains for context. Here’s how to compare Flash-Next with the smaller 27B.",
   readingTime: '13 min read',
   keywords: [
     'qwen3.8 flash next memory requirements',
@@ -26,8 +24,8 @@ export const qwen38FlashNextVs27bLocalMemory2026: BlogPost = {
   },
   sections: [
     {
-      heading: 'TL;DR',
-      content: `**Qwen3.8-Flash-Next** shipped **August 26, 2026**: a **125B** main model plus **51B of n-gram embeddings** and a **4B MTP** module, with only **6B parameters active per token**. That 6B figure is why people claim it runs on **12GB of VRAM** — true, but misleading. Unsloth's own table puts the floor at **75GB of total memory** for the 1-bit build and **112GB** for 4-bit. Against **Qwen3.8-27B** (a 17.92GB file on one 24GB card) it wins **SWE-bench Pro by only 0.8 points** — but wins **DeepSWE 1.1 by 16.5**. Buy the disk only if you run long-horizon agent loops.`,
+      heading: "How much memory should you budget?",
+      content: "For the smallest build in [Unsloth’s guide](https://unsloth.ai/docs/models/qwen3.8-next), start with its 75 GB memory estimate. Other builds split the model differently. The [ISTA-DASLab IQ3_XXS release](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/blob/c67535ccaa71f61547bb323a2828d5298221d83e/README.md) lists 47 GB of resident weights and a 28.8 GB lookup table that can stay on disk. That makes a 75.8 GB download before any runtime overhead.\n\nA 12 GB card alone cannot hold that 47 GB shard. Even if the runtime can use the whole card for weights, another 35 GB has to live elsewhere. Reserve extra memory for the context cache, runtime and operating system. For a 24 GB card, test the 27B quantization first if you want to avoid paging.",
     },
     {
       heading:
@@ -64,7 +62,7 @@ License is **qwen-community-1.0**, not Apache 2.0 — worth reading before you b
 
 Unsloth recommends a **96GB** machine for the 1-bit build. The GGUF files themselves run **UD-IQ1_S at 72.5GB**, **UD-IQ4_XS at 93.7GB**, **UD-Q4_K_XL at 111GB**, and **BF16 at 354GB**.
 
-So both claims are true at once: you can hold the *active* working set in about 12GB of VRAM, and you still need a machine with 64–96GB of total memory plus a fast SSD. The n-gram table is the difference between those two numbers.
+The estimates above apply to those builds. For a split file, check whether the runtime can map the lookup table separately before budgeting host memory.
 
 [Atomic Chat](https://atomic.chat/blog/guides/how-to-run-qwen-3-8-flash-next-locally) published the clearest split I have seen, using quants built specifically to keep the table pageable:
 
@@ -74,7 +72,7 @@ So both claims are true at once: you can hold the *active* working set in about 
 | AD-4.27bpw-Q4_K_M-M64 | 92.9 GB | 54.5 GB | 38.4 GB |
 | AD-5.00bpw-Q5_K_M-M64 | 110.5 GB | 56.1 GB | 54.4 GB |
 
-The load this puts on the SSD is smaller than people expect. The table reads about **2.7 KB per token**, which at 36 tokens/sec is roughly **3 MB/sec of random reads** — trivial for any NVMe drive, and the reason mmap works here at all instead of thrashing.
+The size of each lookup and the size of a disk read can differ. At 2.7 KB per token and 36 tokens per second, the logical payload is about 97 KB/s. Page size, cache hits and read-ahead determine the actual SSD traffic.
 
 On a **64GB MacBook Pro M5 Max**, Atomic Chat measured **517.9 tok/s prompt processing (pp512)** and **36.0 tok/s generation (tg128)** with the table paged from disk. Their working llama.cpp invocation is short:
 
@@ -89,19 +87,13 @@ Their explicit warning: **keep mmap enabled, and do not pass \`--load-mode none\
     },
     {
       heading: 'Can you really run Qwen3.8-Flash-Next on 12GB of VRAM?',
-      content: `Yes, and it is still the wrong question.
+      content: `A 12 GB card can participate in a split deployment if the runtime supports CPU offload and the rest of the weights fit elsewhere. Active parameters measure computation per token. They cannot tell you how much storage a loaded model needs.
 
-The claim is real. Because only **6B parameters activate per token** and the **51B n-gram table** is explicitly designed to be paged, you can keep the resident working set — active experts, attention, and the KV cache for a modest context — inside about 12GB of GPU memory. Several r/LocalLLaMA reports run exactly that way on a single RTX 3090 with 64GB of system RAM behind it.
-
-What the headline omits is the other side of the ledger. That 12GB figure is the **VRAM** slice, not the **total memory** requirement. You still need:
-
-- **64GB of system RAM minimum**, 96GB recommended by Unsloth
-- **~85–93GB of free SSD** for a usable 4-bit-class build
-- an **NVMe drive**, not a spinning disk or a slow SATA SSD, because the table is read randomly
+For a quick check, record free VRAM before loading, peak host memory after the first long prompt and the time to first token on both a cold and warm run. Keep context length and concurrency fixed. If the machine swaps on the second request, shorten the context or try a smaller build before judging throughput.
 
 Compare that against Qwen3.8-27B, where the entire model is a **17.92GB** file that sits fully resident on the same 24GB card with room left for a 16K session. One of these is a download; the other is a hardware decision.
 
-So the accurate one-liner is: **Qwen3.8-Flash-Next fits in 12GB of VRAM, but not in a 32GB machine.** If someone quotes you the first half without the second, they have not run it.`,
+The useful comparison is the time to finish your task at a context length you actually use.`,
     },
     {
       heading: 'Where does Flash-Next actually beat the 27B?',
@@ -131,7 +123,7 @@ So the decision rule is narrower than "which model is better." It is: **do your 
 | Released | 2026-08-26 | 2026-08-14 | rolling |
 | License | qwen-community-1.0 | Apache 2.0 | proprietary API |
 | 4-bit file size | 111 GB (UD-Q4_K_XL) | **17.92 GB** | n/a |
-| Total memory floor | **75 GB** (1-bit) / 112 GB (4-bit) | ~24 GB VRAM | none |
+| Example memory budgets | **75 GB** (1-bit) / 112 GB (4-bit) | ~24 GB VRAM | none |
 | Runs on one 24GB GPU | No | **Yes** | n/a |
 | Context | 262K native → 1M | 262K | 200K–1M |
 | SWE-bench Pro | 62.5 | 61.7 | 70s |
@@ -145,7 +137,7 @@ Read the file-size row against the SWE-bench Pro row: **6.2× the disk for +0.8 
       heading: 'When should you skip Flash-Next and stay on the 27B?',
       content: `Most people reading this should stay on the 27B, and I want to be specific about why rather than hedge.
 
-**Skip it if your machine is under 64GB of total memory.** There is no clever quant below the floor. The 1-bit UD-IQ1_S build is 72.5GB on disk and wants 75GB of memory. A 32GB laptop is not "close" — it is a different weight class. The 27B's 17.92GB Q4 file is the model for that machine.
+**Choose a smaller model if the resident shard alone exceeds your budget.** On a 32 GB laptop the 47 GB example above is already too large, while a 17.92 GB 27B file leaves room to try a modest context.
 
 **Skip it if your tasks are single-file edits.** +0.8 on SWE-bench Pro will not be visible in your day. You will feel the 93GB download and the slower prefill on every session, and you will feel the +0.8 approximately never.
 
@@ -173,7 +165,7 @@ So I would not run Flash-Next as the front door. I would run it as the **deep ti
 - **Route by task shape, not by user.** Single-file edits, autocomplete, commit messages, quick Q&A go to Qwen3.8-27B on the 24GB card — fully resident, no paging, fast first token. Multi-turn agent loops, repo-wide refactors, and anything expected to exceed ~15 turns go to Flash-Next. That routing rule maps directly onto the +0.8 / +16.5 benchmark split, which is the only defensible reason to run two models at once.
 - **Pin the warm-up.** Fire a synthetic prompt at Flash-Next on boot and on a keepalive timer so the n-gram pages are in the page cache before a real request arrives. Measure cold p99 separately from warm p99 or your dashboards will lie to you.
 - **Budget the KV cache separately from the weights.** This is the same trap that bites people on the 27B: the hardware table covers weights only. At 262K context the KV cache is its own line item, and \`--cache-type-k q8_0 --cache-type-v q8_0\` is the cheapest lever before you start cutting context.
-- **Watch SSD wear, not SSD speed.** 3 MB/sec of reads is nothing for throughput, but it is continuous while the model is generating. On a consumer NVMe running an always-on agent, that is a component with a duty cycle you should be tracking. Reads are far kinder than writes — but "far kinder" is not "free" over a year of uptime.
+- **Measure paging.** Compare cold and warm request latency, disk reads and memory pressure during a realistic batch. A small average read rate can still hide stalls.
 - **Verify the license before it reaches a customer.** qwen-community-1.0, not Apache 2.0.
 
 The pattern I keep coming back to on client work is that local models rarely replace a cloud agent outright — they absorb the **high-volume, low-stakes** portion of the traffic, and the metered API keeps the hard tail. Flash-Next is unusual because it inverts that: it is the expensive-to-host tier that is *better at the hard tail*, and the 27B is the cheap one. If you are already running the 27B and your agent loops are dying at turn 20, Flash-Next is the specific fix. If they are not, the 93GB is a rounding error you will feel every single day for a benchmark delta you will never notice.
@@ -192,13 +184,9 @@ That is the same trade I walk clients through when we scope an [AI MVP in 6 week
 
 Measure the candidates against the same tasks and record peak memory alongside task success. A model that loads successfully has passed only the first check; the decision also needs evidence that it meets your workload and operating limits.
 
-My [freelance AI engineering service](/services/fractional-ai-engineer) covers model evaluation, routing, integration and a documented handover. Send the hardware, workload and acceptance criteria above to scope that work. For ongoing delivery inside your team on fixed days each week, see the [fractional forward deployed engineer engagement](/services/fractional-forward-deployed-engineer).
+My [freelance AI engineering service](/services/fractional-ai-engineer) covers model evaluation, routing, integration and a documented handover. Send the hardware, workload and acceptance criteria above to scope that work. If operators need to trial a local model against a live process, a [forward deployed engineer pilot](/services/forward-deployed-engineer) can cover the rollout decision. For recurring integration work, compare the [fractional FDE option](/services/fractional-forward-deployed-engineer).
 
 Related reading: [Qwen3.8-27B as your local coding agent](/notes/qwen3-8-27b-local-coding-agent-claude-code-2026) for the 24GB build this post compares against.`,
-    },
-    {
-      heading: 'Need help choosing and deploying a local model?',
-      content: 'Start with a representative workload and measure memory use, latency and task completion on the hardware you plan to deploy. A [freelance AI engineer](/services/fractional-ai-engineer) can own that evaluation and integration. If the model must connect to customer data and workflows inside your team, the [forward deployed engineer engagement](/services/forward-deployed-engineer) covers embedded delivery through production.',
     },
   ],
   cta: {

@@ -2,13 +2,12 @@ import type { BlogPost } from '@/types/blog';
 
 export const webmcpGuideBrowserAgentTools2026: BlogPost = {
     slug: 'webmcp-guide-browser-agent-tools-2026',
-  updated: "2026-09-29",
-    seoTitle: "WebMCP Guide: Browser Tools for AI Agents",
-    seoDescription: "Learn how WebMCP exposes website capabilities as tools for browser agents. Review integration patterns and where explicit tools help automation.",
+  updated: "2026-12-13",
+    seoTitle: "WebMCP vs MCP: Browser Tools for AI Agents",
+    seoDescription: "See how WebMCP exposes actions on a web page, when to use an MCP server instead and how to preserve a working form for browsers without tool support.",
     title: 'WebMCP Guide 2026: Turn Your Website Into Tools for Browser AI Agents',
     date: '2026-06-18',
-    excerpt:
-        'Google\'s WebMCP hit a public Chrome 149 origin trial this month, and it quietly changes how AI agents use your site: instead of scraping the DOM, your page hands the agent a typed list of things it can do. Here is the builder read — what WebMCP actually is, the exact document.modelContext API with copy-paste code, how it differs from MCP, the prompt-injection failure mode the tutorials skip, and whether you should ship it today (honest answer: register the API, gate the writes, wait on the trial).',
+    excerpt: "WebMCP lets a web page describe actions a browser agent can use. A Model Context Protocol server makes tools available to compatible clients beyond that page. A booking flow illustrates where each belongs.",
     readingTime: '11 min read',
     keywords: [
         'what is webmcp',
@@ -26,8 +25,8 @@ export const webmcpGuideBrowserAgentTools2026: BlogPost = {
     },
     sections: [
         {
-            heading: 'TL;DR',
-            content: `**WebMCP is a proposed browser standard that lets your website expose its features to AI agents as typed, callable tools — instead of forcing the agent to scrape your DOM.** It went from a behind-a-flag preview in **Chrome 146 (February 2026)** to a **public origin trial in Chrome 149 (June 2026), running through Chrome 156** ([Chrome for Developers](https://developer.chrome.com/docs/ai/webmcp)). You register tools on \`document.modelContext\` with a name, a JSON Schema, and an \`execute\` function. It is **complementary to MCP, not a replacement** — WebMCP is for the live tab, MCP is for your backend. Should you ship it? Register the API now, gate every state-changing tool behind a confirmation, and treat the spec as still-moving until the trial ends.`,
+            heading: "Where should a booking tool live?",
+            content: "For a visitor already on a booking page, a WebMCP tool could fill in the date and party size, then show available slots. Keep the regular form working in browsers without support. Let the visitor confirm the selected slot before creating the reservation.\n\nFor a support assistant that needs availability without opening the page, consider a server integration. Both paths should use the same booking rules and check availability again at confirmation. See [MCP integration consulting](/services/mcp-integration-consultant) for the server-side scope.",
         },
         {
             heading: 'WebMCP Guide 2026: Turn Your Website Into Tools for Browser AI Agents',
@@ -183,14 +182,14 @@ The agent proposes; the human disposes. For any tool touching money or identity,
 **Should I add WebMCP to my site now?** Prototype yes, depend-on-it no. It is Chrome-only, the spec is still moving, and agent adoption is early. Register the API as progressive enhancement, gate every state-changing tool behind a user confirmation, and keep the site fully functional without it.`,
         },
         {
-            heading: 'Building an agent-ready product?',
-            content: `WebMCP is the easy 20% — \`registerTool\` is a weekend. The hard 80% is the judgment: which actions are safe to expose, where the confirmation gates go, how WebMCP and an [MCP server](/notes/spring-boot-mcp) split the work, and how to ship it as progressive enhancement that does not break for the 95% of users who are not on a browser agent yet.
+            heading: 'What should go in the integration brief?',
+            content: `List the actions a person can perform in the current interface. For each action, specify what the agent can prepare, what needs confirmation and what the application must verify at submission. Test the same journey with browser tools disabled.
 
-That is the part I do. If you are making a product agent-ready and want the version that is secure by design — not the demo that leaks the user's session — I ship production AI integrations in six weeks: [the 6-week MVP](/services/6-week-mvp). If you need someone embedded to own the whole agent stack end to end, that is [hire a founding engineer](/services/hire-founding-engineer-india). And if it is a conversational or assistant layer specifically, see [AI chatbot development](/services/ai-chatbot-development).`,
+If several clients need the same operation, review the [Spring Boot MCP example](/notes/spring-boot-mcp) and the [server integration scope](/services/mcp-integration-consultant). If the project includes a conversational interface, see [AI chatbot development](/services/ai-chatbot-development).`,
         },
     ],
     cta: {
-        text: 'Make your product agent-ready in 6 weeks',
-        href: '/services/6-week-mvp',
+        text: 'Discuss an MCP integration',
+        href: '/services/mcp-integration-consultant',
     },
 };
