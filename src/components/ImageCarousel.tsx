@@ -15,15 +15,15 @@ export default function ImageCarousel({ images, projectName }: ImageCarouselProp
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isZoomed, setIsZoomed] = useState(false);
 
-    if (!images || images.length === 0) return null;
+    const count = images?.length ?? 0;
 
     const goToPrevious = useCallback(() => {
-        setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-    }, [images.length]);
+        setCurrentIndex((prev) => (prev === 0 ? count - 1 : prev - 1));
+    }, [count]);
 
     const goToNext = useCallback(() => {
-        setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-    }, [images.length]);
+        setCurrentIndex((prev) => (prev === count - 1 ? 0 : prev + 1));
+    }, [count]);
 
     const goToSlide = (index: number) => {
         setCurrentIndex(index);
@@ -56,6 +56,9 @@ export default function ImageCarousel({ images, projectName }: ImageCarouselProp
             document.body.style.overflow = "";
         };
     }, [isZoomed]);
+
+    // Below the hooks: React needs the same hooks to run on every render.
+    if (count === 0) return null;
 
     return (
         <>

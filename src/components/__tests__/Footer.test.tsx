@@ -4,9 +4,9 @@ import Footer from '../Footer';
 import type { CommonDictionary } from '@/lib/i18n';
 
 jest.mock('next/link', () => {
-  return ({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: unknown }) => (
-    <a href={href} {...props}>{children}</a>
-  );
+  return function Link({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: unknown }) {
+    return <a href={href} {...props}>{children}</a>;
+  };
 });
 
 jest.mock('@/lib/supabase', () => ({

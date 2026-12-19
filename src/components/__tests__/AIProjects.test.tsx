@@ -4,16 +4,16 @@ import AIProjects from '../AIProjects';
 import type { HomeDictionary } from '@/lib/i18n';
 
 jest.mock('next/link', () => {
-  return ({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: unknown }) => (
-    <a href={href} {...props}>{children}</a>
-  );
+  return function Link({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: unknown }) {
+    return <a href={href} {...props}>{children}</a>;
+  };
 });
 
 jest.mock('next/image', () => {
-  return (props: { src: string; alt: string; [key: string]: unknown }) => (
+  return function Image({ alt, ...props }: { src: string; alt: string; [key: string]: unknown }) {
     // eslint-disable-next-line @next/next/no-img-element
-    <img {...props} />
-  );
+    return <img alt={alt} {...props} />;
+  };
 });
 
 const mockDict: HomeDictionary = {

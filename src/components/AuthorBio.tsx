@@ -1,8 +1,5 @@
 import Link from "next/link";
 
-interface AuthorBioProps {
-}
-
 export default function AuthorBio() {
     return (
         <aside
