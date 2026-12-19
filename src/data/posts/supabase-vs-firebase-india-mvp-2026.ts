@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const supabaseVsFirebaseIndiaMvp2026: BlogPost = {
   slug: 'supabase-vs-firebase-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "Supabase vs Firebase: India MVP Costs (2026)",
   seoDescription: "Compare Supabase and Firebase for an India MVP. Work through costs at 10,000 monthly active users and review database and platform tradeoffs.",
   title: 'Supabase vs Firebase for Indian MVPs in 2026 — Real Cost on 10K MAU',

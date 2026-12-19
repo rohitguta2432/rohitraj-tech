@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const sakanaFuguOrchestrationModelGuide2026: BlogPost = {
     slug: 'sakana-fugu-orchestration-model-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Sakana Fugu: LLM Orchestration Guide",
     seoDescription: "Explore Sakana Fugu as an orchestration model for other LLMs. Review how model coordination works and when it may fit an agent application.",
     title: 'Sakana Fugu: The Orchestration Model That Commands Other LLMs (2026)',

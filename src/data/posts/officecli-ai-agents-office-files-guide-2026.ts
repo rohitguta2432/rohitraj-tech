@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const officecliAiAgentsOfficeFilesGuide2026: BlogPost = {
     slug: 'officecli-ai-agents-office-files-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "OfficeCLI: Office Files for AI Agents",
     seoDescription: "Explore OfficeCLI for AI agents working with Word, Excel and PowerPoint. Review document control, integration and practical workflow choices.",
     title: 'OfficeCLI: Give AI Agents Real Control of Word, Excel & PowerPoint (2026 Guide)',

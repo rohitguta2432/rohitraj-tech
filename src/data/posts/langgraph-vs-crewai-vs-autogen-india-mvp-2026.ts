@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const langgraphVsCrewaiVsAutogenIndiaMvp2026: BlogPost = {
   slug: 'langgraph-vs-crewai-vs-autogen-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "LangGraph vs CrewAI vs AutoGen for MVPs",
   seoDescription: "Compare LangGraph, CrewAI and AutoGen for multi-agent MVPs. Review orchestration, production pitfalls and cost tradeoffs for an India startup.",
   title: 'LangGraph vs CrewAI vs AutoGen: Which Multi-Agent Framework Wins for India MVPs in 2026',

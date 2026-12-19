@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const openrouterVsLitellmVsPortkeyIndiaMvp2026: BlogPost = {
   slug: 'openrouter-vs-litellm-vs-portkey-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "OpenRouter vs LiteLLM vs Portkey (2026)",
   seoDescription: "Compare OpenRouter, LiteLLM and Portkey for an AI MVP. Review model routing, hosting and cost tradeoffs before choosing an LLM gateway.",
   title: 'OpenRouter vs LiteLLM vs Portkey: Which LLM Gateway for Your AI MVP? (2026)',

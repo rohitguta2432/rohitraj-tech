@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const claudeCodePluginsContextEngineering2026: BlogPost = {
   slug: 'claude-code-plugins-context-engineering-2026',
-  updated: "2026-09-29",
   seoTitle: "Claude Code Plugins and Context Engineering",
   seoDescription: "Explore Claude Code plugins for context engineering. Review how instructions, tools and reusable workflows fit into a maintainable agent setup.",
   title: 'Claude Code Plugins in 2026: The Context-Engineering Stack Indie Devs Are Actually Installing',

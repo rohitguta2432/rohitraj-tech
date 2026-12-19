@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const geminiCliToAntigravityMigrationAlternatives2026: BlogPost = {
   slug: 'gemini-cli-to-antigravity-migration-alternatives-2026',
-  updated: "2026-09-29",
   seoTitle: "Gemini CLI to Antigravity: Migration Guide",
   seoDescription: "Review migration from Gemini CLI to Antigravity CLI and alternative coding tools. Plan workflow changes before replacing an established setup.",
   title: 'Gemini CLI Shuts Down June 18, 2026: Antigravity CLI Migration + 4 Alternatives Worth Switching To',

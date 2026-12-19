@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const deepseekVsClaudeVsGptIndiaMvpCost2026: BlogPost = {
   slug: 'deepseek-vs-claude-vs-gpt-india-mvp-cost-2026',
-  updated: "2026-09-29",
   seoTitle: "DeepSeek vs Claude vs GPT: MVP API Cost",
   seoDescription: "Compare DeepSeek, Claude and GPT API costs for an MVP. Review workload assumptions and model tradeoffs when budgeting production inference.",
   title: 'DeepSeek V4 Pro vs Claude Sonnet 4.6 vs GPT-5.5: The Real MVP Cost in 2026',

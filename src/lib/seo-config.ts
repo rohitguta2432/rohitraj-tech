@@ -432,6 +432,8 @@ export function createPageMetadata(
         metaDescription?: string;
         /** Kept for call-site compatibility; the site is English-only at bare paths now. */
         translated?: boolean;
+        /** Publication and revision dates, for pages that are articles. */
+        article?: { published: string; updated?: string };
     } = {}
 ): Metadata {
     // path is the route, e.g. '/about' or '/projects'
@@ -458,7 +460,13 @@ export function createPageMetadata(
             title: brandedTitle,
             description: metaDesc,
             url: canonical,
-            type: path.startsWith('/notes/') ? 'article' : 'website',
+            ...(path.startsWith('/notes/')
+                ? {
+                    type: 'article' as const,
+                    publishedTime: options.article?.published,
+                    modifiedTime: options.article?.updated ?? options.article?.published,
+                }
+                : { type: 'website' as const }),
             siteName: SITE_CONFIG.name,
             locale: SITE_CONFIG.locale,
             ...(!options.ownCard && {

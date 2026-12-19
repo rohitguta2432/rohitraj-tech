@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const claudeCodeAgentsMdVsClaudeMdPrecedence2026: BlogPost = {
   slug: "claude-code-agents-md-vs-claude-md-precedence-2026",
-  updated: "2026-09-29",
   seoTitle: "Claude Code: AGENTS.md vs CLAUDE.md (2026)",
   seoDescription: "Learn which instruction files Claude Code loads, how AGENTS.md differs from CLAUDE.md, and how to avoid conflicting repository instructions.",
   title: "Claude Code and AGENTS.md in 2026: Which Instruction File Actually Loads",

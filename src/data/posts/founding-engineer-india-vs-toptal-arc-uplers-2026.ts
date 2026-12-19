@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const foundingEngineerIndiaVsToptalArcUplers2026: BlogPost = {
   slug: 'founding-engineer-india-vs-toptal-arc-uplers-2026',
-  updated: "2026-09-29",
   seoTitle: "Founding Engineer in India vs Toptal, Arc, Uplers",
   seoDescription: "Compare hiring a founding engineer directly in India with Toptal, Arc and Uplers. Review cost, accountability and how each engagement works.",
   title: 'Hire a Founding Engineer in India — Direct vs Toptal, Arc, Uplers in 2026',

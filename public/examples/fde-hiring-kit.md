@@ -2,7 +2,7 @@
 
 Three templates for hiring a forward deployed engineer (FDE): a job description, an interview scorecard and a paid work-sample brief. Copy them, replace every bracketed field and delete what does not apply. They are planning templates, not legal or employment advice, and they contain no salary or market data. Have your own counsel review any contract, employment or contractor terms.
 
-Read the guide these templates support: [How to hire a forward deployed engineer](/notes/forward-deployed-engineer-hiring-process-2026).
+Read the guide these templates support: [How to hire a forward deployed engineer](/notes/what-does-a-forward-deployed-engineer-do-2026#how-companies-hire-forward-deployed-engineers).
 
 ## 1. Job description
 

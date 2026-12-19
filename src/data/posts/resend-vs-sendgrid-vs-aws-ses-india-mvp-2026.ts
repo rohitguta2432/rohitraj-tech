@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const resendVsSendgridVsAwsSesIndiaMvp2026: BlogPost = {
   slug: 'resend-vs-sendgrid-vs-aws-ses-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "Resend vs SendGrid vs AWS SES: Cost Guide",
   seoDescription: "Compare Resend, SendGrid and AWS SES for transactional email. Review costs, operations and integration effort for an India MVP.",
   title: 'Resend vs SendGrid vs AWS SES for India MVPs in 2026 — Real Cost on 10K Transactional Emails',

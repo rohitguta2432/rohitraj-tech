@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const primeAgentRlmContinualHarnessGuide2026: BlogPost = {
   slug: 'prime-agent-rlm-continual-harness-guide-2026',
-  updated: "2026-09-29",
   seoTitle: "Prime Agent: RLM and Continual Harness Guide",
   seoDescription: "Explore Prime Agent's RLM and continual harness approach. Learn where it fits, what it adds and when a simpler agent workflow is enough.",
   title:

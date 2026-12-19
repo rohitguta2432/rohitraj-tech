@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const runDiffusionGemmaLocallyVllm2026: BlogPost = {
     slug: 'run-diffusiongemma-locally-vllm-rtx5090-2026',
-  updated: "2026-09-29",
     seoTitle: "Run DiffusionGemma Locally with vLLM",
     seoDescription: "Set up DiffusionGemma locally with vLLM. Review GPU requirements and serving considerations for RTX 5090 and H100 deployments.",
     title: 'How to Run DiffusionGemma Locally: A vLLM Serving Guide for RTX 5090 and H100 (2026)',

@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const supabaseRlsProductionBugsNeedRealEngineer2026: BlogPost = {
   slug: 'supabase-rls-production-bugs-need-real-engineer-2026',
-  updated: "2026-09-29",
   seoTitle: "Supabase RLS: Five Production Bugs to Fix",
   seoDescription: "Review five Supabase row-level security pitfalls in AI-built apps. Learn what to check before trusting production access controls with user data.",
   title: 'Your Supabase RLS Just Leaked Production Data — The 5 Bugs Every Vibe-Coded App Hits in 2026',

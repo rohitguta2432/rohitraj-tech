@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const whatsappBusinessApiIntegrationGuideIndia: BlogPost = {
   slug: 'whatsapp-business-api-integration-guide-india',
-  updated: "2026-09-29",
   seoTitle: "WhatsApp Business API Integration in India",
   seoDescription: "Integrate the WhatsApp Business API into an Indian startup's workflow. Review architecture and practical considerations for business messaging.",
   title: 'WhatsApp Business API Integration Guide for Indian Startups',

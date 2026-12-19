@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const aiAgentMemoryVsContextWindow2026: BlogPost = {
     slug: 'ai-agent-memory-vs-context-window-2026',
-  updated: "2026-09-29",
     seoTitle: "AI Agent Memory vs Context Window Explained",
     seoDescription: "Understand the difference between an agent's memory and its context window. Learn when persistence, retrieval and a larger prompt each help.",
     title: "AI Agent Memory vs Context Window: Why a Bigger Window Isn't Memory (2026)",

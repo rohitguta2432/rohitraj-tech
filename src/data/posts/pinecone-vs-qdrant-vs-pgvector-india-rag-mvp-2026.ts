@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const pineconeVsQdrantVsPgvectorIndiaRagMvp2026: BlogPost = {
   slug: 'pinecone-vs-qdrant-vs-pgvector-india-rag-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "Pinecone vs Qdrant vs pgvector for RAG",
   seoDescription: "Compare Pinecone, Qdrant and pgvector for a RAG MVP. Review hosting, retrieval and operating costs before choosing a vector database.",
   title: 'Pinecone vs Qdrant vs pgvector — Which Vector DB for India RAG MVP (2026)',

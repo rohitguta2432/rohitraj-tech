@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const safariMcpServerWebDebuggingGuide2026: BlogPost = {
     slug: 'safari-mcp-server-web-debugging-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Safari MCP Server: Web Debugging Guide",
     seoDescription: "Compare Safari MCP debugging tools and their integration approaches. Learn how to connect browser inspection to an agent-assisted workflow.",
     title: 'Safari MCP Server: Apple\'s Official Debugger vs the Community Tools (2026 Guide)',

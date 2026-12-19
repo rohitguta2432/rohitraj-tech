@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const iBuiltMultiTenantSaasAlone12ModuleSpringBoot: BlogPost = {
   slug: 'i-built-multi-tenant-saas-alone-12-module-spring-boot',
-  updated: "2026-09-29",
   seoTitle: "Building a 12-Module SaaS as a Solo Engineer",
   seoDescription: "Explore the architecture behind a solo-built, 12-module SaaS platform. Review boundaries and engineering choices that make the system manageable.",
   title: 'I Built a 12-Module Multi-Tenant SaaS Platform Alone. Here\'s the Architecture That Made It Possible.',

@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const vercelVsRailwayVsHetznerIndiaMvpHosting2026: BlogPost = {
   slug: 'vercel-vs-railway-vs-hetzner-india-mvp-hosting-2026',
-  updated: "2026-09-29",
   seoTitle: "Vercel vs Railway vs Hetzner: India MVP Hosting",
   seoDescription: "Compare Vercel, Railway and Hetzner for an India MVP. Review hosting costs, latency and operational effort for your application stack.",
   title: 'Vercel vs Railway vs Hetzner — India MVP Hosting Cost & Latency (2026)',

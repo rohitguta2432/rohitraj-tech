@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const microsoftAgentFrameworkVsLangGraphCrewai2026: BlogPost = {
     slug: 'microsoft-agent-framework-vs-langgraph-crewai-2026',
-  updated: "2026-09-29",
     seoTitle: "Microsoft Agent Framework vs LangGraph vs CrewAI",
     seoDescription: "Compare Microsoft Agent Framework, LangGraph and CrewAI. Review orchestration choices and migration considerations for existing AutoGen work.",
     title: 'Microsoft Agent Framework vs LangGraph vs CrewAI: Which to Use Now That AutoGen Is Dead (2026)',

@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const ornith1SelfImprovingCodingModelGuide2026: BlogPost = {
     slug: 'ornith-1-self-improving-coding-model-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Ornith-1.0: Open Coding Model Guide (2026)",
     seoDescription: "Explore Ornith-1.0 and its self-improving coding model approach. Review the model's workflow and practical considerations for developers.",
     title: 'Ornith-1.0: The Self-Improving Open-Source Coding Model, Tested (2026)',

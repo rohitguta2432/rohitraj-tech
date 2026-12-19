@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const aiNewsApril2026WhatFoundersShouldBuild: BlogPost = {
   slug: 'ai-news-april-2026-what-founders-should-build',
-  updated: "2026-09-29",
   seoTitle: "April 2026 AI News: What Founders Can Build",
   seoDescription: "Review seven AI developments from April 2026 through a founder's lens. Explore which changes create useful opportunities for products and MVPs.",
   title: 'April 2026 AI News Decoded: 7 Stories That Actually Change What Founders Should Build',

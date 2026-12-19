@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 import { getRelatedWork } from "@/lib/related-work";
 import { getRelatedPosts } from "@/lib/related-posts";
 import { getPostTopics } from "@/data/blog-topics";
+import { formatDate } from "@/lib/format-date";
 
 const LOCALE_PREFIX_RE = /^\/(en|hi|fr|de|ar)\//;
 const stripLocalePrefix = (path: string) => path.replace(LOCALE_PREFIX_RE, '/');
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
                 // post-specific visual instead of the generic site OG image.
                 image: post.coverImage,
                 translated: false,
+                article: { published: post.date, updated: post.updated },
             }
         ),
         keywords: post.keywords,
@@ -345,13 +347,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                             Rohit Raj
                         </Link>
                         <span>·</span>
-                        <time dateTime={post.date}>
-                            {new Date(post.date).toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            })}
-                        </time>
+                        <span>
+                            Published <time dateTime={post.date}>{formatDate(post.date, 'long')}</time>
+                        </span>
+                        {post.updated && (
+                            <>
+                                <span>·</span>
+                                <span>
+                                    Updated <time dateTime={post.updated}>{formatDate(post.updated, 'long')}</time>
+                                </span>
+                            </>
+                        )}
                         <span>·</span>
                         <span>{post.readingTime}</span>
                     </div>

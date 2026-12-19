@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import ProofMark from "@/components/brand/ProofMark";
 import Reveal from "@/components/Reveal";
 import WorkReel, { type ReelItem } from "@/components/WorkReel";
+import { formatDate } from "@/lib/format-date";
 
 /**
  * The shipped-work index.
@@ -28,6 +29,8 @@ export type Row = {
     descriptor: string;
     note: string;
     stack: string[];
+    /** Articles show these, each named, in place of a stack. */
+    dates?: { published: string; updated?: string };
     href: string;
     liveUrl?: string;
     repoUrl?: string;
@@ -108,6 +111,16 @@ export function IndexRow({ row, n }: { row: Row; n: number }) {
                 {row.stack.map((t) => (
                     <span key={t}>{t}</span>
                 ))}
+                {row.dates && (
+                    <span>
+                        Published <time dateTime={row.dates.published}>{formatDate(row.dates.published)}</time>
+                    </span>
+                )}
+                {row.dates?.updated && (
+                    <span>
+                        Updated <time dateTime={row.dates.updated}>{formatDate(row.dates.updated)}</time>
+                    </span>
+                )}
             </span>
 
             <span className="widx-links">

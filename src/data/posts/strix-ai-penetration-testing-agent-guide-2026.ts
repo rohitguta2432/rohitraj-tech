@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const strixAiPenetrationTestingAgentGuide2026: BlogPost = {
     slug: 'strix-ai-penetration-testing-agent-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Strix: Open-Source AI Pentesting Agent Guide",
     seoDescription: "Review Strix as an AI penetration-testing agent for authorized environments. Explore its workflow, evidence gathering and validation approach.",
     title: 'Strix: The Open-Source AI Pentester That Proves Every Bug (2026 Guide)',

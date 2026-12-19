@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const foundingEngineerVsLovableWhenToHire2026: BlogPost = {
   slug: 'founding-engineer-vs-lovable-when-to-hire-2026',
-  updated: "2026-09-29",
   seoTitle: "Founding Engineer vs Lovable: When to Hire",
   seoDescription: "Compare a founding engineer with Lovable for an early-stage product. Review cost, ownership and the work needed beyond the first prototype.",
   title: 'Founding Engineer vs Lovable in 2026 — When $180K Beats $25/mo',

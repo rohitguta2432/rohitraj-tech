@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const baiduUnlimitedOcrOpenModelGuide2026: BlogPost = {
     slug: 'baidu-unlimited-ocr-open-model-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Baidu Unlimited-OCR: Long Document Guide",
     seoDescription: "Explore Baidu Unlimited-OCR for long documents. Review its approach to multi-page extraction and the tradeoffs of running an open OCR model.",
     title: 'Baidu Unlimited-OCR: The Open-Source Model That Reads 40+ Page Documents in One Pass (2026)',

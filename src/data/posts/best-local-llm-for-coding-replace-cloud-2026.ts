@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const bestLocalLlmForCodingReplaceCloud2026: BlogPost = {
     slug: 'best-local-llm-for-coding-replace-cloud-2026',
-  updated: "2026-09-29",
     seoTitle: "Best Local LLM for Coding: A 2026 Guide",
     seoDescription: "Choose a local LLM for coding by hardware, workflow and task difficulty. Compare local deployment tradeoffs with hosted Claude and GPT models.",
     title: "Best Local LLM for Coding in 2026: When It Actually Replaces Claude and GPT",

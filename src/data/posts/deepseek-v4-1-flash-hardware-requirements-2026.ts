@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const deepseekV41FlashHardwareRequirements2026: BlogPost = {
   slug: 'deepseek-v4-1-flash-hardware-requirements-2026',
-  updated: "2026-09-29",
   seoTitle: "DeepSeek V4.1 Flash: Hardware Requirements",
   seoDescription: "Understand DeepSeek V4.1 Flash hardware requirements, including total model memory, active parameters and practical local deployment limits.",
   title:

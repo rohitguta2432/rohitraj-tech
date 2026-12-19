@@ -6,7 +6,7 @@ export const hireTechnicalCofounderIndia2026: BlogPost = {
   seoDescription: "Review costs, equity and alternatives when hiring a technical co-founder in India. Decide what technical ownership your startup needs first.",
   title: 'Hire Technical Co-Founder India 2026 — Cost, Equity, Alternative',
   date: '2026-05-01',
-  updated: "2026-09-29",
+  updated: "2026-05-16",
   excerpt:
     'Technical co-founders in India cost 25-50% equity and 6-12 months to find. Here are the 2026 numbers, the 4-year dilution math, and the contrarian case that most pre-seed founders should hire a senior contractor first and a co-founder never.',
   readingTime: '11 min read',

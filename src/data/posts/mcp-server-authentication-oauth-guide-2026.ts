@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const mcpServerAuthenticationOauthGuide2026: BlogPost = {
     slug: 'mcp-server-authentication-oauth-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "MCP Authentication: OAuth 2.1 Guide (2026)",
     seoDescription: "Build MCP server authentication with OAuth 2.1. Review enterprise authorization, token handling and the security boundaries your server needs.",
     title: 'MCP Server Authentication in 2026: OAuth 2.1, Zero-Touch Enterprise OAuth, and What to Actually Ship',

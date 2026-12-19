@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const fdeVsSolutionsEngineerVsConsultant2026: BlogPost = {
   slug: "fde-vs-solutions-engineer-vs-consultant-2026",
-  updated: "2026-09-29",
   seoTitle: "FDE vs Solutions Engineer vs Consultant (2026)",
   seoDescription: "Compare forward deployed engineers, solutions engineers and consultants by responsibilities, deliverables and the work your team needs done.",
   title: "Forward Deployed Engineer vs Solutions Engineer vs Consultant: Who Do You Actually Need in 2026?",

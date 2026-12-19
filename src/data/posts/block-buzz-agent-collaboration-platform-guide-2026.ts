@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const blockBuzzAgentCollaborationPlatformGuide2026: BlogPost = {
     slug: 'block-buzz-agent-collaboration-platform-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "Block Buzz: Self-Hosted Agent Workspace Guide",
     seoDescription: "Explore Block's Buzz as a shared workspace for AI agents. Review self-hosting, coordination and how agent activity becomes visible to a team.",
     title: "Block's Buzz (2026 Guide): Self-Host the Workspace Where AI Agents Are Teammates, Not Bots",

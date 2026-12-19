@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const clerkVsSupabaseAuthVsBetterAuthIndia2026: BlogPost = {
   slug: 'clerk-vs-supabase-auth-vs-better-auth-india-2026',
-  updated: "2026-09-29",
   seoTitle: "Clerk vs Supabase Auth vs Better Auth (2026)",
   seoDescription: "Compare Clerk, Supabase Auth and Better Auth for an India MVP. Review pricing, integration and the tradeoffs of managed versus self-hosted auth.",
   title: 'Clerk vs Supabase Auth vs Better-Auth — Which to Pick for India MVP (2026)',

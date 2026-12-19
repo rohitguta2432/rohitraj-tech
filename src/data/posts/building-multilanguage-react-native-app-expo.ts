@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const buildingMultilanguageReactNativeAppExpo: BlogPost = {
   slug: 'building-multilanguage-react-native-app-expo',
-  updated: "2026-09-29",
   seoTitle: "Multi-Language React Native App with Expo",
   seoDescription: "Explore SanatanApp's multi-language React Native architecture with Expo. Review localization, content organization and mobile implementation choices.",
   title: 'Building a Multi-Language React Native App with Expo SDK 52 — SanatanApp Architecture',

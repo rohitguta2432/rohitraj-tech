@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const foundingEngineerVsFractionalCto: BlogPost = {
   slug: 'founding-engineer-vs-fractional-cto',
-  updated: "2026-09-29",
   seoTitle: "Founding Engineer vs Fractional CTO (2026)",
   seoDescription: "Compare a founding engineer and a fractional CTO. Decide whether your startup needs hands-on product delivery, technical leadership or both.",
   title: 'Founding Engineer vs Fractional CTO in 2026 — Which One Does Your Startup Actually Need?',

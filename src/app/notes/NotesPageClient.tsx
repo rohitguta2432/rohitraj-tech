@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { IndexRow, type Row } from "@/components/WorkIndex";
-import { formatMonth, splitTitle } from "@/components/WritingIndex";
+import { splitTitle } from "@/components/WritingIndex";
 import { blogSummaries } from "@/data/blog-summaries.generated";
 import { blogTopics } from "@/data/blog-topics";
 import type { CommonDictionary } from "@/lib/i18n";
@@ -26,7 +26,8 @@ export default function NotesPageClient({ commonDict }: NotesPageClientProps) {
             name,
             descriptor: descriptor || post.excerpt.split(/\.\s/)[0],
             note: post.readingTime,
-            stack: [formatMonth(post.updated ?? post.date)],
+            stack: [],
+            dates: { published: post.date, updated: post.updated },
             href: `/notes/${post.slug}`,
         };
     });
@@ -91,7 +92,8 @@ export default function NotesPageClient({ commonDict }: NotesPageClientProps) {
                 </section>
 
                 <section aria-labelledby="all-articles-heading" style={{ padding: 0 }}>
-                    <h2 id="all-articles-heading" style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>All articles</h2>
+                    <h2 id="all-articles-heading" style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>All articles</h2>
+                    <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>Newest first, by publication date. An update date means the article itself was revised.</p>
                     <ol className="widx-list notes-index">
                         {rows.map((row, i) => (
                             <IndexRow key={row.id} row={row} n={i + 1} />

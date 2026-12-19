@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const cloudflareComputerVsSandboxAgentGuide2026: BlogPost = {
   slug: 'cloudflare-computer-vs-sandbox-agent-guide-2026',
-  updated: "2026-09-29",
   seoTitle: "Cloudflare Computer vs Sandbox for AI Agents",
   seoDescription: "Compare Cloudflare Computer and Sandbox for AI agent execution. Choose a runtime based on isolation, tooling and the tasks your agent performs.",
   title:

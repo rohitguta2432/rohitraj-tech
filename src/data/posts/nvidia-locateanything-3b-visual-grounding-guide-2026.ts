@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const nvidiaLocateAnything3bVisualGroundingGuide2026: BlogPost = {
     slug: 'nvidia-locateanything-3b-visual-grounding-guide-2026',
-  updated: "2026-09-29",
     seoTitle: "NVIDIA LocateAnything-3B: Grounding Guide",
     seoDescription: "Explore NVIDIA LocateAnything-3B for visual grounding. Review its approach, benchmark claims and fit for screenshot and image-based agent tasks.",
     title: 'NVIDIA LocateAnything-3B: The Open Visual Grounding Model That Beats YOLO (2026 Guide)',

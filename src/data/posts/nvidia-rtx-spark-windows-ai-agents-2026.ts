@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const nvidiaRtxSparkWindowsAiAgents2026: BlogPost = {
     slug: 'nvidia-rtx-spark-windows-ai-agents-2026',
-  updated: "2026-09-29",
     seoTitle: "NVIDIA RTX Spark: Windows AI Agent Guide",
     seoDescription: "Explore NVIDIA RTX Spark and Windows for local AI agents. Review hardware implications and the practical limits of desktop inference workflows.",
     title: 'NVIDIA RTX Spark + Windows: What Microsoft’s Local-AI Superchip Means for Developers (2026)',

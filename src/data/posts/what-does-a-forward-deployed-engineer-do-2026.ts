@@ -2,13 +2,13 @@ import type { BlogPost } from '@/types/blog';
 
 export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   slug: 'what-does-a-forward-deployed-engineer-do-2026',
-  updated: "2026-12-13",
-  seoTitle: "What Is a Forward Deployed Engineer? FDE Role",
-  seoDescription: "A forward deployed engineer builds software with customers. See an example workflow, compare roles and learn when to hire an FDE.",
+  updated: "2026-12-19",
+  seoTitle: "What Is a Forward Deployed Engineer (FDE)? Role and Skills",
+  seoDescription: "A forward deployed engineer (FDE) builds, deploys and supports software inside a customer's own systems. See the role, skills, examples and when to hire one.",
   title: 'What Is a Forward Deployed Engineer? Role, Skills and When to Hire One',
   date: '2026-09-05',
-  excerpt: "A forward deployed engineer (FDE) works directly with a customer to build, deploy and support software in their environment. The job combines observing how people work, writing integrations and checking that the result works under real operating conditions.",
-  readingTime: '14 min read',
+  excerpt: "A forward deployed engineer (FDE) is a software engineer who works with one customer, inside that customer's systems, to build, deploy and support the software they need. The job combines watching how people work, writing integrations and checking that the result holds up under real operating conditions.",
+  readingTime: '15 min read',
   keywords: [
     'forward deployed engineer',
     'what is a forward deployed engineer',
@@ -36,16 +36,47 @@ export const whatDoesAForwardDeployedEngineerDo2026: BlogPost = {
   },
   sections: [
     {
-      heading: "What does an FDE do on a typical project?",
-      content: "Suppose a distributor receives orders by email. An FDE watches a buyer match a PDF to the catalogue, learns when a substitution needs approval and connects a draft order to the inventory system. During the pilot, the buyer checks any mismatches. The engineer tracks corrections and tests how to resume manual entry if the integration fails.\n\nIf you need someone to own that rollout, see the [forward deployed engineer pilot](/services/forward-deployed-engineer). If your product team already has a clear specification for extracting line items, a [freelance AI engineer](/services/fractional-ai-engineer) can deliver that feature separately.",
-    },
-    {
       heading: 'What is a forward deployed engineer?',
-      content: `By [Rohit Raj](/about) — AI Consultant · Forward Deployed Engineer · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
+      content: `A **forward deployed engineer (FDE)** is a software engineer who builds, deploys and supports software for one customer, inside that customer's systems. A product engineer builds one capability for many customers. An FDE combines many capabilities to solve one customer's problem.
+
+In practice, an FDE:
+
+- watches how the work is done today and agrees on one outcome to improve
+- writes the integrations, data handling and permission checks that the customer's systems need
+- releases the software in the customer's environment, then hands over the code, tests and a runbook
+
+By [Rohit Raj](/about) — AI Consultant · Forward Deployed Engineer · [LinkedIn](https://www.linkedin.com/in/rohitraj2/)
 
 The word **deployed** describes where the engineer works in the delivery process. An FDE can join remotely and still spend most of the week working directly with a customer’s users, data and engineering team. A good job description names the users, the systems involved and who supports the deployment after launch.
 
 The title is strongly associated with Palantir. Its [description of software engineering and forward deployed engineering](https://www.palantir.com/careers/students-and-early-talent/) distinguishes engineers building a capability for many customers from engineers combining capabilities to solve a particular customer's problem. That is a useful starting point; read an actual job or engagement description to understand the scope, travel, customer contact and production responsibilities.`,
+    },
+    {
+      heading: 'What does an FDE do on a typical project?',
+      content: `Take a distributor that receives orders by email, as an illustration. An FDE watches a buyer match a PDF to the catalogue, learns when a substitution needs approval and connects a draft order to the inventory system. During the pilot, the buyer checks any mismatches. The engineer tracks corrections and tests how to resume manual entry if the integration fails.
+
+If you need someone to own that rollout, see the [forward deployed engineer pilot](/services/forward-deployed-engineer). If your product team already has a clear specification for extracting line items, a [freelance AI engineer](/services/fractional-ai-engineer) can deliver that feature separately.`,
+    },
+    {
+      id: 'fde-examples',
+      heading: 'Examples from my own projects that you can check',
+      content: `I built each of these projects, and each one covers a task an FDE does for a customer. They are my own products and teaching material, not client results, so the last column says what each one does not prove.
+
+| FDE task | What you can check | What it does not prove |
+|---|---|---|
+| **Keep a person in charge of uncertain decisions** | [OrderPilot](/projects/orderpilot) turns a purchase order into a draft sales order. The recorded demo shows unclear catalogue matches waiting for a person, and nothing exports until someone approves it. | Results at a real distributor. The catalogue is synthetic, there is no ERP connection and the repository is private. |
+| **Limit what an AI agent can change** | [Ballast](/projects/ballast) checks every ad change an AI proposes. In its [public tests](https://github.com/rohitguta2432/ballast-ads/blob/4336c82fdc23891ec181843bc0180da8f2e1b504/engine/tests/engine.rs), a 25% budget increase waits for approval and a 100% increase is blocked. | Live use. The calls that create and edit ads have not been run against a real ad account. |
+| **Give an agent access to a database** | [StellarMIND](/projects/stellarmind) is an MCP server with public code. It looks up the relevant tables, writes the SQL and rejects a query that does not start with a read keyword such as SELECT. | That a keyword check is enough. A deployment also needs a database account that cannot write. |
+| **Decide whether a release is ready** | The [RAG evaluation harness](/notes/rag-evaluation-harness-retrieval-permissions) runs on your machine without an API key. Its failing example passes 1 of 6 cases and the corrected one passes 6 of 6. | Answer quality in a live system. All six cases are synthetic. |
+
+I publish the misses too. [Agent Autopsy](/projects/agent-autopsy) scans the transcript of an AI agent's run for signs of failure. In its [twelve published test cases](/examples/agent-autopsy-evaluation/README.md), seven matched the expected result and five did not. It flagged normal status polling as a loop, and it did not notice a wrong final answer. That is why a person should review the outcome before anyone treats a clean scan as a sign-off.
+
+If one of these is close to your problem, start with the matching service:
+
+- **People need to approve uncertain cases:** [forward deployed engineer pilot](/services/forward-deployed-engineer)
+- **An agent needs access to your internal systems:** [MCP integration consulting](/services/mcp-integration-consultant)
+- **You have a defined AI feature to build:** [freelance AI engineer](/services/fractional-ai-engineer)
+- **The work is ongoing but not a full-time job:** [fractional FDE engagement](/services/fractional-forward-deployed-engineer)`,
     },
     {
       heading: 'FDE, FDSE and Delta: one role, several titles',
@@ -88,7 +119,7 @@ Without the fourth, the function turns into custom consulting. Without the secon
 
 **6. Feeding learnings back to product.** What broke at this customer is what will break at the next ten. A good FDE turns bespoke fixes into product improvements, which is why the role sits between customer and product rather than fully inside either.
 
-A useful way to assess delivery is to ask for an inspectable artifact. The [StellarMIND project](/projects/stellarmind) describes a chat-to-SQL system with schema retrieval and MCP integration. Separately, the [RAG evaluation harness](/notes/rag-evaluation-harness-retrieval-permissions) publishes synthetic cases, executable checks and failure reports. These are public project and teaching materials, not evidence of a particular client’s results. They make the implementation and evaluation approach easier to review.`,
+The [project examples above](#fde-examples) show several of these tasks in code and demos you can inspect.`,
     },
     {
       heading: 'Forward deployed engineer vs software engineer vs solutions engineer vs consultant',

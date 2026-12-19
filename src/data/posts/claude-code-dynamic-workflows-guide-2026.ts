@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const claudeCodeDynamicWorkflowsGuide2026: BlogPost = {
   slug: 'claude-code-dynamic-workflows-guide-2026',
-  updated: "2026-09-29",
   seoTitle: "Claude Code Dynamic Workflows Guide",
   seoDescription: "Learn how to build dynamic workflows with Claude Code. Explore patterns for connecting agent instructions, tools and repeatable development tasks.",
   title: 'Claude Code Dynamic Workflows: A Hands-On Guide for Developers (2026)',

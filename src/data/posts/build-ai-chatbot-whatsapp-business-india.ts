@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const buildAiChatbotWhatsappBusinessIndia: BlogPost = {
   slug: 'build-ai-chatbot-whatsapp-business-india',
-  updated: "2026-09-29",
   seoTitle: "Build a Business AI Chatbot: Cost and Architecture",
   seoDescription: "Plan an AI chatbot for your business. Review architecture, integration and costs, with practical considerations for WhatsApp-based workflows.",
   title: 'How to Build an AI Chatbot for Your Business: Architecture, Cost & What Actually Works (2026)',

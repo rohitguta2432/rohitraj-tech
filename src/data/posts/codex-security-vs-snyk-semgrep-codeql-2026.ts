@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const codexSecurityVsSnykSemgrepCodeql2026: BlogPost = {
   slug: 'codex-security-vs-snyk-semgrep-codeql-2026',
-  updated: "2026-09-29",
   seoTitle: "Codex Security vs Snyk, Semgrep and CodeQL",
   seoDescription: "Compare Codex Security with Snyk, Semgrep and CodeQL. Understand how AI-assisted code security fits alongside established scanning tools.",
   title:

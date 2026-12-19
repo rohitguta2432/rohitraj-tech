@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const postgresqlVsMongodbStartup2026: BlogPost = {
   slug: 'postgresql-vs-mongodb-startup-2026',
-  updated: "2026-09-29",
   seoTitle: "PostgreSQL vs MongoDB for Startups (2026)",
   seoDescription: "Compare PostgreSQL and MongoDB for a startup. Review data models, queries and operational tradeoffs before choosing your application's database.",
   title: 'PostgreSQL vs MongoDB: Which Database for Your Startup? (2026)',

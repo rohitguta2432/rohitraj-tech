@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const aiGeneratedCodeAntiPatternsFixes2026: BlogPost = {
   slug: 'ai-generated-code-anti-patterns-fixes-2026',
-  updated: "2026-09-29",
   seoTitle: "AI-Generated Code: Production Bugs and Fixes",
   seoDescription: "Review nine production anti-patterns in AI-generated code. Learn what to inspect and how to turn a working prototype into a more reliable app.",
   title: 'AI-Generated Code Anti-Patterns: 9 Production Bugs Hiding in Vibe-Coded Apps (2026)',

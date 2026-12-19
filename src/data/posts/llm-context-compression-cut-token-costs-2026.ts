@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const llmContextCompressionCutTokenCosts2026: BlogPost = {
   slug: 'llm-context-compression-cut-token-costs-2026',
-  updated: "2026-09-29",
   seoTitle: "LLM Context Compression: Cut Token Costs",
   seoDescription: "Learn how context compression can reduce LLM token use. Review approaches, cost tradeoffs and the information an application must preserve.",
   title: 'Cut LLM Token Costs Up to 90% with Context Compression (2026)',

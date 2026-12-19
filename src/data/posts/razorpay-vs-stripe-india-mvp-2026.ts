@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const razorpayVsStripeIndiaMvp2026: BlogPost = {
   slug: 'razorpay-vs-stripe-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "Razorpay vs Stripe for India MVPs (2026)",
   seoDescription: "Compare Razorpay and Stripe for an India MVP. Review payment integration and cost assumptions for a small product with 100 users.",
   title: 'Razorpay vs Stripe for Indian MVPs in 2026 — Real Cost on a 100-User Month',

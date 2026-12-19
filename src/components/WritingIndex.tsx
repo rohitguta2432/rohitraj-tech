@@ -49,13 +49,6 @@ const MONEY: { slug: string; label: string; anchor?: string }[] = [
     { slug: "founding-engineer-india-vs-toptal-arc-uplers-2026", label: "Founding engineer in India: direct vs Toptal, Arc, Uplers" },
 ];
 
-/** "2026-02-14" → "Feb 2026" */
-export function formatMonth(iso: string): string {
-    const [y, m] = iso.split("-");
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    return `${months[Number(m) - 1] ?? ""} ${y}`.trim();
-}
-
 /** "Bolt.new vs Hiring a Developer: ..." → ["Bolt.new vs Hiring a Developer", "..."] */
 export function splitTitle(title: string): [string, string] {
     const parts = title.split(/\s*[:—]\s+/);

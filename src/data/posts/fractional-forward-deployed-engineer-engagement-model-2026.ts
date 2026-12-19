@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const fractionalForwardDeployedEngineerEngagementModel2026: BlogPost = {
   slug: "fractional-forward-deployed-engineer-engagement-model-2026",
-  updated: "2026-09-29",
   seoTitle: "Fractional FDE Engagement Model: How It Works",
   seoDescription: "See how a fractional forward deployed engineer engagement runs: weekly cadence, responsibilities, scope and the path from pilot to production.",
   title: "The Fractional Forward Deployed Engineer Engagement Model: How It Actually Runs (2026)",

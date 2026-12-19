@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const opencodeVsClaudeCodeCursor2026: BlogPost = {
   slug: 'opencode-vs-claude-code-cursor-2026',
-  updated: "2026-09-29",
   seoTitle: "OpenCode vs Claude Code vs Cursor (2026)",
   seoDescription: "Compare OpenCode, Claude Code and Cursor for software development. Choose a coding agent by workflow, control and integration requirements.",
   title: 'OpenCode vs Claude Code vs Cursor: The Best AI Coding Agent in 2026?',

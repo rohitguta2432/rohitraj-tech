@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const buildFamilyBudgetAppAndroidOfflineKotlin: BlogPost = {
   slug: 'build-family-budget-app-android-offline-kotlin',
-  updated: "2026-09-29",
   seoTitle: "Offline Family Budget App: Kotlin Architecture",
   seoDescription: "Explore an offline family budgeting app built with Kotlin and Jetpack Compose. Review its financial modules, local storage and architecture.",
   title: 'Building a Family Budget App with 8 Financial Modules — Kotlin + Jetpack Compose, Fully Offline',

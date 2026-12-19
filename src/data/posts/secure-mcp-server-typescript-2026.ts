@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const secureMcpServerTypescript2026: BlogPost = {
     slug: 'secure-mcp-server-typescript-2026',
-  updated: "2026-09-29",
     seoTitle: "Build a Secure MCP Server in TypeScript",
     seoDescription: "Build a TypeScript MCP server with clear security boundaries. Review tool access, input validation and defenses for production agent integrations.",
     title: 'Build a Secure MCP Server in TypeScript: The Post-Copilot Defense Playbook (2026)',

@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const lovableAlternativeDeveloperWhenAiBuilderBreaks: BlogPost = {
   slug: 'lovable-alternative-developer-when-ai-builder-breaks',
-  updated: "2026-09-29",
   seoTitle: "Lovable Alternative: When to Hire a Developer",
   seoDescription: "Consider a developer as an alternative when an AI builder reaches its limits. Review the engineering work needed to take a prototype further.",
   title: 'The Best Lovable Alternative in 2026 Is Not Another AI Builder — It Is a Developer Who Can Read the Code',

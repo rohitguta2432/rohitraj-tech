@@ -6,7 +6,7 @@ export const awsBedrockVsOpenai: BlogPost = {
   seoDescription: "Compare AWS Bedrock and OpenAI for a startup. Review model access, integration and cost assumptions before choosing an AI platform.",
   title: 'AWS Bedrock vs OpenAI — Which One to Pick for Your Startup (With Real Costs)',
   date: '2026-04-02',
-  updated: "2026-09-29",
+  updated: "2026-08-29",
   excerpt: 'I built a financial advisor AI with AWS Bedrock (Nova Lite) after starting with OpenAI. Here\'s a real cost and latency comparison from production, not a marketing page.',
   readingTime: '9 min read',
   keywords: ['aws bedrock vs openai', 'bedrock nova lite review', 'aws bedrock cost', 'openai vs aws ai', 'bedrock for startups', 'llm api comparison 2026'],

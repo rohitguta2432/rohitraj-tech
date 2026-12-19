@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const pwaOfflineSync: BlogPost = {
   slug: 'pwa-offline-sync',
-  updated: "2026-09-29",
   seoTitle: "Offline-First PWA: Storage and Sync Patterns",
   seoDescription: "Build an offline-first PWA with service workers, IndexedDB and background sync. Review storage and synchronization patterns for reliable offline use.",
   title: 'Offline-First PWA Patterns — Service Workers, IndexedDB, and Background Sync',

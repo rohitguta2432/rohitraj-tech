@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
+    const retired = [
       // Historical article references now resolve to their catalog destinations.
       { source: '/projects/rohitrajtech', destination: '/projects/rohitraj-site', permanent: true },
       { source: '/projects/rag-for-sql', destination: '/projects/stellarmind', permanent: true },
@@ -116,6 +116,19 @@ const nextConfig: NextConfig = {
       // k6/Postman/Kafka showcase from the backend-consulting era.
       { source: '/repos', destination: '/projects', permanent: true },
       { source: '/reliability/:path*', destination: '/services/forward-deployed-engineer', permanent: true },
+      // Weekly roundups pruned 2026-09-26 (stale news, zero impressions, never
+      // crawled). Old crosspost links land on the notes hub instead of a 404.
+      {
+        source: '/notes/:slug(ai-dev-week-2026-22|ai-dev-week-2026-25|ai-dev-week-2026-27|ai-dev-week-2026-28|ai-dev-week-2026-29|ai-dev-week-2026-30)',
+        destination: '/notes',
+        permanent: true,
+      },
+    ];
+    return [
+      ...retired,
+      // The same pages under an old locale prefix go straight to the replacement.
+      // Search still shows these URLs, and the general rule below would add a hop.
+      ...retired.map((rule) => ({ ...rule, source: `/:locale(en|hi|fr|de|ar)${rule.source}` })),
       // Site is English-only at bare paths now. Locale-prefixed URLs
       // (/en/*, /hi/*, …) are the previously indexed URLs — 301 them to the
       // bare path so link equity consolidates on one URL per page.
@@ -142,13 +155,6 @@ const nextConfig: NextConfig = {
       {
         source: '/blog/:slug*',
         destination: '/notes/:slug*',
-        permanent: true,
-      },
-      // Weekly roundups pruned 2026-09-26 (stale news, zero impressions, never
-      // crawled). Old crosspost links land on the notes hub instead of a 404.
-      {
-        source: '/notes/:slug(ai-dev-week-2026-22|ai-dev-week-2026-25|ai-dev-week-2026-27|ai-dev-week-2026-28|ai-dev-week-2026-29|ai-dev-week-2026-30)',
-        destination: '/notes',
         permanent: true,
       },
     ];

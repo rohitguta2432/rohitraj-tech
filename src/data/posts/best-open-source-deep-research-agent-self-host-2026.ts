@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const bestOpenSourceDeepResearchAgentSelfHost2026: BlogPost = {
     slug: 'best-open-source-deep-research-agent-self-host-2026',
-  updated: "2026-09-29",
     seoTitle: "Self-Hosted Deep Research Agents Compared",
     seoDescription: "Compare Onyx, DeerFlow and Perplexica for self-hosted deep research. Choose an agent by retrieval needs, deployment effort and workflow fit.",
     title: 'Best Open-Source Deep Research Agent to Self-Host in 2026 (Onyx vs DeerFlow vs Perplexica)',

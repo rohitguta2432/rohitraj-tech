@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const deepseekHarnessVsClaudeCodeCodexCli2026: BlogPost = {
   slug: 'deepseek-harness-vs-claude-code-codex-cli-2026',
-  updated: "2026-09-29",
   seoTitle: "DeepSeek Harness vs Claude Code vs Codex CLI",
   seoDescription: "Compare the DeepSeek Harness developer preview with Claude Code and Codex CLI. Review capabilities, limitations and production tradeoffs.",
   title:

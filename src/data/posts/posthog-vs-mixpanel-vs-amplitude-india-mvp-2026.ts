@@ -2,7 +2,6 @@ import type { BlogPost } from '@/types/blog';
 
 export const posthogVsMixpanelVsAmplitudeIndiaMvp2026: BlogPost = {
   slug: 'posthog-vs-mixpanel-vs-amplitude-india-mvp-2026',
-  updated: "2026-09-29",
   seoTitle: "PostHog vs Mixpanel vs Amplitude for MVPs",
   seoDescription: "Compare PostHog, Mixpanel and Amplitude for an India MVP. Review event analytics, deployment and cost tradeoffs for an early-stage product.",
   title: 'PostHog vs Mixpanel vs Amplitude — Best Product Analytics for India MVP (2026)',
