@@ -817,3 +817,57 @@
 .nx-bills .nx-bills-more a:hover {
   color: var(--on-brand);
 }
+
+/* The dive. Scrolling past the hero flies the camera down the
+   street: the film pushes in toward its vanishing point while the copy lifts
+   off like a title card, so the visitor arrives in the city rather than
+   scrolling away from it. Pure CSS on the hero's own scroll timeline, so it
+   costs no JavaScript and browsers without scroll timelines get the plain page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .poster {
+      view-timeline: --hero-dive block;
+    }
+
+    .poster-film {
+      transform-origin: 56% 46%;
+      animation: nx-dive-film linear both;
+      animation-timeline: --hero-dive;
+      animation-range: exit 0% exit 100%;
+      will-change: transform;
+    }
+
+    .poster-inner {
+      animation: nx-dive-copy linear both;
+      animation-timeline: --hero-dive;
+      animation-range: exit 0% exit 70%;
+    }
+
+    .poster-hud {
+      animation: nx-dive-hud linear both;
+      animation-timeline: --hero-dive;
+      animation-range: exit 0% exit 45%;
+    }
+  }
+}
+
+@keyframes nx-dive-film {
+  to {
+    transform: scale(2.4);
+    filter: brightness(1.35) saturate(1.2);
+  }
+}
+
+@keyframes nx-dive-copy {
+  to {
+    transform: translateY(-9rem) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes nx-dive-hud {
+  to {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}

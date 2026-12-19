@@ -4,14 +4,14 @@ describe('hero scene rotation', () => {
   beforeEach(() => window.localStorage.clear());
   afterEach(() => jest.restoreAllMocks());
 
-  it('opens on Rain District for everyone', () => {
-    expect(VIDEO_SCENES[FIRST_SCENE - 1].id).toBe('orbit');
+  it('opens on Meet Nova for everyone', () => {
+    expect(VIDEO_SCENES[FIRST_SCENE - 1].id).toBe('nova');
     expect(pickScene()).toBe(FIRST_SCENE);
   });
 
   it('then moves through every other scene before coming back', () => {
     const visits = Array.from({ length: SCENE_COUNT + 1 }, () => pickScene());
-    expect(visits).toEqual([1, 2, 3, 4, 0, 1]);
+    expect(visits).toEqual([2, 3, 4, 0, 1, 2]);
     expect(SCENE_COUNT).toBe(VIDEO_SCENES.length + 1);
   });
 

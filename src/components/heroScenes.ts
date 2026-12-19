@@ -14,7 +14,7 @@ import awakeTall from "../../public/images/hero/awake-tall.webp";
  * The hero's backgrounds, one per visit to the home page.
  *
  * Scene 0 is Megacity Awakening, the live WebGL film whose story the rest of the
- * home page tells. Every first visit opens on the Rain District video and every
+ * home page tells. Every first visit opens on the Meet Nova video and every
  * later one moves on to the next, so a visitor sees all five before any comes
  * back. The
  * others are looping videos rendered from two companion three.js scenes (the
@@ -55,10 +55,10 @@ export const TALL_QUERY = "(max-aspect-ratio: 4/5)";
 const KEY = "rr-hero-scene";
 
 /**
- * Where everyone starts: the Rain District video (Orbit's N-07), the owner's pick
- * for the first impression (2026-12-13).
+ * Where everyone starts: the Meet Nova video (the robot), the owner's pick for the
+ * first impression (2026-12-19; it was the Rain District from 2026-12-13).
  */
-export const FIRST_SCENE = VIDEO_SCENES.findIndex((v) => v.id === "orbit") + 1;
+export const FIRST_SCENE = VIDEO_SCENES.findIndex((v) => v.id === "nova") + 1;
 
 /**
  * The scene after the one stored last time. With nothing usable stored (a first
