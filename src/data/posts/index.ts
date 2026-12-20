@@ -117,6 +117,7 @@ import { fractionalForwardDeployedEngineerEngagementModel2026 } from './fraction
 
 import { freelanceFdeVsFractionalEngineer2026 } from './freelance-fde-vs-fractional-engineer-2026';
 import { gpt61SolVsClaudeSonnet55CodingAgents2026 } from './gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026';
+import { hybridSearchForRagWhenVectorSearchIsNotEnough } from './hybrid-search-for-rag-when-vector-search-is-not-enough';
 
 
 const allPosts: BlogPost[] = [
@@ -234,6 +235,7 @@ const allPosts: BlogPost[] = [
   claudeCodeAgentsMdVsClaudeMdPrecedence2026,
   fractionalForwardDeployedEngineerEngagementModel2026,
   gpt61SolVsClaudeSonnet55CodingAgents2026,
+  hybridSearchForRagWhenVectorSearchIsNotEnough,
 ];
 
 // Validate all posts at module load time

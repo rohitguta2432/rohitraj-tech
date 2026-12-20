@@ -3,6 +3,21 @@ import type { BlogPostSummary } from '@/types/blog-summary';
 
 export const blogSummaries: BlogPostSummary[] = [
   {
+    "slug": "hybrid-search-for-rag-when-vector-search-is-not-enough",
+    "title": "Hybrid Search for RAG: When Vector Search Alone Is Not Enough",
+    "date": "2026-12-20",
+    "excerpt": "Hybrid search earns its place in a RAG system when users search for exact strings that embeddings blur. Here is how to tell, how rank fusion works, and what to test first.",
+    "readingTime": "9 min read",
+    "keywords": [
+      "hybrid search for rag",
+      "hybrid search vs vector search",
+      "reciprocal rank fusion",
+      "bm25 and vector search",
+      "pgvector hybrid search"
+    ],
+    "relatedProject": "stellarmind"
+  },
+  {
     "slug": "ai-project-delivery-roadmap",
     "title": "AI Project Delivery Roadmap: From Scope to Production",
     "date": "2026-10-24",

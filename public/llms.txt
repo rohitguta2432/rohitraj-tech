@@ -26,6 +26,7 @@ Full content of every post (single fetch, no crawl): https://rohitraj.tech/llms-
 - [AI Project Delivery Roadmap: From Scope to Production](https://rohitraj.tech/notes/ai-project-delivery-roadmap)
 - [RAG Evaluation: A Runnable Retrieval and Permissions Harness](https://rohitraj.tech/notes/rag-evaluation-harness-retrieval-permissions)
 - [RAG Implementation Cost: A Worked Budget You Can Recalculate](https://rohitraj.tech/notes/rag-implementation-cost-worked-budget)
+- [Hybrid Search for RAG: When Vector Search Alone Is Not Enough](https://rohitraj.tech/notes/hybrid-search-for-rag-when-vector-search-is-not-enough)
 - [GPT-6.1 Sol vs Claude Sonnet 5.5: Which Costs Less for a Coding Agent? (2026)](https://rohitraj.tech/notes/gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026)
 - [Freelance FDE vs Fractional Engineer: A Buyer Decision Guide (2026)](https://rohitraj.tech/notes/freelance-fde-vs-fractional-engineer-2026)
 - [The Fractional Forward Deployed Engineer Engagement Model: How It Actually Runs (2026)](https://rohitraj.tech/notes/fractional-forward-deployed-engineer-engagement-model-2026)
