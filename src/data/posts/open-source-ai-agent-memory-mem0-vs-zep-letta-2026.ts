@@ -131,7 +131,9 @@ The pattern: the two tools with the loudest marketing (**Mem0** and **Zep**) are
 
 **Pick MemPalace** when data can't leave the box, when you want zero ongoing cost, or when verbatim recall matters more than clever summarization — on-device assistants, privacy-first tools, anything offline. **Skip it (for now)** if you need a battle-tested vendor with a support contract; at **v3.4.0** it's new, and new means you'll hit edges.
 
-The honest meta-point: most teams over-engineer this. If your "memory" need is really just retrieval over documents, you may want plain [RAG over your database](/notes/rag-for-sql) before any of these. Reach for a dedicated memory layer when the agent needs to remember *interactions*, not just *documents*.`,
+The honest meta-point: most teams over-engineer this. If your "memory" need is really just retrieval over documents, you may want plain [RAG over your database](/notes/rag-for-sql) before any of these. Reach for a dedicated memory layer when the agent needs to remember *interactions*, not just *documents*.
+
+And if the question underneath is whether a larger prompt would do the job instead, settle that first: [AI agent memory vs context window](/notes/ai-agent-memory-vs-context-window-2026) covers what a window loses when the session ends and when a one-shot task needs no memory layer at all.`,
     },
     {
       heading: "How I'd Wire Agent Memory Into Production",
