@@ -3,6 +3,21 @@ import type { BlogPostSummary } from '@/types/blog-summary';
 
 export const blogSummaries: BlogPostSummary[] = [
   {
+    "slug": "rag-chunking-strategy-chunk-size-and-overlap",
+    "title": "RAG Chunking Strategy: How to Choose Chunk Size and Overlap",
+    "date": "2026-12-22",
+    "excerpt": "There is no correct chunk size for RAG, but there is a sensible starting point and a cheap way to test it. Here are the documented defaults, the trade-offs, and the order to try things in.",
+    "readingTime": "10 min read",
+    "keywords": [
+      "rag chunking strategy",
+      "rag chunk size",
+      "chunk overlap",
+      "semantic chunking vs fixed size",
+      "parent child chunking"
+    ],
+    "relatedProject": "stellarmind"
+  },
+  {
     "slug": "hybrid-search-for-rag-when-vector-search-is-not-enough",
     "title": "Hybrid Search for RAG: When Vector Search Alone Is Not Enough",
     "date": "2026-12-20",
