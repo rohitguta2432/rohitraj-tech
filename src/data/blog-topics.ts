@@ -25,7 +25,7 @@ export const blogTopics = [
   {
     id: 'rag', code: 'RAG', name: 'RAG systems',
     description: 'Build retrieval over your data, evaluate access boundaries and model operating costs.',
-    articles: ['rag-evaluation-harness-retrieval-permissions', 'rag-implementation-cost-worked-budget', 'rag-for-sql', 'pinecone-vs-qdrant-vs-pgvector-india-rag-mvp-2026', 'hybrid-search-for-rag-when-vector-search-is-not-enough', 'rag-chunking-strategy-chunk-size-and-overlap'],
+    articles: ['rag-evaluation-harness-retrieval-permissions', 'rag-implementation-cost-worked-budget', 'rag-for-sql', 'pinecone-vs-qdrant-vs-pgvector-india-rag-mvp-2026', 'hybrid-search-for-rag-when-vector-search-is-not-enough', 'rag-chunking-strategy-chunk-size-and-overlap', 'rag-reranking-when-to-add-a-reranker'],
     services: [{ label: 'Discuss a RAG implementation', href: '/services/fractional-ai-engineer' }],
     project: { label: 'StellarMIND: RAG for SQL', href: '/projects/stellarmind' },
   },

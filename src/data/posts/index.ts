@@ -119,6 +119,7 @@ import { freelanceFdeVsFractionalEngineer2026 } from './freelance-fde-vs-fractio
 import { gpt61SolVsClaudeSonnet55CodingAgents2026 } from './gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026';
 import { hybridSearchForRagWhenVectorSearchIsNotEnough } from './hybrid-search-for-rag-when-vector-search-is-not-enough';
 import { ragChunkingStrategyChunkSizeAndOverlap } from './rag-chunking-strategy-chunk-size-and-overlap';
+import { ragRerankingWhenToAddAReranker } from './rag-reranking-when-to-add-a-reranker';
 
 
 const allPosts: BlogPost[] = [
@@ -238,6 +239,7 @@ const allPosts: BlogPost[] = [
   gpt61SolVsClaudeSonnet55CodingAgents2026,
   hybridSearchForRagWhenVectorSearchIsNotEnough,
   ragChunkingStrategyChunkSizeAndOverlap,
+  ragRerankingWhenToAddAReranker,
 ];
 
 // Validate all posts at module load time

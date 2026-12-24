@@ -28,6 +28,7 @@ Full content of every post (single fetch, no crawl): https://rohitraj.tech/llms-
 - [RAG Implementation Cost: A Worked Budget You Can Recalculate](https://rohitraj.tech/notes/rag-implementation-cost-worked-budget)
 - [Hybrid Search for RAG: When Vector Search Alone Is Not Enough](https://rohitraj.tech/notes/hybrid-search-for-rag-when-vector-search-is-not-enough)
 - [RAG Chunking Strategy: How to Choose Chunk Size and Overlap](https://rohitraj.tech/notes/rag-chunking-strategy-chunk-size-and-overlap)
+- [RAG Reranking: When a Reranker Is Worth Adding](https://rohitraj.tech/notes/rag-reranking-when-to-add-a-reranker)
 - [GPT-6.1 Sol vs Claude Sonnet 5.5: Which Costs Less for a Coding Agent? (2026)](https://rohitraj.tech/notes/gpt-6-1-sol-vs-claude-sonnet-5-5-coding-agents-2026)
 - [Freelance FDE vs Fractional Engineer: A Buyer Decision Guide (2026)](https://rohitraj.tech/notes/freelance-fde-vs-fractional-engineer-2026)
 - [The Fractional Forward Deployed Engineer Engagement Model: How It Actually Runs (2026)](https://rohitraj.tech/notes/fractional-forward-deployed-engineer-engagement-model-2026)

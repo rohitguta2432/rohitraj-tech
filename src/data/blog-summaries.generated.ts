@@ -3,6 +3,21 @@ import type { BlogPostSummary } from '@/types/blog-summary';
 
 export const blogSummaries: BlogPostSummary[] = [
   {
+    "slug": "rag-reranking-when-to-add-a-reranker",
+    "title": "RAG Reranking: When a Reranker Is Worth Adding",
+    "date": "2026-12-24",
+    "excerpt": "A reranker fixes one specific problem: the right chunk was retrieved but ranked too low to reach the prompt. Here is how to tell if that is your problem, what the step costs, and how to test it.",
+    "readingTime": "9 min read",
+    "keywords": [
+      "rag reranking",
+      "reranker for rag",
+      "cross-encoder reranker",
+      "bi-encoder vs cross-encoder",
+      "rerank top k"
+    ],
+    "relatedProject": "stellarmind"
+  },
+  {
     "slug": "rag-chunking-strategy-chunk-size-and-overlap",
     "title": "RAG Chunking Strategy: How to Choose Chunk Size and Overlap",
     "date": "2026-12-22",
