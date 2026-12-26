@@ -120,6 +120,7 @@ import { gpt61SolVsClaudeSonnet55CodingAgents2026 } from './gpt-6-1-sol-vs-claud
 import { hybridSearchForRagWhenVectorSearchIsNotEnough } from './hybrid-search-for-rag-when-vector-search-is-not-enough';
 import { ragChunkingStrategyChunkSizeAndOverlap } from './rag-chunking-strategy-chunk-size-and-overlap';
 import { ragRerankingWhenToAddAReranker } from './rag-reranking-when-to-add-a-reranker';
+import { ragVsLongContextWindowWhenToSkipRetrieval } from './rag-vs-long-context-window-when-to-skip-retrieval';
 
 
 const allPosts: BlogPost[] = [
@@ -240,6 +241,7 @@ const allPosts: BlogPost[] = [
   hybridSearchForRagWhenVectorSearchIsNotEnough,
   ragChunkingStrategyChunkSizeAndOverlap,
   ragRerankingWhenToAddAReranker,
+  ragVsLongContextWindowWhenToSkipRetrieval,
 ];
 
 // Validate all posts at module load time

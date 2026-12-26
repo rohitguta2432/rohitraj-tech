@@ -3,6 +3,21 @@ import type { BlogPostSummary } from '@/types/blog-summary';
 
 export const blogSummaries: BlogPostSummary[] = [
   {
+    "slug": "rag-vs-long-context-window-when-to-skip-retrieval",
+    "title": "RAG vs Long Context: When You Can Skip Retrieval",
+    "date": "2026-12-26",
+    "excerpt": "If your documents fit in the context window and every user may read all of them, you may not need a retrieval pipeline. Here are the five checks that decide it, what prompt caching changes, and how to compare both designs.",
+    "readingTime": "9 min read",
+    "keywords": [
+      "rag vs long context",
+      "rag vs context window",
+      "do i need rag",
+      "prompt caching vs rag",
+      "long context llm"
+    ],
+    "relatedProject": "stellarmind"
+  },
+  {
     "slug": "rag-reranking-when-to-add-a-reranker",
     "title": "RAG Reranking: When a Reranker Is Worth Adding",
     "date": "2026-12-24",
